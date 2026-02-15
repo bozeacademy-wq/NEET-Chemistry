@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET 50: Organic Chemistry Mastery</title>
+    <style>
+        :root { --primary: #1a73e8; --success: #1e8e3e; --error: #d93025; --bg: #f8f9fa; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg); color: #3c4043; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        header { text-align: center; padding: 30px; background: #202124; color: white; border-radius: 12px; margin-bottom: 30px; }
+        .q-card { background: white; padding: 25px; margin-bottom: 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e0e0e0; }
+        .q-num { color: var(--primary); font-weight: bold; font-size: 0.9em; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .q-text { font-size: 1.15em; font-weight: 600; margin-bottom: 15px; display: block; color: #202124; }
+        .hint-btn { color: var(--primary); font-size: 0.85em; cursor: pointer; text-decoration: underline; margin-bottom: 15px; display: inline-block; }
+        .hint-text { display: none; background: #f1f3f4; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 0.9em; border-left: 4px solid var(--primary); }
+        .options-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+        @media (min-width: 600px) { .options-grid { grid-template-columns: 1fr 1fr; } }
+        .option { padding: 15px; border: 2px solid #dadce0; border-radius: 10px; cursor: pointer; transition: 0.2s; background: white; font-weight: 500; }
+        .option:hover { border-color: var(--primary); background: #f8f9fa; }
+        .option.correct { border-color: var(--success); background-color: #e6f4ea; color: #137333; font-weight: bold; }
+        .option.wrong { border-color: var(--error); background-color: #fce8e6; color: #a50e0e; }
+        .option.disabled { pointer-events: none; opacity: 0.8; }
+        .explanation { display: none; padding: 12px; margin-top: 5px; border-radius: 8px; font-size: 0.9em; line-height: 1.4; }
+        .option.correct + .explanation { display: block; background: #f1f8f3; border-left: 4px solid var(--success); }
+        .option.wrong + .explanation { display: block; background: #fdf2f2; border-left: 4px solid var(--error); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>NEET Chemistry Master-Set</h1>
+    <p>50 Questions | Fully Randomized Options | Detailed Explanations</p>
+</header>
+
+<div id="quiz-root"></div>
+
+<script>
+    const questions = [
+        { id: 1, q: "Hybridization of carbon in ethyne (C₂H₂) is:", h: "Count the number of sigma bonds around one carbon atom.", opts: [{t:"sp", c:true, r:"Correct. Each carbon forms two sigma bonds and two pi bonds."}, {t:"sp²", c:false, r:"Incorrect. sp² is found in ethene (double bonds)."}, {t:"sp³", c:false, r:"Incorrect. sp³ is found in ethane (single bonds)."}, {t:"dsp²", c:false, r:"Incorrect. Found in complex metal ions."}]},
+        { id: 2, q: "Number of sigma and pi bonds in CH₂=C=CH₂:", h: "The central carbon is double-bonded on both sides.", opts: [{t:"6σ, 2π", c:true, r:"Correct. 4 C-H σ, 2 C-C σ, and 2 π bonds."}, {t:"4σ, 2π", c:false, r:"Incorrect. You missed the C-C sigma bonds."}, {t:"6σ, 1π", c:false, r:"Incorrect. There are two double bonds."}, {t:"8σ, 2π", c:false, r:"Incorrect. Overcounted sigma bonds."}]},
+        { id: 3, q: "Shape of CH₃⁺ (Methyl carbocation) is:", h: "Carbon is sp² hybridized with an empty p-orbital.", opts: [{t:"Trigonal Planar", c:true, r:"Correct. sp² hybridization leads to 120° bond angles in a plane."}, {t:"Pyramidal", c:false, r:"Incorrect. This is the shape of a carbanion."}, {t:"Tetrahedral", c:false, r:"Incorrect. Carbocation is not sp³."}, {t:"Linear", c:false, r:"Incorrect. Linear is for sp."}]},
+        { id: 4, q: "Hybridization of Nitrogen in CH₃NH₂:", h: "Count 3 bonds and 1 lone pair.", opts: [{t:"sp³", c:true, r:"Correct. 4 electron domains require tetrahedral sp³."}, {t:"sp²", c:false, r:"Incorrect. Lone pair occupies a hybrid orbital."}, {t:"sp", c:false, r:"Incorrect. Nitrogen is not triple-bonded."}, {t:"sp³d", c:false, r:"Incorrect. Nitrogen lacks d-orbitals."}]},
+        { id: 5, q: "Which has zero dipole moment?", h: "Look for perfect symmetry.", opts: [{t:"trans-but-2-ene", c:true, r:"Correct. Trans-symmetry cancels bond dipoles."}, {t:"cis-but-2-ene", c:false, r:"Incorrect. Dipoles add up in cis configuration."}, {t:"CH₃Cl", c:false, r:"Incorrect. Highly polar C-Cl bond."}, {t:"NH₃", c:false, r:"Incorrect. Lone pair makes it polar."}]},
+        { id: 6, q: "Stability of (CH₃)₃C⁺ is due to:", h: "Count alpha-hydrogens.", opts: [{t:"Hyperconjugation", c:true, r:"Correct. 9 alpha-H stabilize the carbocation."}, {t:"Resonance", c:false, r:"Incorrect. No pi bonds are adjacent."}, {t:"Electromeric effect", c:false, r:"Incorrect. This is temporary."}, {t:"-I effect", c:false, r:"Incorrect. Alkyl groups are +I."}]},
+        { id: 7, q: "The strongest -I effect is shown by:", h: "Electronegativity + Resonance withdrawal.", opts: [{t:"-NO₂", c:true, r:"Correct. Nitro is a powerful electron-withdrawing group."}, {t:"-Cl", c:false, r:"Incorrect. Weaker withdrawal than Nitro."}, {t:"-OCH₃", c:false, r:"Incorrect. Shows +M effect predominantly."}, {t:"-CH₃", c:false, r:"Incorrect. This shows +I effect."}]},
+        { id: 8, q: "Inductive effect involves:", h: "Sigma vs Pi electrons?", opts: [{t:"Displacement of σ-electrons", c:true, r:"Correct. It's a permanent shift in sigma bonds."}, {t:"Displacement of π-electrons", c:false, r:"Incorrect. That's Mesomeric effect."}, {t:"Temporary effect", c:false, r:"Incorrect. Inductive is permanent."}, {t:"Transfer of atoms", c:false, r:"Incorrect. It's electronic shift."}]},
+        { id: 9, q: "Intermediate with 7 valence electrons:", h: "Product of homolysis.", opts: [{t:"Free Radical", c:true, r:"Correct. 3 bonds (6e) + 1 unpaired (1e) = 7."}, {t:"Carbocation", c:false, r:"Incorrect. Has only 6 electrons."}, {t:"Carbanion", c:false, r:"Incorrect. Has 8 electrons."}, {t:"Carbene", c:false, r:"Incorrect. Has 6 electrons."}]},
+        { id: 10, q: "Resonance is NOT observed in:", h: "Requires double bonds or lone pairs next to pi bonds.", opts: [{t:"Ethyl chloride", c:true, r:"Correct. Saturated alkane chain has no conjugation."}, {t:"Vinyl chloride", c:false, r:"Incorrect. Cl lone pair conjugates with C=C."}, {t:"Benzene", c:false, r:"Incorrect. Highly resonant ring."}, {t:"Aniline", c:false, r:"Incorrect. N lone pair delocalizes into ring."}]},
+        { id: 11, q: "IUPAC name of (CH₃)₂CH-CH₂-CH₂-Br:", h: "Number from Br side.", opts: [{t:"1-bromo-3-methylbutane", c:true, r:"Correct. Locants 1,3 is lower than 2,4."}, {t:"4-bromo-2-methylbutane", c:false, r:"Incorrect. Numbering should minimize locants."}, {t:"Isopentyl bromide", c:false, r:"Incorrect. Common name."}, {t:"1-bromopentane", c:false, r:"Incorrect. Missing methyl group."}]},
+        { id: 12, q: "IUPAC priority order:", h: "Acid > Ester > Nitrile > Aldehyde.", opts: [{t:"-COOH > -CHO > -OH", c:true, r:"Correct. Acid is highest priority."}, {t:"-OH > -COOH", c:false, r:"Incorrect. Alcohol is much lower."}, {t:"-CHO > -COOH", c:false, r:"Incorrect. Acid > Aldehyde."}, {t:"-NH₂ > -OH", c:false, r:"Incorrect. Alcohol > Amine."}]},
+        { id: 13, q: "IUPAC of CH₃-CO-CH₂-COOH:", h: "Acid is C1; ketone is 'oxo'.", opts: [{t:"3-oxobutanoic acid", c:true, r:"Correct. 4 carbons, ketone at 3."}, {t:"Acetoacetic acid", c:false, r:"Incorrect. Common name."}, {t:"3-ketobutanoic acid", c:false, r:"Incorrect. 'Oxo' is preferred for ketones."}, {t:"2-oxobutanoic acid", c:false, r:"Incorrect. Locant error."}]},
+        { id: 14, q: "Isomers of C₅H₁₂:", h: "Pentane, Isopentane, Neopentane.", opts: [{t:"3", c:true, r:"Correct. Three structural isomers exist."}, {t:"2", c:false, r:"Incorrect. Butane has 2."}, {t:"5", c:false, r:"Incorrect. Hexane has 5."}, {t:"1", c:false, r:"Incorrect."}]},
+        { id: 15, q: "Metamers are shown by:", h: "Requires polyvalent group (-O-, -S-).", opts: [{t:"Ethers", c:true, r:"Correct. Different alkyls around Oxygen."}, {t:"Alcohols", c:false, r:"Incorrect. Only position/chain isomers."}, {t:"Alkanes", c:false, r:"Incorrect. Only chain isomers."}, {t:"Aldehydes", c:false, r:"Incorrect. Terminal groups."}]},
+        { id: 16, q: "Requirement for Geometrical Isomerism:", h: "Restricted rotation.", opts: [{t:"C=C with different groups", c:true, r:"Correct. Each C must have two different groups."}, {t:"Chiral carbon", c:false, r:"Incorrect. Required for Optical isomerism."}, {t:"-OH group", c:false, r:"Incorrect."}, {t:"Triple bond", c:false, r:"Incorrect. Linear geometry prevents it."}]},
+        { id: 17, q: "Lactic acid shows:", h: "Chiral center at C2.", opts: [{t:"Optical Isomerism", c:true, r:"Correct. Has a non-superimposable mirror image."}, {t:"Geometrical Isomerism", c:false, r:"Incorrect. No double bonds."}, {t:"Metamerism", c:false, r:"Incorrect."}, {t:"Tautomerism", c:false, r:"Incorrect."}]},
+        { id: 18, q: "Tautomerism requires:", h: "Alpha-hydrogen shift.", opts: [{t:"Alpha-hydrogen", c:true, r:"Correct. Needed for keto-enol shift."}, {t:"Chiral carbon", c:false, r:"Incorrect."}, {t:"Double bond only", c:false, r:"Incorrect."}, {t:"Benzene ring", c:false, r:"Incorrect."}]},
+        { id: 19, q: "Which is a Nucleophile?", h: "Electron-rich.", opts: [{t:"NH₃", c:true, r:"Correct. Lone pair on Nitrogen."}, {t:"BF₃", c:false, r:"Incorrect. Electrophile."}, {t:"AlCl₃", c:false, r:"Incorrect. Electrophile."}, {t:"H⁺", c:false, r:"Incorrect. Electrophile."}]},
+        { id: 20, q: "Radical stability order:", h: "Same as carbocations.", opts: [{t:"3° > 2° > 1°", c:true, r:"Correct. Stabilized by hyperconjugation."}, {t:"1° > 2° > 3°", c:false, r:"Incorrect. Reverse order."}, {t:"All equal", c:false, r:"Incorrect."}, {t:"Methyl > 3°", c:false, r:"Incorrect."}]},
+        { id: 21, q: "Electrophilic addition occurs in:", h: "Pi-electrons attract electrophiles.", opts: [{t:"Alkenes", c:true, r:"Correct. Double bonds are electron-rich."}, {t:"Alkanes", c:false, r:"Incorrect. They show substitution."}, {t:"Benzene", c:false, r:"Incorrect. Shows substitution mainly."}, {t:"Alcohols", c:false, r:"Incorrect."}]},
+        { id: 22, q: "Homolytic fission results in:", h: "Equal electron sharing.", opts: [{t:"Free Radicals", c:true, r:"Correct. Each fragment gets one electron."}, {t:"Ions", c:false, r:"Incorrect. Product of heterolysis."}, {t:"Carbocations", c:false, r:"Incorrect."}, {t:"Carbanions", c:false, r:"Incorrect."}]},
+        { id: 23, q: "CH₃Cl + OH⁻ → CH₃OH + Cl⁻ is:", h: "Substitution by nucleophile.", opts: [{t:"Nucleophilic Substitution", c:true, r:"Correct. Sₙ reaction."}, {t:"Elimination", c:false, r:"Incorrect."}, {t:"Addition", c:false, r:"Incorrect."}, {t:"Rearrangement", c:false, r:"Incorrect."}]},
+        { id: 24, q: "Hybridization of Oxygen in Ethers:", h: "2 bonds + 2 lone pairs.", opts: [{t:"sp³", c:true, r:"Correct. Tetrahedral electron geometry."}, {t:"sp²", c:false, r:"Incorrect."}, {t:"sp", c:false, r:"Incorrect."}, {t:"p-orbital", c:false, r:"Incorrect."}]},
+        { id: 25, q: "Functional isomer of Ethanol:", h: "Same formula, different group.", opts: [{t:"Dimethyl ether", c:true, r:"Correct. Alcohol vs Ether."}, {t:"Methanol", c:false, r:"Incorrect."}, {t:"Ethanal", c:false, r:"Incorrect."}, {t:"Diethyl ether", c:false, r:"Incorrect."}]},
+        { id: 26, q: "Dehydration of alcohols is:", h: "Removal to form double bond.", opts: [{t:"Elimination", c:true, r:"Correct. Loss of H₂O."}, {t:"Addition", c:false, r:"Incorrect."}, {t:"Substitution", c:false, r:"Incorrect."}, {t:"Redox", c:false, r:"Incorrect."}]},
+        { id: 27, q: "Mesomeric effect involves:", h: "Delocalization of pi-electrons.", opts: [{t:"Pi-electrons", c:true, r:"Correct. Permanent resonance shift."}, {t:"Sigma-electrons", c:false, r:"Incorrect. That's Inductive."}, {t:"Atom shift", c:false, r:"Incorrect."}, {t:"Lone pair only", c:false, r:"Incorrect."}]},
+        { id: 28, q: "Carbanion stability order:", h: "Opposite of carbocations.", opts: [{t:"Methyl > 1° > 2° > 3°", c:true, r:"Correct. Alkyls destabilize carbanions."}, {t:"3° > 2° > 1°", c:false, r:"Incorrect."}, {t:"All equal", c:false, r:"Incorrect."}, {t:"Tertiary most stable", c:false, r:"Incorrect."}]},
+        { id: 29, q: "IUPAC of Glycol:", h: "Ethane-1,2-diol.", opts: [{t:"Ethane-1,2-diol", c:true, r:"Correct."}, {t:"Ethanol", c:false, r:"Incorrect."}, {t:"Propane-diol", c:false, r:"Incorrect."}, {t:"Methanediol", c:false, r:"Incorrect."}]},
+        { id: 30, q: "SN2 reaction favors:", h: "Needs aggressive attack.", opts: [{t:"Strong Nucleophile", c:true, r:"Correct. Required for concerted attack."}, {t:"Weak Nucleophile", c:false, r:"Incorrect."}, {t:"Steric hindrance", c:false, r:"Incorrect. Hindrance stops SN2."}, {t:"Carbocations", c:false, r:"Incorrect."}]},
+        { id: 31, q: "Group with -M effect:", h: "Electron-withdrawing.", opts: [{t:"-NO₂", c:true, r:"Correct. Withdraws via resonance."}, {t:"-OH", c:false, r:"Incorrect. Has +M effect."}, {t:"-CH₃", c:false, r:"Incorrect. Has hyperconjugation."}, {t:"-NH₂", c:false, r:"Incorrect. Has +M effect."}]},
+        { id: 32, q: "P-orbitals in Benzene ring:", h: "One per carbon.", opts: [{t:"6", c:true, r:"Correct. Forming the pi-system."}, {t:"3", c:false, r:"Incorrect."}, {t:"12", c:false, r:"Incorrect."}, {t:"0", c:false, r:"Incorrect."}]},
+        { id: 33, q: "IUPAC of Acetonitrile:", h: "Two carbon nitrile.", opts: [{t:"Ethanenitrile", c:true, r:"Correct."}, {t:"Methanenitrile", c:false, r:"Incorrect."}, {t:"Cyanomethane", c:false, r:"Incorrect."}, {t:"Propanenitrile", c:false, r:"Incorrect."}]},
+        { id: 34, q: "Most acidic hydrogen:", h: "Check s-character.", opts: [{t:"Ethyne", c:true, r:"Correct. sp-carbon is most electronegative."}, {t:"Ethane", c:false, r:"Incorrect."}, {t:"Ethene", c:false, r:"Incorrect."}, {t:"Benzene", c:false, r:"Incorrect."}]},
+        { id: 35, q: "Methane + Cl₂ (Sunlight):", h: "Radical path.", opts: [{t:"Free Radical Substitution", c:true, r:"Correct."}, {t:"Addition", c:false, r:"Incorrect."}, {t:"Electrophilic Sub", c:false, r:"Incorrect."}, {t:"Elimination", c:false, r:"Incorrect."}]},
+        { id: 36, q: "IUPAC of Glycerol:", h: "3-carbon triol.", opts: [{t:"Propane-1,2,3-triol", c:true, r:"Correct."}, {t:"Ethanediol", c:false, r:"Incorrect."}, {t:"Butanetriol", c:false, r:"Incorrect."}, {t:"Propane-1,2-diol", c:false, r:"Incorrect."}]},
+        { id: 37, q: "Vinyl group structure:", h: "Ethene minus H.", opts: [{t:"CH₂=CH-", c:true, r:"Correct."}, {t:"CH₂=CH-CH₂-", c:false, r:"Incorrect. This is Allyl."}, {t:"CH₃-CH₂-", c:false, r:"Incorrect. This is Ethyl."}, {t:"C₆H₅-", c:false, r:"Incorrect."}]},
+        { id: 40, q: "Carbene intermediate in:", h: "Reimer-Tiemann.", opts: [{t:"Reimer-Tiemann", c:true, r:"Correct. Involves dichlorocarbene."}, {t:"Wurtz", c:false, r:"Incorrect."}, {t:"Cannizzaro", c:false, r:"Incorrect."}, {t:"Aldol", c:false, r:"Incorrect."}]},
+        { id: 38, q: "Order of +I effect:", h: "Tertiary > Secondary > Primary.", opts: [{t:"3° > 2° > 1°", c:true, r:"Correct."}, {t:"1° > 2° > 3°", c:false, r:"Incorrect."}, {t:"All equal", c:false, r:"Incorrect."}, {t:"Methyl > Ethyl", c:false, r:"Incorrect."}]},
+        { id: 39, q: "Geometric isomer of 2-butene:", h: "Cis vs Trans.", opts: [{t:"Restricted rotation about C=C", c:true, r:"Correct."}, {t:"Chirality", c:false, r:"Incorrect."}, {t:"Single bond rotation", c:false, r:"Incorrect."}, {t:"Resonance", c:false, r:"Incorrect."}]},
+        { id: 41, q: "Chlorobenzene shows:", h: "Halogen on ring.", opts: [{t:"-I and +M", c:true, r:"Correct. Withdraws by I, donates by M."}, {t:"-I and -M", c:false, r:"Incorrect."}, {t:"+I and +M", c:false, r:"Incorrect."}, {t:"Only -I", c:false, r:"Incorrect."}]},
+        { id: 42, q: "IUPAC of CH₃-CH(CH₃)-CHO:", h: "2-methylpropanal.", opts: [{t:"2-methylpropanal", c:true, r:"Correct."}, {t:"Butanal", c:false, r:"Incorrect."}, {t:"Isobutyraldehyde", c:false, r:"Incorrect. Common name."}, {t:"2-methylpropan-1-one", c:false, r:"Incorrect."}]},
+        { id: 43, q: "Hyperconjugation overlap:", h: "Sigma C-H to empty p.", opts: [{t:"σ and p/π", c:true, r:"Correct."}, {t:"π and π", c:false, r:"Incorrect."}, {t:"σ and σ", c:false, r:"Incorrect."}, {t:"p and p only", c:false, r:"Incorrect."}]},
+        { id: 44, q: "SN1 proceeds through:", h: "Carbocation.", opts: [{t:"Carbocation", c:true, r:"Correct."}, {t:"Transition state only", c:false, r:"Incorrect. That's SN2."}, {t:"Carbanion", c:false, r:"Incorrect."}, {t:"Free Radical", c:false, r:"Incorrect."}]},
+        { id: 45, q: "Simplest chiral alkane carbons:", h: "3-methylhexane.", opts: [{t:"7", c:true, r:"Correct."}, {t:"4", c:false, r:"Incorrect."}, {t:"6", c:false, r:"Incorrect."}, {t:"8", c:false, r:"Incorrect."}]},
+        { id: 46, q: "Bond angle in sp²:", h: "120°.", opts: [{t:"120°", c:true, r:"Correct."}, {t:"109.5°", c:false, r:"Incorrect."}, {t:"180°", c:false, r:"Incorrect."}, {t:"90°", c:false, r:"Incorrect."}]},
+        { id: 47, q: "Heterolysis gives:", h: "Ions.", opts: [{t:"Cation and Anion", c:true, r:"Correct."}, {t:"Radicals", c:false, r:"Incorrect."}, {t:"Atoms", c:false, r:"Incorrect."}, {t:"Neutrons", c:false, r:"Incorrect."}]},
+        { id: 48, q: "Ambident nucleophile:", h: "Attacks from two sides.", opts: [{t:"NO₂⁻", c:true, r:"Correct. Attacks via N or O."}, {t:"OH⁻", c:false, r:"Incorrect."}, {t:"NH₃", c:false, r:"Incorrect."}, {t:"H₂O", c:false, r:"Incorrect."}]},
+        { id: 49, q: "Highest boiling point:", h: "H-bonding.", opts: [{t:"Ethanol", c:true, r:"Correct. Has intermolecular H-bonds."}, {t:"Dimethyl ether", c:false, r:"Incorrect."}, {t:"Ethane", c:false, r:"Incorrect."}, {t:"Chloromethane", c:false, r:"Incorrect."}]},
+        { id: 50, q: "Methane shape:", h: "Tetrahedral.", opts: [{t:"Tetrahedral", c:true, r:"Correct."}, {t:"Linear", c:false, r:"Incorrect."}, {t:"Planar", c:false, r:"Incorrect."}, {t:"Pyramidal", c:false, r:"Incorrect."}]}
+    ];
+
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    function renderQuiz() {
+        const root = document.getElementById('quiz-root');
+        questions.forEach(item => {
+            shuffle(item.opts); // MIX THE OPTIONS RANDOMLY
+            const card = document.createElement('div');
+            card.className = 'q-card';
+            const optsHtml = item.opts.map((o, idx) => `
+                <div class="opt-wrapper">
+                    <div class="option" data-correct="${o.c}" onclick="check(this, ${o.c})">
+                        <strong>${String.fromCharCode(65 + idx)}.</strong> ${o.t}
+                    </div>
+                    <div class="explanation">${o.c ? '<strong>Correct!</strong> ' : '<strong>Note:</strong> '}${o.r}</div>
+                </div>`).join('');
+            card.innerHTML = `<span class="q-num">Question ${item.id}</span><span class="q-text">${item.q}</span>
+                <div class="hint-btn" onclick="toggleHint(this)">Need a hint?</div>
+                <div class="hint-text">${item.h}</div>
+                <div class="options-grid">${optsHtml}</div>`;
+            root.appendChild(card);
+        });
+    }
+
+    function toggleHint(btn) {
+        const txt = btn.nextElementSibling;
+        txt.style.display = txt.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function check(el, isCorrect) {
+        const grid = el.closest('.options-grid');
+        if (grid.dataset.answered === "true") return;
+        grid.dataset.answered = "true";
+        if (isCorrect) { el.classList.add('correct'); } 
+        else { el.classList.add('wrong'); const corr = Array.from(grid.querySelectorAll('.option')).find(o => o.dataset.correct === "true"); corr.classList.add('correct'); }
+        grid.querySelectorAll('.option').forEach(o => o.classList.add('disabled'));
+    }
+
+    renderQuiz();
+</script>
+
+</body>
+</html>

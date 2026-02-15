@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET Chemistry - Redox Reactions</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #3b82f6; --primary-dark: #2563eb;
+            --success: #22c55e; --success-light: #dcfce7;
+            --danger: #ef4444; --danger-light: #fee2e2;
+            --warning: #f59e0b; --warning-light: #fef3c7;
+            --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+            --gray-300: #d1d5db; --gray-600: #4b5563;
+            --gray-800: #1f2937; --white: #ffffff;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #eff6ff 0%, #fff 50%, #f5f3ff 100%);
+            min-height: 100vh; color: var(--gray-800); line-height: 1.6;
+        }
+        .header {
+            background: rgba(255,255,255,0.9); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .header-content {
+            max-width: 1200px; margin: 0 auto; padding: 1rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo { display: flex; align-items: center; gap: 0.75rem; }
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.25rem;
+        }
+        .logo-text h1 {
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo-text p { font-size: 0.75rem; color: var(--gray-600); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
+        .tabs {
+            display: flex; justify-content: center; margin-bottom: 1.5rem;
+            background: var(--gray-100); padding: 0.25rem; border-radius: 0.5rem;
+            max-width: 400px; margin-left: auto; margin-right: auto;
+        }
+        .tab {
+            flex: 1; padding: 0.625rem 1rem; border: none; background: transparent;
+            cursor: pointer; font-size: 0.875rem; font-weight: 500;
+            border-radius: 0.375rem; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .tab.active { background: white; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .progress-card {
+            background: white; border-radius: 0.75rem; padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem;
+        }
+        .progress-header { display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 0.5rem; }
+        .progress-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #8b5cf6); border-radius: 4px; transition: width 0.3s; }
+        .main-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (min-width: 1024px) { .main-layout { grid-template-columns: 280px 1fr; } }
+        .navigator {
+            background: white; border-radius: 0.75rem; padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); height: fit-content; position: sticky; top: 80px;
+        }
+        .question-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+        .question-btn {
+            width: 40px; height: 40px; border: none; border-radius: 0.5rem;
+            font-size: 0.875rem; font-weight: 500; cursor: pointer;
+            background: var(--gray-100); transition: all 0.2s;
+        }
+        .question-btn:hover { transform: scale(1.05); }
+        .question-btn.current { box-shadow: 0 0 0 2px var(--primary), 0 0 0 4px white; }
+        .question-btn.correct { background: var(--success); color: white; }
+        .question-btn.wrong { background: var(--danger); color: white; }
+        .question-card {
+            background: white; border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); overflow: hidden;
+        }
+        .question-header { padding: 1.25rem; border-bottom: 1px solid var(--gray-100); }
+        .question-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .badge {
+            padding: 0.25rem 0.5rem; border-radius: 0.25rem;
+            font-size: 0.75rem; font-weight: 500;
+        }
+        .badge-outline { border: 1px solid var(--gray-300); color: var(--gray-600); }
+        .badge-year { background: #fef3c7; color: #92400e; }
+        .question-title { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+        .formula-box {
+            margin-top: 0.75rem; padding: 0.75rem; background: var(--gray-100);
+            border-radius: 0.5rem; font-family: 'Courier New', monospace;
+            text-align: center; font-size: 1.125rem;
+        }
+        .question-body { padding: 1.25rem; }
+        .hint-btn {
+            width: 100%; padding: 0.625rem; background: transparent; border: none;
+            color: #d97706; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between;
+            border-radius: 0.5rem;
+        }
+        .hint-btn:hover:not(:disabled) { background: #fef3c7; }
+        .hint-content {
+            padding: 0.75rem; background: #fef3c7; border: 1px solid #fcd34d;
+            border-radius: 0.5rem; margin-top: 0.5rem; font-size: 0.875rem; color: #92400e;
+        }
+        .options-list { display: flex; flex-direction: column; gap: 0.75rem; }
+        .option {
+            display: flex; align-items: flex-start; gap: 0.75rem; padding: 1rem;
+            border: 1px solid var(--gray-200); border-radius: 0.5rem;
+            cursor: pointer; transition: all 0.2s; text-align: left; width: 100%; background: white;
+        }
+        .option:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+        .option.selected { border-color: var(--primary); background: #eff6ff; border-width: 2px; }
+        .option.correct { border-color: var(--success); background: var(--success-light); border-width: 2px; }
+        .option.wrong { border-color: var(--danger); background: var(--danger-light); border-width: 2px; }
+        .option-id {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.875rem; font-weight: 600; flex-shrink: 0;
+            background: var(--gray-200); color: var(--gray-700);
+        }
+        .option.selected .option-id { background: var(--primary); color: white; }
+        .option.correct .option-id { background: var(--success); color: white; }
+        .option.wrong .option-id { background: var(--danger); color: white; }
+        .option-text { flex: 1; font-size: 0.9375rem; line-height: 1.5; }
+        .submit-btn {
+            width: 100%; padding: 0.875rem; background: var(--primary); color: white;
+            border: none; border-radius: 0.5rem; font-size: 1rem; font-weight: 600;
+            cursor: pointer; margin-top: 1rem;
+        }
+        .submit-btn:hover:not(:disabled) { background: var(--primary-dark); }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .explanation-box {
+            padding: 0.875rem; border-radius: 0.5rem; font-size: 0.875rem; margin-bottom: 0.75rem;
+        }
+        .explanation-box.correct { background: var(--success-light); border: 1px solid #86efac; }
+        .explanation-box.wrong { background: var(--danger-light); border: 1px solid #fca5a5; }
+        .explanation-box.concept { background: #eff6ff; border: 1px solid #93c5fd; }
+        .explanation-box.mistake { background: #fef3c7; border: 1px solid #fcd34d; }
+        .trap-warning { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.5rem; font-size: 0.75rem; color: var(--danger); font-weight: 500; }
+        .question-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+        .nav-btn {
+            padding: 0.625rem 1rem; background: white; border: 1px solid var(--gray-300);
+            border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+        }
+        .nav-btn:hover:not(:disabled) { background: var(--gray-100); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .reset-btn { display: block; margin: 1.5rem auto 0; padding: 0.5rem 1rem; background: transparent; border: none; color: var(--gray-500); font-size: 0.875rem; cursor: pointer; }
+        .reset-btn:hover { color: var(--danger); }
+        .performance-card { background: white; border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+        .stat-box { text-align: center; padding: 1rem; background: var(--gray-100); border-radius: 0.5rem; }
+        .stat-box .number { font-size: 2rem; font-weight: 700; }
+        .stat-box.correct .number { color: var(--success); }
+        .stat-box.wrong .number { color: var(--danger); }
+        .answer-key-list { background: white; border-radius: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); max-height: 600px; overflow-y: auto; }
+        .answer-item { padding: 1.25rem; border-bottom: 1px solid var(--gray-200); }
+        .status-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .status-icon.correct { color: var(--success); }
+        .status-icon.wrong { color: var(--danger); }
+        .answer-explanation { margin-top: 0.75rem; padding: 0.75rem; background: var(--success-light); border: 1px solid #86efac; border-radius: 0.5rem; font-size: 0.875rem; }
+        .topic-analysis { background: white; border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-top: 1.5rem; }
+        .topic-item { padding: 0.75rem; border: 1px solid var(--gray-200); border-radius: 0.5rem; margin-bottom: 0.75rem; }
+        .topic-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; margin-top: 0.5rem; }
+        .topic-fill { height: 100%; border-radius: 4px; }
+        .topic-fill.good { background: var(--success); }
+        .topic-fill.bad { background: var(--danger); }
+        .footer { background: white; border-top: 1px solid var(--gray-200); margin-top: 3rem; padding: 1.5rem 1rem; text-align: center; }
+        .hidden { display: none !important; }
+        .chevron { transition: transform 0.2s; }
+        .chevron.rotated { transform: rotate(180deg); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⚗️</div>
+                <div class="logo-text">
+                    <h1>NEET Chemistry</h1>
+                    <p>Chapter 7 - Redox Reactions</p>
+                </div>
+            </div>
+            <div class="score-display">
+                <span>⚛️</span>
+                <span id="header-score">0/25 Correct</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" id="tab-practice" onclick="switchTab('practice')">🎓 Practice Mode</button>
+            <button class="tab" id="tab-answerkey" onclick="switchTab('answerkey')">📖 Answer Key</button>
+        </div>
+
+        <div id="practice-mode">
+            <div class="progress-card">
+                <div class="progress-header">
+                    <span>Your Progress</span>
+                    <span id="progress-text">0 of 25 questions attempted</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="progress-stats" style="display:flex;justify-content:space-between;margin-top:0.5rem;font-size:0.75rem;color:var(--gray-600);">
+                    <span style="color:var(--success);">✓ <span id="stat-correct">0</span> Correct</span>
+                    <span style="color:var(--danger);">✗ <span id="stat-wrong">0</span> Incorrect</span>
+                    <span>○ <span id="stat-remaining">25</span> Remaining</span>
+                </div>
+            </div>
+
+            <div class="main-layout">
+                <div class="navigator">
+                    <h3 style="font-size:0.875rem;font-weight:600;margin-bottom:1rem;">☰ Question Navigator</h3>
+                    <div class="question-grid" id="question-grid"></div>
+                    <div style="margin-top:1rem;font-size:0.75rem;">
+                        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.375rem;"><div style="width:12px;height:12px;background:var(--success);border-radius:2px;"></div><span>Correct</span></div>
+                        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.375rem;"><div style="width:12px;height:12px;background:var(--danger);border-radius:2px;"></div><span>Incorrect</span></div>
+                        <div style="display:flex;align-items:center;gap:0.5rem;"><div style="width:12px;height:12px;background:var(--gray-200);border-radius:2px;"></div><span>Unattempted</span></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="question-card" id="question-card"></div>
+                    <div class="question-nav">
+                        <button class="nav-btn" id="btn-prev" onclick="prevQuestion()" disabled>← Previous</button>
+                        <span id="question-counter">1 / 25</span>
+                        <button class="nav-btn" id="btn-next" onclick="nextQuestion()">Next →</button>
+                    </div>
+                    <button class="reset-btn" onclick="resetProgress()">🔄 Reset Progress</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="answerkey-mode" class="hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <h2 style="font-size:1.5rem;">📖 Complete Answer Key</h2>
+                <button class="nav-btn" onclick="switchTab('practice')">Back to Practice</button>
+            </div>
+            <div class="performance-card">
+                <h3 style="margin-bottom:1rem;">📊 Performance Summary</h3>
+                <div class="stats-grid">
+                    <div class="stat-box correct"><div class="number" id="perf-correct">0</div><div class="label">Correct</div></div>
+                    <div class="stat-box wrong"><div class="number" id="perf-wrong">0</div><div class="label">Incorrect</div></div>
+                    <div class="stat-box" style="background:var(--gray-100);"><div class="number" id="perf-attempted" style="color:var(--primary);">0</div><div class="label">Attempted</div></div>
+                    <div class="stat-box" style="background:var(--gray-100);"><div class="number" id="perf-percentage" style="color:var(--warning);">0%</div><div class="label">Score</div></div>
+                </div>
+                <div class="performance-message" id="perf-message" style="margin-top:1rem;text-align:center;font-weight:500;">Start practicing to see your performance!</div>
+            </div>
+            <div class="answer-key-list" id="answer-key-list"></div>
+            <div class="topic-analysis">
+                <h3 style="margin-bottom:1rem;">💡 Topic-wise Analysis</h3>
+                <div class="topic-grid" id="topic-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p style="font-weight:500;">🎓 NEET Chemistry Practice Module</p>
+        <p style="font-size:0.875rem;color:var(--gray-600);margin-top:0.5rem;">25 Questions • Chapter 7: Redox Reactions • Grade 11 NCERT + PYQs</p>
+        <p style="font-size:0.75rem;color:var(--gray-500);margin-top:0.5rem;">Practice with authentic NEET-level questions. Options shuffle on every refresh.</p>
+    </footer>
+
+    <script>
+        const questionsData = [
+            {
+                id: 1, topic: "Redox Reactions", subConcept: "Oxidation Number Rules", year: "NEET 2023",
+                question: "What is the oxidation number of Cr in K₂Cr₂O₇?",
+                options: [
+                    { id: "A", text: "+6", isCorrect: true, explanation: "Correct! 2(+1) + 2(x) + 7(-2) = 0 → 2x = +12 → x = +6", isCommonTrap: false },
+                    { id: "B", text: "+7", isCorrect: false, explanation: "Incorrect. Maximum oxidation state of Cr is +6, not +7.", isCommonTrap: true },
+                    { id: "C", text: "+12", isCorrect: false, explanation: "This is the total positive charge needed, not the oxidation number per Cr atom.", isCommonTrap: true },
+                    { id: "D", text: "+3", isCorrect: false, explanation: "This is a common oxidation state of Cr but not in this compound.", isCommonTrap: false }
+                ],
+                hint: "Sum of oxidation numbers = 0 for neutral compound. K = +1, O = -2",
+                correctAnswerExplanation: "In K₂Cr₂O₇: 2(+1) + 2(Cr) + 7(-2) = 0 → 2(Cr) = +12 → Cr = +6",
+                wrongAnswerExplanation: "Divide the total by number of atoms. Don't confuse with group number.",
+                difficulty: "Easy"
+            },
+            {
+                id: 2, topic: "Redox Reactions", subConcept: "Identifying Redox Reactions", year: "NEET 2022",
+                question: "Which of the following is NOT a redox reaction?",
+                options: [
+                    { id: "A", text: "2Na + Cl₂ → 2NaCl", isCorrect: false, explanation: "This is redox. Na oxidized (0→+1), Cl reduced (0→-1).", isCommonTrap: false },
+                    { id: "B", text: "CaCO₃ → CaO + CO₂", isCorrect: true, explanation: "Correct! No change in oxidation states. This is decomposition, not redox.", isCommonTrap: false },
+                    { id: "C", text: "Zn + H₂SO₄ → ZnSO₄ + H₂", isCorrect: false, explanation: "This is redox. Zn oxidized (0→+2), H reduced (+1→0).", isCommonTrap: false },
+                    { id: "D", text: "2KClO₃ → 2KCl + 3O₂", isCorrect: false, explanation: "This is redox. Cl reduced (+5→-1), O oxidized (-2→0).", isCommonTrap: true }
+                ],
+                hint: "Redox requires change in oxidation states. Check each element's oxidation number.",
+                correctAnswerExplanation: "CaCO₃ decomposition: Ca(+2→+2), C(+4→+4), O(-2→-2). No change = not redox.",
+                wrongAnswerExplanation: "Thermal decomposition can be redox if oxidation states change.",
+                difficulty: "Medium"
+            },
+            {
+                id: 3, topic: "Redox Reactions", subConcept: "Oxidizing and Reducing Agents", year: "NEET 2021",
+                question: "In the reaction: 2FeCl₃ + SnCl₂ → 2FeCl₂ + SnCl₄, the reducing agent is:",
+                options: [
+                    { id: "A", text: "FeCl₃", isCorrect: false, explanation: "FeCl₃ is reduced (Fe³⁺→Fe²⁺), so it's the oxidizing agent.", isCommonTrap: true },
+                    { id: "B", text: "SnCl₂", isCorrect: true, explanation: "Correct! SnCl₂ is oxidized (Sn²⁺→Sn⁴⁺), so it's the reducing agent.", isCommonTrap: false },
+                    { id: "C", text: "FeCl₂", isCorrect: false, explanation: "This is the product, not a reactant.", isCommonTrap: false },
+                    { id: "D", text: "SnCl₄", isCorrect: false, explanation: "This is the oxidized product, not the reducing agent.", isCommonTrap: true }
+                ],
+                hint: "Reducing agent gets oxidized. Oxidizing agent gets reduced.",
+                correctAnswerExplanation: "Sn²⁺→Sn⁴⁺ (loses electrons = oxidation). The species that gets oxidized is the reducing agent.",
+                wrongAnswerExplanation: "Don't confuse: Reducing agent is oxidized, Oxidizing agent is reduced.",
+                difficulty: "Medium"
+            },
+            {
+                id: 4, topic: "Redox Reactions", subConcept: "Balancing in Acidic Medium", year: "NEET 2020",
+                question: "In the balanced equation: Cr₂O₇²⁻ + Fe²⁺ + H⁺ → Cr³⁺ + Fe³⁺ + H₂O (acidic medium), the coefficient of H⁺ is:",
+                options: [
+                    { id: "A", text: "7", isCorrect: false, explanation: "Incorrect. This doesn't balance the equation properly.", isCommonTrap: true },
+                    { id: "B", text: "14", isCorrect: true, explanation: "Correct! Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O", isCommonTrap: false },
+                    { id: "C", text: "6", isCorrect: false, explanation: "This balances neither hydrogen nor oxygen atoms.", isCommonTrap: false },
+                    { id: "D", text: "8", isCorrect: false, explanation: "Incorrect coefficient.", isCommonTrap: false }
+                ],
+                hint: "Balance: 1) atoms except O,H 2) O with H₂O 3) H with H⁺ 4) charge with electrons",
+                correctAnswerExplanation: "7 O atoms from Cr₂O₇²⁻ need 7H₂O → needs 14H⁺. Total: 6e⁻ lost by 6Fe²⁺ = 6e⁻ gained by Cr₂O₇²⁻",
+                wrongAnswerExplanation: "Use half-reaction method: balance O with H₂O, then H with H⁺.",
+                difficulty: "Hard"
+            },
+            {
+                id: 5, topic: "Redox Reactions", subConcept: "Disproportionation Reactions", year: "NEET 2019",
+                question: "Which of the following reactions represents disproportionation?",
+                options: [
+                    { id: "A", text: "2Cu⁺ → Cu⁰ + Cu²⁺", isCorrect: true, explanation: "Correct! Cu⁺ oxidized to Cu²⁺ and reduced to Cu⁰ simultaneously.", isCommonTrap: false },
+                    { id: "B", text: "2Na + Cl₂ → 2NaCl", isCorrect: false, explanation: "Two different substances react. Not disproportionation.", isCommonTrap: false },
+                    { id: "C", text: "Zn + CuSO₄ → ZnSO₄ + Cu", isCorrect: false, explanation: "Displacement reaction, not disproportionation.", isCommonTrap: true },
+                    { id: "D", text: "H₂ + Cl₂ → 2HCl", isCorrect: false, explanation: "Combination reaction, not disproportionation.", isCommonTrap: false }
+                ],
+                hint: "Disproportionation: same element simultaneously oxidized and reduced.",
+                correctAnswerExplanation: "Cu⁺ (+1) → Cu⁰ (0) [reduction] and Cu²⁺ (+2) [oxidation]. Same element undergoes both.",
+                wrongAnswerExplanation: "Must be same element/compound undergoing both oxidation and reduction.",
+                difficulty: "Medium"
+            },
+            {
+                id: 6, topic: "Redox Reactions", subConcept: "Oxidation Number in Compounds", year: "NEET 2018",
+                question: "The oxidation number of S in H₂SO₅ (Caro's acid) is:",
+                options: [
+                    { id: "A", text: "+4", isCorrect: false, explanation: "Incorrect. This doesn't account for the peroxy linkage.", isCommonTrap: true },
+                    { id: "B", text: "+6", isCorrect: true, explanation: "Correct! Structure has -O-O- peroxy bond. 2(+1) + x + 3(-2) + 2(-1) = 0 → x = +6", isCommonTrap: false },
+                    { id: "C", text: "+8", isCorrect: false, explanation: "Sulfur cannot have +8 oxidation state (maximum is +6).", isCommonTrap: false },
+                    { id: "D", text: "+5", isCorrect: false, explanation: "This is the average if all O were -2, but peroxy O is -1.", isCommonTrap: true }
+                ],
+                hint: "H₂SO₅ has peroxy linkage (-O-O-). Oxygen in peroxy bond has -1 oxidation state.",
+                correctAnswerExplanation: "Structure: H-O-S(=O)₂-O-O-H. Three O at -2, two O in peroxy at -1 each.",
+                wrongAnswerExplanation: "Peroxy oxygen atoms have -1 oxidation state, not -2.",
+                difficulty: "Hard"
+            },
+            {
+                id: 7, topic: "Redox Reactions", subConcept: "Standard Electrode Potential", year: "NEET 2024",
+                question: "Which metal can reduce Fe³⁺ to Fe²⁺ based on standard reduction potentials?",
+                formula: "E°(Fe³⁺/Fe²⁺) = +0.77V, E°(Zn²⁺/Zn) = -0.76V, E°(Cu²⁺/Cu) = +0.34V",
+                options: [
+                    { id: "A", text: "Cu", isCorrect: false, explanation: "Cu has lower reducing power than needed (E° = +0.34V < +0.77V).", isCommonTrap: true },
+                    { id: "B", text: "Ag", isCorrect: false, explanation: "Ag is less reactive than Cu, cannot reduce Fe³⁺.", isCommonTrap: false },
+                    { id: "C", text: "Zn", isCorrect: true, explanation: "Correct! Zn is strong reducer (E° = -0.76V). Can reduce Fe³⁺ to Fe²⁺.", isCommonTrap: false },
+                    { id: "D", text: "Au", isCorrect: false, explanation: "Au is noble metal with very low reducing power.", isCommonTrap: false }
+                ],
+                hint: "Lower (more negative) E° = stronger reducing agent. Check E° values.",
+                correctAnswerExplanation: "Zn has E° = -0.76V (strong reducer). Fe³⁺/Fe²⁺ E° = +0.77V. Reaction is spontaneous.",
+                wrongAnswerExplanation: "More negative E° means better electron donor (reducing agent).",
+                difficulty: "Medium"
+            },
+            {
+                id: 8, topic: "Redox Reactions", subConcept: "Balancing in Basic Medium", year: "NEET 2017",
+                question: "In basic medium, MnO₄⁻ + I⁻ → MnO₂ + I₂. The coefficient of OH⁻ in balanced equation is:",
+                options: [
+                    { id: "A", text: "2", isCorrect: false, explanation: "Incorrect. More OH⁻ needed to balance.", isCommonTrap: false },
+                    { id: "B", text: "4", isCorrect: true, explanation: "Correct! 2MnO₄⁻ + I⁻ + 2H₂O → 2MnO₂ + IO₃⁻ + 4OH⁻ (one possible balanced form)", isCommonTrap: false },
+                    { id: "C", text: "6", isCorrect: false, explanation: "This overbalances the equation.", isCommonTrap: false },
+                    { id: "D", text: "8", isCorrect: false, explanation: "Too many OH⁻ ions.", isCommonTrap: false }
+                ],
+                hint: "In basic medium: add OH⁻ and H₂O. Balance O with H₂O, then add OH⁻.",
+                correctAnswerExplanation: "Balance in acidic first, then convert H⁺ to H₂O by adding equal OH⁻.",
+                wrongAnswerExplanation: "Basic medium balancing requires adding OH⁻ to both sides for each H⁺.",
+                difficulty: "Hard"
+            },
+            {
+                id: 9, topic: "Redox Reactions", subConcept: "Equivalent Weight", year: "NEET 2018",
+                question: "The equivalent weight of KMnO₄ in acidic medium (Mn⁺⁷ → Mn²⁺) is: [Molar mass = 158]",
+                options: [
+                    { id: "A", text: "158", isCorrect: false, explanation: "This is molar mass, not equivalent weight.", isCommonTrap: true },
+                    { id: "B", text: "31.6", isCorrect: true, explanation: "Correct! Eq. wt = Molar mass/n-factor = 158/5 = 31.6 (5 electrons transferred)", isCommonTrap: false },
+                    { id: "C", text: "52.67", isCorrect: false, explanation: "This would be for 3e⁻ transfer, incorrect for acidic medium.", isCommonTrap: true },
+                    { id: "D", text: "79", isCorrect: false, explanation: "This is for 2e⁻ transfer, incorrect.", isCommonTrap: false }
+                ],
+                hint: "n-factor = change in oxidation number × number of atoms. Mn: +7 → +2",
+                correctAnswerExplanation: "In acidic: Mn⁺⁷ → Mn²⁺, change = 5. n-factor = 5. Eq wt = 158/5 = 31.6",
+                wrongAnswerExplanation: "Count total electrons gained/lost per formula unit.",
+                difficulty: "Medium"
+            },
+            {
+                id: 10, topic: "Redox Reactions", subConcept: "Intramolecular Redox", year: "NEET 2023",
+                question: "Which of the following is an intramolecular redox reaction?",
+                options: [
+                    { id: "A", text: "2KClO₃ → 2KCl + 3O₂", isCorrect: true, explanation: "Correct! Within KClO₃: Cl(+5→-1) reduced, O(-2→0) oxidized.", isCommonTrap: false },
+                    { id: "B", text: "Zn + CuSO₄ → ZnSO₄ + Cu", isCorrect: false, explanation: "Different compounds react - intermolecular redox.", isCommonTrap: true },
+                    { id: "C", text: "2H₂O₂ → 2H₂O + O₂", isCorrect: false, explanation: "Same compound in different molecules - not intramolecular.", isCommonTrap: true },
+                    { id: "D", text: "2Na + Cl₂ → 2NaCl", isCorrect: false, explanation: "Different substances - combination reaction.", isCommonTrap: false }
+                ],
+                hint: "Intramolecular: oxidation and reduction within same molecule.",
+                correctAnswerExplanation: "In KClO₃, chlorine is reduced and oxygen is oxidized within same molecule.",
+                wrongAnswerExplanation: "Both oxidation and reduction must occur within single molecule/compound.",
+                difficulty: "Medium"
+            },
+            {
+                id: 11, topic: "Redox Reactions", subConcept: "Oxidation Number Exceptions", year: "NEET 2022",
+                question: "In which compound does oxygen have oxidation number of +2?",
+                options: [
+                    { id: "A", text: "H₂O", isCorrect: false, explanation: "In H₂O, oxygen has -2 oxidation state.", isCommonTrap: false },
+                    { id: "B", text: "OF₂", isCorrect: true, explanation: "Correct! F is more electronegative than O. 2(-1) + x = 0 → x = +2", isCommonTrap: false },
+                    { id: "C", text: "Na₂O", isCorrect: false, explanation: "In Na₂O, oxygen has -2 oxidation state.", isCommonTrap: false },
+                    { id: "D", text: "H₂O₂", isCorrect: false, explanation: "In peroxides, oxygen has -1 oxidation state.", isCommonTrap: true }
+                ],
+                hint: "Oxygen is +2 only when bonded to more electronegative element (fluorine).",
+                correctAnswerExplanation: "Fluorine is most electronegative, always -1. So in OF₂, O must be +2.",
+                wrongAnswerExplanation: "Exception to O = -2 rule: when bonded to F, oxygen is positive.",
+                difficulty: "Easy"
+            },
+            {
+                id: 12, topic: "Redox Reactions", subConcept: "Comproportionation", year: "NEET 2021",
+                question: "Which reaction represents comproportionation?",
+                options: [
+                    { id: "A", text: "Fe²⁺ + Fe → Fe³⁺", isCorrect: false, explanation: "This is not balanced and incorrect.", isCommonTrap: false },
+                    { id: "B", text: "Cl₂ + 2OH⁻ → Cl⁻ + OCl⁻ + H₂O", isCorrect: false, explanation: "This is disproportionation, not comproportionation.", isCommonTrap: true },
+                    { id: "C", text: "2Fe³⁺ + Fe → 3Fe²⁺", isCorrect: true, explanation: "Correct! Fe⁰ oxidized and Fe³⁺ reduced both to Fe²⁺ (intermediate state).", isCommonTrap: false },
+                    { id: "D", text: "2H₂O₂ → 2H₂O + O₂", isCorrect: false, explanation: "This is disproportionation of H₂O₂.", isCommonTrap: true }
+                ],
+                hint: "Comproportionation: two different oxidation states → intermediate state.",
+                correctAnswerExplanation: "Fe(0) and Fe(+3) both convert to Fe(+2) - opposite of disproportionation.",
+                wrongAnswerExplanation: "Comproportionation is reverse of disproportionation.",
+                difficulty: "Hard"
+            },
+            {
+                id: 13, topic: "Redox Reactions", subConcept: "Nernst Equation Application", year: "NEET 2020",
+                question: "According to Nernst equation, electrode potential increases when:",
+                options: [
+                    { id: "A", text: "Concentration of ions in solution decreases", isCorrect: false, explanation: "Decreasing ion concentration decreases potential.", isCommonTrap: true },
+                    { id: "B", text: "Temperature increases", isCorrect: false, explanation: "Temperature increase has minimal effect on E.", isCommonTrap: false },
+                    { id: "C", text: "Concentration of ions in solution increases", isCorrect: true, explanation: "Correct! E = E° + (RT/nF)ln[oxidized]/[reduced]. Higher [oxidized] → higher E.", isCommonTrap: false },
+                    { id: "D", text: "Pressure increases", isCorrect: false, explanation: "Pressure doesn't directly affect electrode potential.", isCommonTrap: false }
+                ],
+                hint: "Nernst equation: E = E° + (0.059/n)log[oxidized form]/[reduced form] at 25°C",
+                correctAnswerExplanation: "Higher concentration of oxidized form increases electrode potential.",
+                wrongAnswerExplanation: "Electrode potential depends on ratio of oxidized to reduced species.",
+                difficulty: "Medium"
+            },
+            {
+                id: 14, topic: "Redox Reactions", subConcept: "Types of Redox Reactions", year: "NEET 2019",
+                question: "The reaction 3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O is an example of:",
+                options: [
+                    { id: "A", text: "Intermolecular redox", isCorrect: false, explanation: "Wrong type - involves same element.", isCommonTrap: false },
+                    { id: "B", text: "Disproportionation", isCorrect: true, explanation: "Correct! Cl₂(0) → Cl⁻(-1) and ClO₃⁻(+5). Same element oxidized and reduced.", isCommonTrap: false },
+                    { id: "C", text: "Combination", isCorrect: false, explanation: "This is not a simple combination reaction.", isCommonTrap: false },
+                    { id: "D", text: "Displacement", isCorrect: false, explanation: "No displacement occurs.", isCommonTrap: true }
+                ],
+                hint: "One reactant forms products with both lower and higher oxidation states.",
+                correctAnswerExplanation: "Cl in Cl₂ (0) goes to Cl⁻ (-1) and ClO₃⁻ (+5) simultaneously.",
+                wrongAnswerExplanation: "When same element both oxidized and reduced, it's disproportionation.",
+                difficulty: "Medium"
+            },
+            {
+                id: 15, topic: "Redox Reactions", subConcept: "Electrochemical Series", year: "NEET 2024",
+                question: "Based on electrochemical series, which is the strongest reducing agent?",
+                formula: "E°: Li⁺/Li = -3.05V, Na⁺/Na = -2.71V, Mg²⁺/Mg = -2.37V, Al³⁺/Al = -1.66V",
+                options: [
+                    { id: "A", text: "Li", isCorrect: true, explanation: "Correct! Most negative E° = strongest reducing agent. Li has E° = -3.05V", isCommonTrap: false },
+                    { id: "B", text: "Na", isCorrect: false, explanation: "Na is strong reducer but Li is stronger (more negative E°).", isCommonTrap: true },
+                    { id: "C", text: "Mg", isCorrect: false, explanation: "Mg is good reducer but not the strongest here.", isCommonTrap: false },
+                    { id: "D", text: "Al", isCorrect: false, explanation: "Al has least negative E° among these, weakest reducer.", isCommonTrap: false }
+                ],
+                hint: "Most negative standard reduction potential = strongest reducing agent.",
+                correctAnswerExplanation: "Reducing power order: Li > Na > Mg > Al (decreasing negativity of E°)",
+                wrongAnswerExplanation: "More negative E° means better electron donor = stronger reducing agent.",
+                difficulty: "Easy"
+            },
+            {
+                id: 16, topic: "Redox Reactions", subConcept: "Redox Titrations", year: "NEET 2018",
+                question: "In redox titration, KMnO₄ acts as:",
+                options: [
+                    { id: "A", text: "Reducing agent only", isCorrect: false, explanation: "KMnO₄ is a strong oxidizing agent, not reducing.", isCommonTrap: false },
+                    { id: "B", text: "Self-indicator", isCorrect: true, explanation: "Correct! KMnO₄ is purple. Endpoint is first permanent pink color. Self-indicating.", isCommonTrap: false },
+                    { id: "C", text: "External indicator", isCorrect: false, explanation: "No external indicator needed with KMnO₄.", isCommonTrap: true },
+                    { id: "D", text: "Catalyst", isCorrect: false, explanation: "KMnO₄ is reactant (oxidizing agent), not catalyst.", isCommonTrap: false }
+                ],
+                hint: "KMnO₄ has intense purple color. Becomes colorless when reduced to Mn²⁺.",
+                correctAnswerExplanation: "MnO₄⁻ (purple) → Mn²⁺ (colorless). Endpoint = first permanent pink tinge.",
+                wrongAnswerExplanation: "Self-indicator means color change indicates endpoint without external indicator.",
+                difficulty: "Easy"
+            },
+            {
+                id: 17, topic: "Redox Reactions", subConcept: "Oxidation Number Calculation", year: "NEET 2023",
+                question: "Average oxidation number of C in C₃O₂ (carbon suboxide) is:",
+                options: [
+                    { id: "A", text: "+4/3", isCorrect: true, explanation: "Correct! 3x + 2(-2) = 0 → 3x = +4 → x = +4/3 per carbon atom", isCommonTrap: false },
+                    { id: "B", text: "+4", isCorrect: false, explanation: "This is total, not average per atom.", isCommonTrap: true },
+                    { id: "C", text: "+2", isCorrect: false, explanation: "Incorrect calculation.", isCommonTrap: false },
+                    { id: "D", text: "+1", isCorrect: false, explanation: "This doesn't balance the equation.", isCommonTrap: false }
+                ],
+                hint: "Use algebraic method: sum of all oxidation numbers = 0 for neutral molecule.",
+                correctAnswerExplanation: "For C₃O₂: Let C = x. Then 3(x) + 2(-2) = 0 → x = +4/3",
+                wrongAnswerExplanation: "Average means total divided by number of atoms.",
+                difficulty: "Medium"
+            },
+            {
+                id: 18, topic: "Redox Reactions", subConcept: "Metal Activity Series", year: "NEET 2022",
+                question: "Which metal cannot displace hydrogen from dilute HCl?",
+                options: [
+                    { id: "A", text: "Zinc", isCorrect: false, explanation: "Zn is above H in activity series, can displace H₂.", isCommonTrap: false },
+                    { id: "B", text: "Iron", isCorrect: false, explanation: "Fe is above H in activity series, can displace H₂.", isCommonTrap: false },
+                    { id: "C", text: "Copper", isCorrect: true, explanation: "Correct! Cu is below H in activity series. Cannot displace H₂ from acids.", isCommonTrap: false },
+                    { id: "D", text: "Magnesium", isCorrect: false, explanation: "Mg is very reactive, easily displaces H₂.", isCommonTrap: false }
+                ],
+                hint: "Metals below H in electrochemical series cannot displace H₂ from acids.",
+                correctAnswerExplanation: "Cu has positive E° (+0.34V), less reactive than H. Cannot reduce H⁺ to H₂.",
+                wrongAnswerExplanation: "Only metals more reactive than H (negative E°) can displace H₂.",
+                difficulty: "Easy"
+            },
+            {
+                id: 19, topic: "Redox Reactions", subConcept: "Stock Notation", year: "NEET 2021",
+                question: "The Stock notation name for Fe₂(SO₄)₃ is:",
+                options: [
+                    { id: "A", text: "Iron(II) sulfate", isCorrect: false, explanation: "Incorrect. Fe has +3 oxidation state here, not +2.", isCommonTrap: true },
+                    { id: "B", text: "Iron(III) sulfate", isCorrect: true, explanation: "Correct! Fe has +3 oxidation state. Roman numeral III indicates this.", isCommonTrap: false },
+                    { id: "C", text: "Ferrous sulfate", isCorrect: false, explanation: "Ferrous refers to Fe²⁺, but this is Fe³⁺.", isCommonTrap: true },
+                    { id: "D", text: "Iron sulfate", isCorrect: false, explanation: "Must specify oxidation state in Stock notation.", isCommonTrap: false }
+                ],
+                hint: "Stock notation uses Roman numerals for oxidation state. Calculate Fe's oxidation number.",
+                correctAnswerExplanation: "Fe₂(SO₄)₃: 2(Fe) + 3(-2) = 0 → 2Fe = +6 → Fe = +3. Use (III).",
+                wrongAnswerExplanation: "Stock notation requires Roman numeral showing oxidation state in parentheses.",
+                difficulty: "Easy"
+            },
+            {
+                id: 20, topic: "Redox Reactions", subConcept: "Balancing Complex Equations", year: "NEET 2020",
+                question: "When the equation As₂S₃ + HNO₃ → H₃AsO₄ + H₂SO₄ + NO is balanced, the coefficient of HNO₃ is:",
+                options: [
+                    { id: "A", text: "20", isCorrect: false, explanation: "Incorrect coefficient.", isCommonTrap: false },
+                    { id: "B", text: "28", isCorrect: true, explanation: "Correct! 3As₂S₃ + 28HNO₃ + 4H₂O → 6H₃AsO₄ + 9H₂SO₄ + 28NO", isCommonTrap: false },
+                    { id: "C", text: "24", isCorrect: false, explanation: "This doesn't balance electrons.", isCommonTrap: true },
+                    { id: "D", text: "32", isCorrect: false, explanation: "Too many HNO₃ molecules.", isCommonTrap: false }
+                ],
+                hint: "As: -3→+5 (8e⁻ lost), S: -2→+6 (8e⁻ lost), N: +5→+2 (3e⁻ gained). Balance electrons.",
+                correctAnswerExplanation: "Total electrons lost = 2(8) + 3(8) = 40e⁻. Electrons gained = 28(3) = 84e⁻. Need balancing.",
+                wrongAnswerExplanation: "Use ion-electron method for complex redox balancing.",
+                difficulty: "Hard"
+            },
+            {
+                id: 21, topic: "Redox Reactions", subConcept: "Oxidation States in Ions", year: "NEET 2019",
+                question: "The oxidation state of Mn in MnO₄²⁻ is:",
+                options: [
+                    { id: "A", text: "+6", isCorrect: true, explanation: "Correct! x + 4(-2) = -2 → x = +6. This is manganate ion.", isCommonTrap: false },
+                    { id: "B", text: "+7", isCorrect: false, explanation: "This is Mn in MnO₄⁻ (permanganate), not MnO₄²⁻.", isCommonTrap: true },
+                    { id: "C", text: "+4", isCorrect: false, explanation: "This is Mn in MnO₂, not in MnO₄²⁻.", isCommonTrap: true },
+                    { id: "D", text: "+5", isCorrect: false, explanation: "Incorrect calculation.", isCommonTrap: false }
+                ],
+                hint: "Sum of oxidation numbers = charge on ion. O = -2, ion charge = -2",
+                correctAnswerExplanation: "MnO₄²⁻: Mn + 4(-2) = -2 → Mn = +6. Manganate has Mn(VI).",
+                wrongAnswerExplanation: "Don't confuse MnO₄²⁻ (manganate, +6) with MnO₄⁻ (permanganate, +7).",
+                difficulty: "Medium"
+            },
+            {
+                id: 22, topic: "Redox Reactions", subConcept: "Redox in Organic Compounds", year: "NEET 2024",
+                question: "In the conversion CH₃CH₂OH → CH₃CHO, carbon atom undergoes:",
+                options: [
+                    { id: "A", text: "Reduction", isCorrect: false, explanation: "C loses H atoms (gains bonds to O), this is oxidation.", isCommonTrap: true },
+                    { id: "B", text: "Oxidation", isCorrect: true, explanation: "Correct! C oxidation state: -1 → +1. Loss of hydrogen = oxidation.", isCommonTrap: false },
+                    { id: "C", text: "Neither oxidation nor reduction", isCorrect: false, explanation: "Clear change in oxidation state occurs.", isCommonTrap: false },
+                    { id: "D", text: "Disproportionation", isCorrect: false, explanation: "Only oxidation occurs, not simultaneous reduction.", isCommonTrap: false }
+                ],
+                hint: "Loss of H or gain of O = oxidation in organic compounds. Check C-H and C-O bonds.",
+                correctAnswerExplanation: "Alcohol → aldehyde. C-H bond replaced by C=O. Oxidation state increases.",
+                wrongAnswerExplanation: "In organics: removing H₂ or adding O = oxidation; adding H₂ = reduction.",
+                difficulty: "Medium"
+            },
+            {
+                id: 23, topic: "Redox Reactions", subConcept: "Balancing by Oxidation Number", year: "NEET 2018",
+                question: "For the reaction Cu + HNO₃ → Cu(NO₃)₂ + NO + H₂O, total change in oxidation number of N is:",
+                options: [
+                    { id: "A", text: "3", isCorrect: false, explanation: "This is change per N atom, not total.", isCommonTrap: true },
+                    { id: "B", text: "6", isCorrect: true, explanation: "Correct! 2N (+5→+2) = 2×3 = 6 total change. Balances Cu (0→+2) ×3.", isCommonTrap: false },
+                    { id: "C", text: "9", isCorrect: false, explanation: "Overcounted.", isCommonTrap: false },
+                    { id: "D", text: "2", isCorrect: false, explanation: "Undercounted.", isCommonTrap: false }
+                ],
+                hint: "N in HNO₃: +5. N in NO: +2. Count total N atoms reduced.",
+                correctAnswerExplanation: "3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O. 2N reduced, each loses 3, total = 6.",
+                wrongAnswerExplanation: "Total change = (change per atom) × (number of atoms undergoing change).",
+                difficulty: "Medium"
+            },
+            {
+                id: 24, topic: "Redox Reactions", subConcept: "Redox in Electrochemistry", year: "NEET 2023",
+                question: "In a galvanic cell, oxidation occurs at:",
+                options: [
+                    { id: "A", text: "Cathode", isCorrect: false, explanation: "Cathode is where reduction occurs.", isCommonTrap: true },
+                    { id: "B", text: "Anode", isCorrect: true, explanation: "Correct! Anode is site of oxidation in all electrochemical cells.", isCommonTrap: false },
+                    { id: "C", text: "Salt bridge", isCorrect: false, explanation: "Salt bridge maintains electrical neutrality, no redox reaction.", isCommonTrap: false },
+                    { id: "D", text: "Both electrodes", isCorrect: false, explanation: "Oxidation only at anode, reduction at cathode.", isCommonTrap: false }
+                ],
+                hint: "Remember: 'An Ox' and 'Red Cat' - Anode Oxidation, Reduction Cathode.",
+                correctAnswerExplanation: "Anode always site of oxidation (electron loss). Cathode site of reduction (electron gain).",
+                wrongAnswerExplanation: "Mnemonic: AN-OX (anode-oxidation), RED-CAT (reduction-cathode).",
+                difficulty: "Easy"
+            },
+            {
+                id: 25, topic: "Redox Reactions", subConcept: "Percentage Composition", year: "NEET 2022",
+                question: "In reaction: xFeSO₄ + yKMnO₄ + zH₂SO₄ → products (balanced), the ratio x:y is:",
+                options: [
+                    { id: "A", text: "5:1", isCorrect: true, explanation: "Correct! 10FeSO₄ + 2KMnO₄ + 8H₂SO₄ → 5Fe₂(SO₄)₃ + 2MnSO₄ + K₂SO₄ + 8H₂O. Ratio = 10:2 = 5:1", isCommonTrap: false },
+                    { id: "B", text: "1:5", isCorrect: false, explanation: "Reversed ratio.", isCommonTrap: true },
+                    { id: "C", text: "2:1", isCorrect: false, explanation: "Incorrect. Each Mn accepts 5e⁻, each Fe donates 1e⁻.", isCommonTrap: false },
+                    { id: "D", text: "1:1", isCorrect: false, explanation: "Doesn't balance electrons transferred.", isCommonTrap: false }
+                ],
+                hint: "Fe²⁺→Fe³⁺ (1e⁻ lost), Mn⁺⁷→Mn²⁺ (5e⁻ gained). Balance electrons.",
+                correctAnswerExplanation: "5Fe²⁺ lose 5e⁻ total, 1Mn⁺⁷ gains 5e⁻. But balanced equation shows 10:2 = 5:1.",
+                wrongAnswerExplanation: "Electrons lost by Fe must equal electrons gained by Mn.",
+                difficulty: "Medium"
+            }
+        ];
+
+        const TOTAL_QUESTIONS = 25;
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let hintOpen = {};
+        let explanationOpen = {};
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function formatFormula(text) {
+            return text.replace(/(\d+)/g, '<sub>$1</sub>')
+                      .replace(/([⁺⁻])(\d*)/g, (_, sign, num) => num ? `<sup>${sign}${num}</sup>` : `<sup>${sign}</sup>`)
+                      .replace(/(\^[+-]?\d+)/g, (match) => `<sup>${match.substring(1)}</sup>`);
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = questionsData.map((q, idx) => {
+                const answer = userAnswers[q.id];
+                let statusClass = '';
+                if (answer && answer.isCorrect !== null && answer.isCorrect !== undefined) {
+                    statusClass = answer.isCorrect ? 'correct' : 'wrong';
+                }
+                let currentClass = idx === currentQuestionIndex ? 'current' : '';
+                return `<button class="question-btn ${statusClass} ${currentClass}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function renderQuestion() {
+            const question = questionsData[currentQuestionIndex];
+            const savedAnswer = userAnswers[question.id];
+            
+            let shuffledOptions;
+            if (savedAnswer && savedAnswer.shuffledOptions) {
+                shuffledOptions = savedAnswer.shuffledOptions;
+            } else {
+                const optionsWithIndex = question.options.map((opt, idx) => ({ ...opt, originalIndex: idx }));
+                const shuffled = shuffleArray(optionsWithIndex);
+                const displayIds = ['A', 'B', 'C', 'D'];
+                shuffledOptions = shuffled.map((opt, idx) => ({ ...opt, displayId: displayIds[idx] }));
+                // Initialize answer object with shuffled options
+                if (!userAnswers[question.id]) {
+                    userAnswers[question.id] = { selectedOption: null, isCorrect: null, shuffledOptions };
+                }
+            }
+
+            const isSubmitted = savedAnswer && savedAnswer.isCorrect !== null;
+            const selectedDisplayId = savedAnswer ? savedAnswer.selectedOption : null;
+
+            const card = document.getElementById('question-card');
+            card.innerHTML = `
+                <div class="question-header">
+                    <div class="question-badges">
+                        <span class="badge badge-outline">Q${currentQuestionIndex + 1}/${TOTAL_QUESTIONS}</span>
+                        ${question.year ? `<span class="badge badge-year">${question.year}</span>` : ''}
+                        <span class="badge badge-outline">${question.difficulty}</span>
+                        <span class="badge badge-outline" style="margin-left:auto;">${question.subConcept}</span>
+                    </div>
+                    <h2 class="question-title">${question.question}</h2>
+                    ${question.formula ? `<div class="formula-box">${formatFormula(question.formula)}</div>` : ''}
+                </div>
+                <div class="question-body">
+                    <div class="hint-section">
+                        <button class="hint-btn" onclick="toggleHint(${question.id})" ${isSubmitted ? 'disabled' : ''}>
+                            <span>💡 ${hintOpen[question.id] ? 'Hide Hint' : 'Show Hint'}</span>
+                            <span class="chevron ${hintOpen[question.id] ? 'rotated' : ''}">▼</span>
+                        </button>
+                        ${hintOpen[question.id] ? `<div class="hint-content"><strong>Strategy Tip:</strong> ${question.hint}</div>` : ''}
+                    </div>
+                    <div class="options-list">
+                        ${shuffledOptions.map(opt => {
+                            let optionClass = '', icon = '', idClass = '';
+                            if (!isSubmitted) {
+                                if (selectedDisplayId === opt.displayId) optionClass = 'selected';
+                            } else {
+                                if (opt.isCorrect) { optionClass = 'correct'; icon = '<span class="option-icon" style="color:var(--success);font-size:1.25rem;">✓</span>'; }
+                                else if (selectedDisplayId === opt.displayId && !opt.isCorrect) { optionClass = 'wrong'; icon = '<span class="option-icon" style="color:var(--danger);font-size:1.25rem;">✗</span>'; }
+                                else optionClass = 'disabled';
+                            }
+                            idClass = opt.isCorrect ? 'correct' : (selectedDisplayId === opt.displayId && !opt.isCorrect ? 'wrong' : (selectedDisplayId === opt.displayId ? 'selected' : ''));
+                            return `<button class="option ${optionClass}" onclick="selectOption('${opt.displayId}')" ${isSubmitted ? 'disabled' : ''}>
+                                <span class="option-id ${idClass}">${opt.displayId}</span>
+                                <span class="option-text">${formatFormula(opt.text)}</span>${icon}
+                            </button>`;
+                        }).join('')}
+                    </div>
+                    ${!isSubmitted ? `<button class="submit-btn" onclick="submitAnswer()" ${!selectedDisplayId ? 'disabled' : ''}>Submit Answer</button>` : ''}
+                    ${isSubmitted ? `
+                        <div class="explanation-section" style="margin-top:1rem;">
+                            <button class="explanation-btn" onclick="toggleExplanation(${question.id})" style="width:100%;padding:0.625rem;background:transparent;border:none;color:var(--primary);font-size:0.875rem;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-radius:0.5rem;">
+                                <span>📖 ${explanationOpen[question.id] ? 'Hide Explanation' : 'View Detailed Explanation'}</span>
+                                <span class="chevron ${explanationOpen[question.id] ? 'rotated' : ''}">▼</span>
+                            </button>
+                            ${explanationOpen[question.id] ? `
+                                <div class="explanation-content" style="margin-top:0.75rem;">
+                                    <div class="explanation-box correct">
+                                        <h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#166534;"><span>✓</span> Correct Answer: Option ${shuffledOptions.find(o => o.isCorrect).displayId}</h4>
+                                        <p>${formatFormula(shuffledOptions.find(o => o.isCorrect).explanation)}</p>
+                                    </div>
+                                    ${selectedDisplayId && !shuffledOptions.find(o => o.displayId === selectedDisplayId).isCorrect ? `
+                                        <div class="explanation-box wrong">
+                                            <h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#991b1b;"><span>✗</span> Why Option ${selectedDisplayId} is Wrong</h4>
+                                            <p>${formatFormula(shuffledOptions.find(o => o.displayId === selectedDisplayId).explanation)}</p>
+                                            ${shuffledOptions.find(o => o.displayId === selectedDisplayId).isCommonTrap ? `<div class="trap-warning"><span>⚠️</span><span>This is a common NEET trap!</span></div>` : ''}
+                                        </div>
+                                    ` : ''}
+                                    <div class="explanation-box concept"><h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#1e40af;"><span>ℹ️</span> Key Concept</h4><p>${formatFormula(question.correctAnswerExplanation)}</p></div>
+                                    <div class="explanation-box mistake"><h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#92400e;"><span>💡</span> Avoid This Mistake</h4><p>${formatFormula(question.wrongAnswerExplanation)}</p></div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            document.getElementById('question-counter').textContent = `${currentQuestionIndex + 1} / ${TOTAL_QUESTIONS}`;
+            document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-next').disabled = currentQuestionIndex === TOTAL_QUESTIONS - 1;
+            renderNavigator();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            // Only count answers that have been submitted (isCorrect is not null)
+            const allAnswers = Object.values(userAnswers);
+            const answered = allAnswers.filter(a => a && a.isCorrect !== null && a.isCorrect !== undefined).length;
+            const correct = allAnswers.filter(a => a && a.isCorrect === true).length;
+            const wrong = allAnswers.filter(a => a && a.isCorrect === false).length;
+            
+            document.getElementById('progress-text').textContent = `${answered} of ${TOTAL_QUESTIONS} questions attempted`;
+            document.getElementById('progress-bar').style.width = `${(answered / TOTAL_QUESTIONS) * 100}%`;
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-remaining').textContent = TOTAL_QUESTIONS - answered;
+            document.getElementById('header-score').textContent = `${correct}/${TOTAL_QUESTIONS} Correct`;
+        }
+
+        function selectOption(displayId) {
+            const question = questionsData[currentQuestionIndex];
+            const answer = userAnswers[question.id];
+            if (!answer || answer.isCorrect !== null) return; // Already submitted or not initialized
+            userAnswers[question.id].selectedOption = displayId;
+            renderQuestion();
+        }
+
+        function submitAnswer() {
+            const question = questionsData[currentQuestionIndex];
+            const answer = userAnswers[question.id];
+            if (!answer || !answer.selectedOption) return; // No option selected
+            if (answer.isCorrect !== null) return; // Already submitted
+            
+            const selectedOpt = answer.shuffledOptions.find(o => o.displayId === answer.selectedOption);
+            if (selectedOpt) {
+                userAnswers[question.id].isCorrect = selectedOpt.isCorrect;
+                explanationOpen[question.id] = true;
+                renderQuestion();
+            }
+        }
+
+        function toggleHint(qid) { hintOpen[qid] = !hintOpen[qid]; renderQuestion(); }
+        function toggleExplanation(qid) { explanationOpen[qid] = !explanationOpen[qid]; renderQuestion(); }
+        function nextQuestion() { if (currentQuestionIndex < TOTAL_QUESTIONS - 1) { currentQuestionIndex++; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); } }
+        function prevQuestion() { if (currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); } }
+        function jumpToQuestion(idx) { currentQuestionIndex = idx; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); }
+        function resetProgress() { if (confirm('Reset all progress? This will clear all your answers.')) { currentQuestionIndex = 0; userAnswers = {}; hintOpen = {}; explanationOpen = {}; renderQuestion(); } }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            if (tab === 'practice') {
+                document.getElementById('practice-mode').classList.remove('hidden');
+                document.getElementById('answerkey-mode').classList.add('hidden');
+                renderQuestion();
+            } else {
+                document.getElementById('practice-mode').classList.add('hidden');
+                document.getElementById('answerkey-mode').classList.remove('hidden');
+                renderAnswerKey();
+            }
+        }
+
+        function renderAnswerKey() {
+            const allAnswers = Object.values(userAnswers);
+            const answered = allAnswers.filter(a => a && a.isCorrect !== null && a.isCorrect !== undefined).length;
+            const correct = allAnswers.filter(a => a && a.isCorrect === true).length;
+            const wrong = allAnswers.filter(a => a && a.isCorrect === false).length;
+            const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+            
+            document.getElementById('perf-correct').textContent = correct;
+            document.getElementById('perf-wrong').textContent = wrong;
+            document.getElementById('perf-attempted').textContent = answered;
+            document.getElementById('perf-percentage').textContent = `${pct}%`;
+            
+            let msg = 'Start practicing to see your performance!', cls = '';
+            if (answered > 0) {
+                if (pct >= 80) { msg = '🎉 Excellent! NEET Ready!'; cls = 'color:var(--success);'; }
+                else if (pct >= 60) { msg = '👍 Good! Keep Practicing!'; cls = 'color:var(--primary);'; }
+                else if (pct >= 40) { msg = '📚 Needs Improvement'; cls = 'color:var(--warning);'; }
+                else { msg = '⚠️ More Practice Required'; cls = 'color:var(--danger);'; }
+            }
+            const el = document.getElementById('perf-message');
+            el.textContent = msg; el.style = cls;
+
+            document.getElementById('answer-key-list').innerHTML = questionsData.map((q, idx) => {
+                const ans = userAnswers[q.id];
+                const correctOpt = q.options.find(o => o.isCorrect);
+                let icon = '○', cls = 'unattempted', status = '<span style="color:#9ca3af;">Not Attempted</span>';
+                if (ans && ans.isCorrect !== null && ans.isCorrect !== undefined) {
+                    if (ans.isCorrect === true) { 
+                        icon = '✓'; 
+                        cls = 'correct'; 
+                        status = '<span style="color:var(--success);font-weight:500;">Correct</span>'; 
+                    } else { 
+                        icon = '✗'; 
+                        cls = 'wrong'; 
+                        status = '<span style="color:var(--danger);font-weight:500;">Wrong</span>'; 
+                    }
+                }
+                return `
+                    <div class="answer-item">
+                        <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+                            <span class="status-icon ${cls}">${icon}</span>
+                            <div style="flex:1;">
+                                <div class="question-badges" style="margin-bottom:0.5rem;">
+                                    <span class="badge badge-outline">Q${idx + 1}</span>
+                                    ${q.year ? `<span class="badge badge-year">${q.year}</span>` : ''}
+                                    <span class="badge badge-outline">${q.subConcept}</span>
+                                </div>
+                                <p style="font-weight:500;margin-bottom:0.5rem;">${q.question}</p>
+                                ${q.formula ? `<div style="padding:0.5rem;background:var(--gray-100);border-radius:0.375rem;margin:0.5rem 0;font-family:monospace;font-size:0.9rem;">${formatFormula(q.formula)}</div>` : ''}
+                                <div style="display:flex;gap:1rem;margin-top:0.75rem;font-size:0.875rem;flex-wrap:wrap;">
+                                    <span><strong style="color:#166534;">Correct:</strong> ${correctOpt.id}. ${formatFormula(correctOpt.text)}</span>
+                                    ${status}
+                                </div>
+                                <div class="answer-explanation"><strong style="color:#166534;">Explanation:</strong> ${formatFormula(correctOpt.explanation)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const topics = [...new Set(questionsData.map(q => q.subConcept))];
+            document.getElementById('topic-grid').innerHTML = topics.map(topic => {
+                const tq = questionsData.filter(q => q.subConcept === topic);
+                const tc = tq.filter(q => {
+                    const ans = userAnswers[q.id];
+                    return ans && ans.isCorrect === true;
+                }).length;
+                const ta = tq.filter(q => {
+                    const ans = userAnswers[q.id];
+                    return ans && ans.isCorrect !== null && ans.isCorrect !== undefined;
+                }).length;
+                const tp = ta > 0 ? Math.round((tc / ta) * 100) : 0;
+                const good = tp >= 60;
+                return `
+                    <div class="topic-item">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                            <span style="font-weight:500;font-size:0.875rem;">${topic}</span>
+                            <span style="font-weight:600;color:${good ? 'var(--success)' : 'var(--danger)'};">${tc}/${tq.length}</span>
+                        </div>
+                        <div class="topic-bar"><div class="topic-fill ${good ? 'good' : 'bad'}" style="width:${tp}%"></div></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderQuestion);
+    </script>
+</body>
+</html>

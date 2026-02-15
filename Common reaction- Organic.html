@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET Chemistry - Organic Reaction Types</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #8b5cf6; --primary-dark: #7c3aed; /* Purple theme for General Organic */
+            --success: #10b981; --success-light: #d1fae5;
+            --danger: #ef4444; --danger-light: #fee2e2;
+            --warning: #f59e0b; --warning-light: #fef3c7;
+            --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+            --gray-300: #d1d5db; --gray-600: #4b5563;
+            --gray-800: #1f2937; --white: #ffffff;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f3e8ff 0%, #fff 50%, #fef3c7 100%);
+            min-height: 100vh; color: var(--gray-800); line-height: 1.6;
+        }
+        .header {
+            background: rgba(255,255,255,0.9); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .header-content {
+            max-width: 1200px; margin: 0 auto; padding: 1rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo { display: flex; align-items: center; gap: 0.75rem; }
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.25rem;
+        }
+        .logo-text h1 {
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo-text p { font-size: 0.75rem; color: var(--gray-600); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
+        .tabs {
+            display: flex; justify-content: center; margin-bottom: 1.5rem;
+            background: var(--gray-100); padding: 0.25rem; border-radius: 0.5rem;
+            max-width: 400px; margin-left: auto; margin-right: auto;
+        }
+        .tab {
+            flex: 1; padding: 0.625rem 1rem; border: none; background: transparent;
+            cursor: pointer; font-size: 0.875rem; font-weight: 500;
+            border-radius: 0.375rem; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .tab.active { background: white; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .progress-card {
+            background: white; border-radius: 0.75rem; padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem;
+        }
+        .progress-header { display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 0.5rem; }
+        .progress-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #8b5cf6, #ec4899); border-radius: 4px; transition: width 0.3s; }
+        .main-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (min-width: 1024px) { .main-layout { grid-template-columns: 280px 1fr; } }
+        .navigator {
+            background: white; border-radius: 0.75rem; padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); height: fit-content; position: sticky; top: 80px;
+        }
+        .question-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+        .question-btn {
+            width: 40px; height: 40px; border: none; border-radius: 0.5rem;
+            font-size: 0.875rem; font-weight: 500; cursor: pointer;
+            background: var(--gray-100); transition: all 0.2s;
+        }
+        .question-btn:hover { transform: scale(1.05); }
+        .question-btn.current { box-shadow: 0 0 0 2px var(--primary), 0 0 0 4px white; }
+        .question-btn.correct { background: var(--success); color: white; }
+        .question-btn.wrong { background: var(--danger); color: white; }
+        .question-card {
+            background: white; border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); overflow: hidden;
+        }
+        .question-header { padding: 1.25rem; border-bottom: 1px solid var(--gray-100); }
+        .question-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .badge {
+            padding: 0.25rem 0.5rem; border-radius: 0.25rem;
+            font-size: 0.75rem; font-weight: 500;
+        }
+        .badge-outline { border: 1px solid var(--gray-300); color: var(--gray-600); }
+        .badge-year { background: #fef3c7; color: #92400e; }
+        .question-title { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+        .structure-box {
+            margin: 1rem auto; padding: 1rem; background: var(--gray-50);
+            border-radius: 0.5rem; border: 1px solid var(--gray-200);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 150px;
+        }
+        .question-body { padding: 1.25rem; }
+        .hint-btn {
+            width: 100%; padding: 0.625rem; background: transparent; border: none;
+            color: #d97706; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between;
+            border-radius: 0.5rem;
+        }
+        .hint-btn:hover:not(:disabled) { background: #fef3c7; }
+        .hint-content {
+            padding: 0.75rem; background: #fef3c7; border: 1px solid #fcd34d;
+            border-radius: 0.5rem; margin-top: 0.5rem; font-size: 0.875rem; color: #92400e;
+        }
+        .options-list { display: flex; flex-direction: column; gap: 0.75rem; }
+        .option {
+            display: flex; align-items: flex-start; gap: 0.75rem; padding: 1rem;
+            border: 1px solid var(--gray-200); border-radius: 0.5rem;
+            cursor: pointer; transition: all 0.2s; text-align: left; width: 100%; background: white;
+        }
+        .option:hover:not(:disabled) { border-color: var(--primary); background: #f5f3ff; }
+        .option.selected { border-color: var(--primary); background: #f5f3ff; border-width: 2px; }
+        .option.correct { border-color: var(--success); background: var(--success-light); border-width: 2px; }
+        .option.wrong { border-color: var(--danger); background: var(--danger-light); border-width: 2px; }
+        .option-id {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.875rem; font-weight: 600; flex-shrink: 0;
+            background: var(--gray-200); color: var(--gray-700);
+        }
+        .option.selected .option-id { background: var(--primary); color: white; }
+        .option.correct .option-id { background: var(--success); color: white; }
+        .option.wrong .option-id { background: var(--danger); color: white; }
+        .option-text { flex: 1; font-size: 0.9375rem; line-height: 1.5; }
+        .submit-btn {
+            width: 100%; padding: 0.875rem; background: var(--primary); color: white;
+            border: none; border-radius: 0.5rem; font-size: 1rem; font-weight: 600;
+            cursor: pointer; margin-top: 1rem;
+        }
+        .submit-btn:hover:not(:disabled) { background: var(--primary-dark); }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .explanation-box {
+            padding: 0.875rem; border-radius: 0.5rem; font-size: 0.875rem; margin-bottom: 0.75rem;
+        }
+        .explanation-box.correct { background: var(--success-light); border: 1px solid #86efac; }
+        .explanation-box.wrong { background: var(--danger-light); border: 1px solid #fca5a5; }
+        .explanation-box.concept { background: #f5f3ff; border: 1px solid #a78bfa; }
+        .explanation-box.mistake { background: #fef3c7; border: 1px solid #fcd34d; }
+        .trap-warning { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.5rem; font-size: 0.75rem; color: var(--danger); font-weight: 500; }
+        .question-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+        .nav-btn {
+            padding: 0.625rem 1rem; background: white; border: 1px solid var(--gray-300);
+            border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+        }
+        .nav-btn:hover:not(:disabled) { background: var(--gray-100); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .reset-btn { display: block; margin: 1.5rem auto 0; padding: 0.5rem 1rem; background: transparent; border: none; color: var(--gray-500); font-size: 0.875rem; cursor: pointer; }
+        .reset-btn:hover { color: var(--danger); }
+        .performance-card { background: white; border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+        .stat-box { text-align: center; padding: 1rem; background: var(--gray-100); border-radius: 0.5rem; }
+        .stat-box .number { font-size: 2rem; font-weight: 700; }
+        .stat-box.correct .number { color: var(--success); }
+        .stat-box.wrong .number { color: var(--danger); }
+        .answer-key-list { background: white; border-radius: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); max-height: 600px; overflow-y: auto; }
+        .answer-item { padding: 1.25rem; border-bottom: 1px solid var(--gray-200); }
+        .status-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .status-icon.correct { color: var(--success); }
+        .status-icon.wrong { color: var(--danger); }
+        .answer-explanation { margin-top: 0.75rem; padding: 0.75rem; background: var(--success-light); border: 1px solid #86efac; border-radius: 0.5rem; font-size: 0.875rem; }
+        .topic-analysis { background: white; border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-top: 1.5rem; }
+        .topic-item { padding: 0.75rem; border: 1px solid var(--gray-200); border-radius: 0.5rem; margin-bottom: 0.75rem; }
+        .topic-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; margin-top: 0.5rem; }
+        .topic-fill { height: 100%; border-radius: 4px; }
+        .topic-fill.good { background: var(--success); }
+        .topic-fill.bad { background: var(--danger); }
+        .footer { background: white; border-top: 1px solid var(--gray-200); margin-top: 3rem; padding: 1.5rem 1rem; text-align: center; }
+        .hidden { display: none !important; }
+        .chevron { transition: transform 0.2s; }
+        .chevron.rotated { transform: rotate(180deg); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⚗️</div>
+                <div class="logo-text">
+                    <h1>NEET Chemistry</h1>
+                    <p>Organic Reaction Types</p>
+                </div>
+            </div>
+            <div class="score-display">
+                <span>🧪</span>
+                <span id="header-score">0/25 Correct</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" id="tab-practice" onclick="switchTab('practice')">🎓 Practice Mode</button>
+            <button class="tab" id="tab-answerkey" onclick="switchTab('answerkey')">📖 Answer Key</button>
+        </div>
+
+        <div id="practice-mode">
+            <div class="progress-card">
+                <div class="progress-header">
+                    <span>Your Progress</span>
+                    <span id="progress-text">0 of 25 questions attempted</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="progress-stats" style="display:flex;justify-content:space-between;margin-top:0.5rem;font-size:0.75rem;color:var(--gray-600);">
+                    <span style="color:var(--success);">✓ <span id="stat-correct">0</span> Correct</span>
+                    <span style="color:var(--danger);">✗ <span id="stat-wrong">0</span> Incorrect</span>
+                    <span>○ <span id="stat-remaining">25</span> Remaining</span>
+                </div>
+            </div>
+
+            <div class="main-layout">
+                <div class="navigator">
+                    <h3 style="font-size:0.875rem;font-weight:600;margin-bottom:1rem;">☰ Question Navigator</h3>
+                    <div class="question-grid" id="question-grid"></div>
+                    <div style="margin-top:1rem;font-size:0.75rem;">
+                        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.375rem;"><div style="width:12px;height:12px;background:var(--success);border-radius:2px;"></div><span>Correct</span></div>
+                        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.375rem;"><div style="width:12px;height:12px;background:var(--danger);border-radius:2px;"></div><span>Incorrect</span></div>
+                        <div style="display:flex;align-items:center;gap:0.5rem;"><div style="width:12px;height:12px;background:var(--gray-200);border-radius:2px;"></div><span>Unattempted</span></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="question-card" id="question-card"></div>
+                    <div class="question-nav">
+                        <button class="nav-btn" id="btn-prev" onclick="prevQuestion()" disabled>← Previous</button>
+                        <span id="question-counter">1 / 25</span>
+                        <button class="nav-btn" id="btn-next" onclick="nextQuestion()">Next →</button>
+                    </div>
+                    <button class="reset-btn" onclick="resetProgress()">🔄 Reset Progress</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="answerkey-mode" class="hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <h2 style="font-size:1.5rem;">📖 Complete Answer Key</h2>
+                <button class="nav-btn" onclick="switchTab('practice')">Back to Practice</button>
+            </div>
+            <div class="performance-card">
+                <h3 style="margin-bottom:1rem;">📊 Performance Summary</h3>
+                <div class="stats-grid">
+                    <div class="stat-box correct"><div class="number" id="perf-correct">0</div><div class="label">Correct</div></div>
+                    <div class="stat-box wrong"><div class="number" id="perf-wrong">0</div><div class="label">Incorrect</div></div>
+                    <div class="stat-box" style="background:var(--gray-100);"><div class="number" id="perf-attempted" style="color:var(--primary);">0</div><div class="label">Attempted</div></div>
+                    <div class="stat-box" style="background:var(--gray-100);"><div class="number" id="perf-percentage" style="color:var(--warning);">0%</div><div class="label">Score</div></div>
+                </div>
+                <div class="performance-message" id="perf-message" style="margin-top:1rem;text-align:center;font-weight:500;">Start practicing to see your performance!</div>
+            </div>
+            <div class="answer-key-list" id="answer-key-list"></div>
+            <div class="topic-analysis">
+                <h3 style="margin-bottom:1rem;">💡 Topic-wise Analysis</h3>
+                <div class="topic-grid" id="topic-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p style="font-weight:500;">🎓 NEET Chemistry Practice Module</p>
+        <p style="font-size:0.875rem;color:var(--gray-600);margin-top:0.5rem;">25 Questions • Reaction Mechanisms • Grade 11 & 12 NCERT</p>
+        <p style="font-size:0.75rem;color:var(--gray-500);margin-top:0.5rem;">Substitution, Addition, Elimination, and Rearrangement Reactions</p>
+    </footer>
+
+    <script>
+        const questionsData = [
+            {
+                id: 1, topic: "Substitution Reactions", subConcept: "SN2 Mechanism", year: "NEET 2023",
+                question: "Which of the following alkyl halides undergoes SN2 reaction most rapidly?",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Rate of SN2 Reaction:</text>
+                    <text x="10" y="60" font-size="12">Dependent on steric hindrance</text>
+                    <path d="M 220,50 L 250,50 L 240,40 M 250,50 L 240,60" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="10" y="85" font-size="12" fill="#666">Nu⁻ attacks from back side</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "CH₃-CH₂-Cl (Primary)", isCorrect: false, explanation: "Primary is fast, but Methyl is faster due to least sterics.", isCommonTrap: true },
+                    { id: "B", text: "CH₃-Cl (Methyl)", isCorrect: true, explanation: "Correct! Methyl halides have the least steric hindrance, allowing easiest backside attack by nucleophile.", isCommonTrap: false },
+                    { id: "C", text: "(CH₃)₂CH-Cl (Secondary)", isCorrect: false, explanation: "Slower than primary due to steric hindrance.", isCommonTrap: false },
+                    { id: "D", text: "(CH₃)₃C-Cl (Tertiary)", isCorrect: false, explanation: "Does not undergo SN2; steric crowding prevents backside attack.", isCommonTrap: false }
+                ],
+                hint: "SN2 reactivity order: Methyl > 1° > 2° > 3°. Steric hindrance is the key factor.",
+                correctAnswerExplanation: "In SN2, the nucleophile attacks from the rear. Less crowding (steric hindrance) means faster reaction. Methyl group is smallest.",
+                wrongAnswerExplanation: "Tertiary halides block backside attack completely (favors SN1/E1). Primary is good, but Methyl is best.",
+                difficulty: "Easy"
+            },
+            {
+                id: 2, topic: "Elimination Reactions", subConcept: "Saytzeff Rule", year: "NEET 2021",
+                question: "Dehydrohalogenation of 2-bromobutane with alcoholic KOH gives mainly:",
+                structure: `<svg width="300" height="120" viewBox="0 0 300 120">
+                    <text x="10" y="25" font-size="14" font-weight="bold">CH₃-CH(Br)-CH₂-CH₃ + KOH(alc)</text>
+                    <line x1="140" y1="40" x2="160" y2="60" stroke="black" stroke-width="1"/>
+                    <text x="10" y="60" font-size="12">Elimination (E2)</text>
+                    <text x="10" y="90" font-size="12" color="red">Saytzeff vs Hofmann?</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "1-Butene (Minor product)", isCorrect: false, explanation: "This is the Hofmann product (less substituted), formed in minor amounts.", isCommonTrap: true },
+                    { id: "B", text: "2-Butene (Major product)", isCorrect: true, explanation: "Correct! According to Saytzeff rule, the more substituted alkene (more stable) is the major product.", isCommonTrap: false },
+                    { id: "C", text: "Butan-2-ol", isCorrect: false, explanation: "This would be Substitution (SN2), which happens with Aqueous KOH, not Alcoholic.", isCommonTrap: true },
+                    { id: "D", text: "Butan-1-ol", isCorrect: false, explanation: "Primary alcohol formation is not favored here.", isCommonTrap: false }
+                ],
+                hint: "Alcoholic KOH favors Elimination. Saytzeff rule: 'Poor gets poorer' (remove H from C with fewer H).",
+                correctAnswerExplanation: "Major product is the more highly substituted alkene (Saytzeff product). 2-Butene has 2 alkyl groups attached to C=C, 1-Butene has only 1.",
+                wrongAnswerExplanation: "Aqueous KOH leads to substitution (-OH). Alcoholic KOH leads to elimination (alkene).",
+                difficulty: "Medium"
+            },
+            {
+                id: 3, topic: "Addition Reactions", subConcept: "Markovnikov's Rule", year: "NEET 2020",
+                question: "Reaction of propene with HBr yields:",
+                structure: `<svg width="280" height="100" viewBox="0 0 280 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">CH₃-CH=CH₂ + HBr → ?</text>
+                    <text x="10" y="60" font-size="12">Electrophilic Addition</text>
+                    <text x="10" y="85" font-size="12" fill="#666">No Peroxide present</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "1-Bromopropane", isCorrect: false, explanation: "This is the Anti-Markovnikov product (formed only with peroxides).", isCommonTrap: true },
+                    { id: "B", text: "2-Bromopropane", isCorrect: true, explanation: "Correct! H⁺ adds to C with more H (C1) to form stable 2° carbocation. Br⁻ attacks C2.", isCommonTrap: false },
+                    { id: "C", text: "1,2-Dibromopropane", isCorrect: false, explanation: "Requires Br₂, not HBr.", isCommonTrap: false },
+                    { id: "D", text: "Propane", isCorrect: false, explanation: "Reduction reaction, not addition of HBr.", isCommonTrap: false }
+                ],
+                hint: "Markovnikov's Rule: Negative part of addendum (Br⁻) goes to carbon with fewer Hydrogens.",
+                correctAnswerExplanation: "Mechanism proceeds via most stable carbocation. 2° carbocation is more stable than 1°, so Br attaches to the middle carbon.",
+                wrongAnswerExplanation: "Watch out for 'Peroxide effect'. Without peroxide, HBr always follows Markovnikov addition.",
+                difficulty: "Easy"
+            },
+            {
+                id: 4, topic: "Rearrangement", subConcept: "Carbocation Shift", year: "NEET 2022",
+                question: "Dehydration of 3,3-dimethylbutan-2-ol gives majorly:",
+                structure: `<svg width="300" height="120" viewBox="0 0 300 120">
+                    <text x="10" y="25" font-size="13" font-weight="bold">Acid Catalyzed Dehydration</text>
+                    <text x="10" y="50" font-size="13">(CH₃)₃C-CH(OH)-CH₃</text>
+                    <text x="10" y="75" font-size="13">↓ H⁺, Heat</text>
+                    <text x="10" y="100" font-size="12" color="red">Rearrangement?</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "3,3-Dimethyl-1-butene", isCorrect: false, explanation: "Minor product formed without rearrangement.", isCommonTrap: false },
+                    { id: "B", text: "2,3-Dimethyl-2-butene", isCorrect: true, explanation: "Correct! 2° carbocation forms, then 1,2-methyl shift occurs to form stable 3° carbocation. Elimination follows.", isCommonTrap: false },
+                    { id: "C", text: "3,3-Dimethyl-2-butene", isCorrect: false, explanation: "Product not possible without violating valency or rearrangement logic.", isCommonTrap: true },
+                    { id: "D", text: "2,3-Dimethyl-1-butene", isCorrect: false, explanation: "Minor product.", isCommonTrap: false }
+                ],
+                hint: "Secondary carbocation is formed first. Check if it can rearrange to a Tertiary one via Methyl Shift.",
+                correctAnswerExplanation: "Initial 2° Carbocation → 1,2-Methyl Shift → Stable 3° Carbocation → Loss of H⁺ → Tetrasubstituted alkene (most stable).",
+                wrongAnswerExplanation: "Always check for carbocation rearrangement (Hydride or Methyl shift) in E1 reactions of alcohols.",
+                difficulty: "Hard"
+            },
+            {
+                id: 5, topic: "Addition Reactions", subConcept: "Anti-Markovnikov", year: "NEET 2019",
+                question: "In the presence of benzoyl peroxide, addition of HBr to propene gives:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Peroxide Effect (Kharasch)</text>
+                    <text x="10" y="55" font-size="12">CH₃-CH=CH₂ + HBr + R₂O₂</text>
+                    <text x="10" y="80" font-size="12">Free Radical Mechanism</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "2-Bromopropane", isCorrect: false, explanation: "This is the Markovnikov product (Ionic mechanism).", isCommonTrap: true },
+                    { id: "B", text: "1-Bromopropane", isCorrect: true, explanation: "Correct! Peroxide effect (Free Radical Addition) leads to Anti-Markovnikov product.", isCommonTrap: false },
+                    { id: "C", text: "Allyl bromide", isCorrect: false, explanation: "Substitution product, happens with NBS or high temp, not simple addition.", isCommonTrap: false },
+                    { id: "D", text: "n-Propyl alcohol", isCorrect: false, explanation: "Irrelevant product.", isCommonTrap: false }
+                ],
+                hint: "Peroxides generate free radicals. Br radical attacks first at the terminal carbon to form a stable 2° radical.",
+                correctAnswerExplanation: "Mechanism: Free radical addition. Br• adds to terminal carbon to generate stable secondary carbon radical. Then H• adds.",
+                wrongAnswerExplanation: "This effect is unique to HBr. HCl and HI do not show peroxide effect.",
+                difficulty: "Medium"
+            },
+            {
+                id: 6, topic: "Nucleophilic Addition", subConcept: "Carbonyl Reactivity", year: "NEET 2021",
+                question: "Which compound is most reactive towards nucleophilic addition?",
+                structure: `<svg width="280" height="100" viewBox="0 0 280 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Reactivity: Aldehyde vs Ketone</text>
+                    <text x="10" y="60" font-size="12">Factors: Steric & Electronic</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Acetone (CH₃COCH₃)", isCorrect: false, explanation: "Ketones are less reactive than aldehydes (steric + inductive effect).", isCommonTrap: false },
+                    { id: "B", text: "Acetaldehyde (CH₃CHO)", isCorrect: false, explanation: "More reactive than acetone, but less than formaldehyde.", isCommonTrap: true },
+                    { id: "C", text: "Formaldehyde (HCHO)", isCorrect: true, explanation: "Correct! Least steric hindrance and no electron-donating alkyl groups to reduce electrophilicity of Carbon.", isCommonTrap: false },
+                    { id: "D", text: "Benzophenone (PhCOPh)", isCorrect: false, explanation: "Least reactive due to bulky phenyl groups and resonance.", isCommonTrap: false }
+                ],
+                hint: "Nucleophile attacks Carbonyl Carbon (C=O). Look for the least crowded and most positive carbon.",
+                correctAnswerExplanation: "HCHO has no alkyl groups. Alkyl groups are electron releasing (+I), which reduces positive charge on Carbon and causes steric hindrance.",
+                wrongAnswerExplanation: "Order: Formaldehyde > Aldehydes > Ketones > Aromatic Ketones.",
+                difficulty: "Medium"
+            },
+            {
+                id: 7, topic: "Substitution Reactions", subConcept: "SN1 vs SN2", year: "NEET 2018",
+                question: "Which solvent favors SN1 mechanism?",
+                structure: `<svg width="280" height="80" viewBox="0 0 280 80">
+                    <text x="10" y="25" font-size="14" font-weight="bold">Solvent Role</text>
+                    <text x="10" y="50" font-size="12">Ionization of C-X bond needed</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Acetone (Polar Aprotic)", isCorrect: false, explanation: "Favors SN2 (solvates cation only, leaves nucleophile free).", isCommonTrap: true },
+                    { id: "B", text: "DMF (Polar Aprotic)", isCorrect: false, explanation: "Strongly favors SN2.", isCommonTrap: false },
+                    { id: "C", text: "Water/Ethanol (Polar Protic)", isCorrect: true, explanation: "Correct! Protic solvents stabilize the carbocation and leaving group via H-bonding, aiding ionization.", isCommonTrap: false },
+                    { id: "D", text: "Benzene (Non-polar)", isCorrect: false, explanation: "Does not support ionic mechanisms well.", isCommonTrap: false }
+                ],
+                hint: "SN1 involves carbocation formation (ionization). Needs a solvent that stabilizes ions (high dielectric, H-bonding).",
+                correctAnswerExplanation: "Polar Protic solvents (Water, Alcohols, Acids) solvate both cations and anions, stabilizing the transition state for ionization.",
+                wrongAnswerExplanation: "Polar Aprotic (DMSO, DMF, Acetone) favor SN2 by increasing nucleophile activity.",
+                difficulty: "Medium"
+            },
+            {
+                id: 8, topic: "Nucleophilic Addition", subConcept: "Grignard Reagent", year: "NEET 2022",
+                question: "Reaction of Methyl Magnesium Bromide with Acetone followed by hydrolysis gives:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="25" font-size="14" font-weight="bold">CH₃MgBr + (CH₃)₂C=O → ?</text>
+                    <text x="10" y="55" font-size="12">1. Nucleophilic Attack</text>
+                    <text x="10" y="80" font-size="12">2. H₃O⁺ Hydrolysis</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Primary Alcohol", isCorrect: false, explanation: "Grignard + Formaldehyde gives 1° Alcohol.", isCommonTrap: false },
+                    { id: "B", text: "Secondary Alcohol", isCorrect: false, explanation: "Grignard + Aldehyde (other than HCHO) gives 2° Alcohol.", isCommonTrap: true },
+                    { id: "C", text: "Tertiary Alcohol", isCorrect: true, explanation: "Correct! Grignard + Ketone always yields Tertiary Alcohol.", isCommonTrap: false },
+                    { id: "D", text: "Carboxylic Acid", isCorrect: false, explanation: "Grignard + CO₂ gives Carboxylic Acid.", isCommonTrap: false }
+                ],
+                hint: "Grignard (R⁻) attacks the carbonyl carbon. Ketone has 2 R groups. Adding another R makes 3 R groups on C.",
+                correctAnswerExplanation: "Acetone (Ketone) + CH₃MgBr → (CH₃)₃C-OMgBr. Hydrolysis gives tert-butyl alcohol (3° alcohol).",
+                wrongAnswerExplanation: "Memorize: HCHO → 1°, RCHO → 2°, RCOR → 3° alcohols with Grignard.",
+                difficulty: "Medium"
+            },
+            {
+                id: 9, topic: "Substitution Reactions", subConcept: "SN1 Stereochemistry", year: "NEET 2020",
+                question: "Hydrolysis of an optically active 3° alkyl halide via SN1 results in:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Stereochemistry of SN1</text>
+                    <text x="10" y="60" font-size="12">Intermediate: Planar Carbocation</text>
+                    <line x1="180" y1="50" x2="220" y2="50" stroke="black" stroke-width="2"/>
+                    <text x="230" y="55" font-size="12">sp² Hybridized</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Total Inversion of configuration", isCorrect: false, explanation: "Characteristic of SN2, not SN1.", isCommonTrap: true },
+                    { id: "B", text: "Total Retention of configuration", isCorrect: false, explanation: "Rarely happens pure.", isCommonTrap: false },
+                    { id: "C", text: "Racemization", isCorrect: true, explanation: "Correct! Nucleophile can attack planar carbocation from either side (top or bottom) with equal probability.", isCommonTrap: false },
+                    { id: "D", text: "No reaction", isCorrect: false, explanation: "Incorrect.", isCommonTrap: false }
+                ],
+                hint: "The intermediate is a flat (planar) carbocation. Attack can happen from front or back.",
+                correctAnswerExplanation: "SN1 proceeds via a planar sp² carbocation. The incoming nucleophile has a 50:50 chance of attacking from either side, leading to a racemic mixture (±).",
+                wrongAnswerExplanation: "Walden Inversion is specific to SN2. SN1 loses stereospecificity.",
+                difficulty: "Medium"
+            },
+            {
+                id: 10, topic: "Substitution Reactions", subConcept: "Lucas Test", year: "NEET 2019",
+                question: "Which alcohol reacts fastest with Lucas Reagent (Conc. HCl + ZnCl₂)?",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">R-OH + HCl/ZnCl₂ → R-Cl</text>
+                    <text x="10" y="60" font-size="12">Mechanism: SN1</text>
+                    <text x="10" y="85" font-size="12" fill="#666">Stability of Carbocation determines rate</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Butan-1-ol (1°)", isCorrect: false, explanation: "Very slow, requires heating. Unstable 1° carbocation.", isCommonTrap: false },
+                    { id: "B", text: "Butan-2-ol (2°)", isCorrect: false, explanation: "Moderate speed (5-10 mins).", isCommonTrap: true },
+                    { id: "C", text: "2-Methylpropan-2-ol (3°)", isCorrect: true, explanation: "Correct! Forms stable 3° carbocation instantly. Turbidity appears immediately.", isCommonTrap: false },
+                    { id: "D", text: "Methanol", isCorrect: false, explanation: "Least reactive.", isCommonTrap: false }
+                ],
+                hint: "Lucas test follows SN1 mechanism. Rate ∝ Stability of Carbocation (3° > 2° > 1°).",
+                correctAnswerExplanation: "Tertiary alcohols form stable 3° carbocations immediately, reacting to form insoluble alkyl halides (turbidity) instantly.",
+                wrongAnswerExplanation: "Primary alcohols do not form stable carbocations, so they react very slowly or need heat.",
+                difficulty: "Easy"
+            },
+            {
+                id: 11, topic: "Substitution Reactions", subConcept: "Free Radical Halogenation", year: "NEET 2021",
+                question: "In chlorination of propane with light, the major product is:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Free Radical Substitution</text>
+                    <text x="10" y="60" font-size="12">Selectivity: 3° > 2° > 1°</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "1-Chloropropane", isCorrect: false, explanation: "Forms less stable 1° radical.", isCommonTrap: true },
+                    { id: "B", text: "2-Chloropropane", isCorrect: true, explanation: "Correct! The secondary radical is more stable than primary, leading to the major product (approx 55%).", isCommonTrap: false },
+                    { id: "C", text: "Propene", isCorrect: false, explanation: "Elimination product.", isCommonTrap: false },
+                    { id: "D", text: "Equal mixture", isCorrect: false, explanation: "Selectivity exists (Relative rate 2°H is ~3.8x faster than 1°H for Cl).", isCommonTrap: false }
+                ],
+                hint: "Free radical stability order: 3° > 2° > 1°. Cl radical is moderately selective.",
+                correctAnswerExplanation: "Abstraction of H from C2 gives a 2° radical (stabilized by hyperconjugation). Abstraction from C1 gives 1° radical.",
+                wrongAnswerExplanation: "For Bromination, selectivity is very high (99% 2-bromo). For Chlorination, it's lower but 2-chloro is still major.",
+                difficulty: "Medium"
+            },
+            {
+                id: 12, topic: "Nucleophilic Addition-Elimination", subConcept: "Aldol Condensation", year: "NEET 2023",
+                question: "Which of the following will undergo Aldol Condensation?",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Requirement: α-Hydrogen</text>
+                    <text x="10" y="60" font-size="12">Reagent: Dilute NaOH</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Methanal (HCHO)", isCorrect: false, explanation: "No alpha-carbon, so no alpha-hydrogen. Undergoes Cannizzaro.", isCommonTrap: true },
+                    { id: "B", text: "Benzaldehyde (C₆H₅CHO)", isCorrect: false, explanation: "No alpha-hydrogen. Undergoes Cannizzaro.", isCommonTrap: true },
+                    { id: "C", text: "Ethanal (CH₃CHO)", isCorrect: true, explanation: "Correct! Has 3 α-hydrogens. Forms 3-hydroxybutanal.", isCommonTrap: false },
+                    { id: "D", text: "2,2-Dimethylpropanal", isCorrect: false, explanation: "Alpha carbon has no hydrogens.", isCommonTrap: false }
+                ],
+                hint: "Aldol requires at least one hydrogen on the carbon adjacent to the carbonyl group (α-H).",
+                correctAnswerExplanation: "Acetaldehyde (Ethanal) has protons on the α-carbon which are acidic and can be removed by base to form enolate.",
+                wrongAnswerExplanation: "Aldehydes with no α-H (HCHO, PhCHO) undergo Cannizzaro reaction instead.",
+                difficulty: "Medium"
+            },
+            {
+                id: 13, topic: "Elimination Reactions", subConcept: "Hofmann Elimination", year: "NEET 2020",
+                question: "Elimination of HBr from 2-bromopentane using a bulky base (t-BuO⁻) gives:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Effect of Bulky Base</text>
+                    <text x="10" y="60" font-size="12">Steric hindrance attacks accessible H</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "2-Pentene (Saytzeff Product)", isCorrect: false, explanation: "Major with small bases (EtO⁻), but minor with bulky bases.", isCommonTrap: true },
+                    { id: "B", text: "1-Pentene (Hofmann Product)", isCorrect: true, explanation: "Correct! Bulky base abstracts the less hindered terminal hydrogen (acidic H) giving less substituted alkene.", isCommonTrap: false },
+                    { id: "C", text: "Pentane", isCorrect: false, explanation: "Reduction product.", isCommonTrap: false },
+                    { id: "D", text: "2-EthoxyPentane", isCorrect: false, explanation: "Substitution product.", isCommonTrap: false }
+                ],
+                hint: "Bulky bases cannot reach the internal protons easily. They grab the 'easy' protons on the edge.",
+                correctAnswerExplanation: "Steric hindrance of the base prevents formation of the more substituted (internal) alkene. It abstracts H from the terminal carbon.",
+                wrongAnswerExplanation: "Small base = Thermodynamic product (Saytzeff). Bulky base = Kinetic product (Hofmann).",
+                difficulty: "Hard"
+            },
+            {
+                id: 14, topic: "Substitution Reactions", subConcept: "Aryl Halide Reactivity", year: "NEET 2018",
+                question: "Chlorobenzene is extremely less reactive towards Nucleophilic Substitution because:",
+                structure: `<svg width="250" height="120" viewBox="0 0 250 120">
+                    <text x="60" y="20" font-size="14" font-weight="bold">Ph-Cl</text>
+                    <polygon points="100,40 125,55 125,85 100,100 75,85 75,55" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="92" y="35" font-size="14">Cl</text>
+                    <text x="140" y="70" font-size="12">Partial Double Bond</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Resonance effect", isCorrect: true, explanation: "Correct! Lone pair on Cl conjugates with ring, giving C-Cl partial double bond character. Hard to break.", isCommonTrap: false },
+                    { id: "B", text: "Inductive effect", isCorrect: false, explanation: "Not the primary reason for bond strength.", isCommonTrap: false },
+                    { id: "C", text: "Unstable carbocation", isCorrect: false, explanation: "True for SN1, but Ph-Cl is inert to SN2 as well.", isCommonTrap: false },
+                    { id: "D", text: "Both A and C", isCorrect: false, explanation: "While phenyl cation is unstable, Resonance is the main structural reason for inertness.", isCommonTrap: true }
+                ],
+                hint: "Think about the C-Cl bond nature. Is it a pure single bond?",
+                correctAnswerExplanation: "C-Cl bond acquires partial double bond character due to resonance. Also, sp² C is more electronegative than sp³ C, holding Cl tighter.",
+                wrongAnswerExplanation: "Aryl and Vinyl halides are inert to nucleophilic substitution under normal conditions.",
+                difficulty: "Medium"
+            },
+            {
+                id: 15, topic: "Addition Reactions", subConcept: "Hydration of Alkynes", year: "NEET 2022",
+                question: "Hydration of Ethyne (Acetylene) in presence of HgSO₄/H₂SO₄ gives:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">HC≡CH + H₂O (Hg²⁺) → ?</text>
+                    <text x="10" y="60" font-size="12">Enol intermediate</text>
+                    <text x="10" y="85" font-size="12" fill="red">Tautomerization</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Ethanol", isCorrect: false, explanation: "Reduction, not hydration.", isCommonTrap: false },
+                    { id: "B", text: "Ethanal (Acetaldehyde)", isCorrect: true, explanation: "Correct! Addition of water gives Vinyl Alcohol (unstable enol), which tautomerizes to Acetaldehyde.", isCommonTrap: false },
+                    { id: "C", text: "Ethene", isCorrect: false, explanation: "Reduction product.", isCommonTrap: false },
+                    { id: "D", text: "Ethanoic acid", isCorrect: false, explanation: "Oxidation product.", isCommonTrap: false }
+                ],
+                hint: "Add H-OH across triple bond. The resulting 'Enol' rearranges to a 'Keto' form.",
+                correctAnswerExplanation: "HC≡CH + H₂O → [CH₂=CH-OH] (Vinyl alcohol) ⇌ CH₃-CHO (Acetaldehyde).",
+                wrongAnswerExplanation: "Only Ethyne gives Aldehyde. All other alkynes give Ketones in this reaction.",
+                difficulty: "Medium"
+            },
+            {
+                id: 16, topic: "Oxidation/Cleavage", subConcept: "Ozonolysis", year: "NEET 2019",
+                question: "Reductive ozonolysis of 2-Methylbut-2-ene yields:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">C=C Cleavage</text>
+                    <text x="10" y="60" font-size="12">Zn/H₂O prevents further oxidation</text>
+                    <text x="10" y="85" font-size="12">Break double bond, add =O</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Propanone + Ethanal", isCorrect: true, explanation: "Correct! Break (CH₃)₂C=CH-CH₃. Left part gives Acetone, Right part gives Acetaldehyde.", isCommonTrap: false },
+                    { id: "B", text: "Propanal + Ethanal", isCorrect: false, explanation: "Structure mismatch.", isCommonTrap: false },
+                    { id: "C", text: "Butanone + Methanal", isCorrect: false, explanation: "Structure mismatch.", isCommonTrap: false },
+                    { id: "D", text: "Propanone + Ethanoic Acid", isCorrect: false, explanation: "Acid forms in oxidative ozonolysis (without Zn).", isCommonTrap: true }
+                ],
+                hint: "Draw the structure. Erase the double bond. Put an Oxygen on each broken end.",
+                correctAnswerExplanation: "(CH₃)₂C=CH-CH₃ → (CH₃)₂C=O + O=CH-CH₃. Products are Acetone and Acetaldehyde.",
+                wrongAnswerExplanation: "If Zn is absent, aldehydes oxidize to acids (Oxidative Ozonolysis).",
+                difficulty: "Easy"
+            },
+            {
+                id: 17, topic: "Nucleophilic Substitution", subConcept: "Williamson Ether Synthesis", year: "NEET 2021",
+                question: "Which combination is best for preparing t-Butyl ethyl ether?",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Target: (CH₃)₃C-O-CH₂CH₃</text>
+                    <text x="10" y="60" font-size="12">Rule: 1° Halide + Alkoxide</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "t-Butyl bromide + Sodium ethoxide", isCorrect: false, explanation: "3° Halide undergoes Elimination (E2) with base, forming Isobutylene.", isCommonTrap: true },
+                    { id: "B", text: "Sodium t-butoxide + Ethyl bromide", isCorrect: true, explanation: "Correct! 1° Halide (Ethyl bromide) undergoes SN2 easily with bulky nucleophile.", isCommonTrap: false },
+                    { id: "C", text: "t-Butyl alcohol + Ethanol", isCorrect: false, explanation: "Dehydration, unlikely to give mixed ether selectively.", isCommonTrap: false },
+                    { id: "D", text: "Both A and B", isCorrect: false, explanation: "Only B works.", isCommonTrap: false }
+                ],
+                hint: "For Williamson synthesis, the Alkyl Halide must be primary to avoid Elimination.",
+                correctAnswerExplanation: "To make unsymmetrical ethers, keep the halide primary. 3° halides prefer Elimination over Substitution.",
+                wrongAnswerExplanation: "Reaction A gives alkene. Reaction B gives ether.",
+                difficulty: "Medium"
+            },
+            {
+                id: 18, topic: "Substitution Reactions", subConcept: "Ambident Nucleophiles", year: "NEET 2020",
+                question: "Reaction of Ethyl chloride with alcoholic AgCN gives:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">R-X + AgCN → ?</text>
+                    <text x="10" y="60" font-size="12">vs R-X + KCN</text>
+                    <text x="10" y="85" font-size="12" fill="#666">Ionic vs Covalent character</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Ethyl cyanide (R-CN)", isCorrect: false, explanation: "Product with KCN (Ionic).", isCommonTrap: true },
+                    { id: "B", text: "Ethyl isocyanide (R-NC)", isCorrect: true, explanation: "Correct! Ag-C bond is covalent, so Nitrogen lone pair attacks the alkyl group.", isCommonTrap: false },
+                    { id: "C", text: "Ethyl amine", isCorrect: false, explanation: "Reduction product.", isCommonTrap: false },
+                    { id: "D", text: "Propanoic acid", isCorrect: false, explanation: "Hydrolysis product.", isCommonTrap: false }
+                ],
+                hint: "KCN is ionic (C attacks). AgCN is covalent (N attacks).",
+                correctAnswerExplanation: "In AgCN, Carbon is bonded to Ag covalently. Only Nitrogen lone pair is available for nucleophilic attack → Isocyanide.",
+                wrongAnswerExplanation: "With KCN/NaCN, C and N are both available, but C-C bond is stronger, so Cyanide forms.",
+                difficulty: "Medium"
+            },
+            {
+                id: 19, topic: "Substitution Reactions", subConcept: "Allylic Halogenation", year: "NEET 2018",
+                question: "Propene reacted with NBS (N-Bromosuccinimide) gives:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">NBS Function</text>
+                    <text x="10" y="60" font-size="12">Free Radical Substitution</text>
+                    <text x="10" y="85" font-size="12">at Allylic position</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "2-Bromopropane", isCorrect: false, explanation: "Addition product.", isCommonTrap: false },
+                    { id: "B", text: "1,2-Dibromopropane", isCorrect: false, explanation: "Addition product.", isCommonTrap: false },
+                    { id: "C", text: "3-Bromopropene (Allyl bromide)", isCorrect: true, explanation: "Correct! NBS provides low conc of Br• for substitution at the allylic carbon (sp³ next to double bond).", isCommonTrap: false },
+                    { id: "D", text: "1-Bromopropene", isCorrect: false, explanation: "Vinylic substitution (hard).", isCommonTrap: false }
+                ],
+                hint: "NBS is a specific reagent for Allylic Substitution. It does not touch the double bond.",
+                correctAnswerExplanation: "Mechanism: Free radical substitution at the carbon adjacent to double bond (Allylic position) due to resonance stabilized radical.",
+                wrongAnswerExplanation: "Br₂/CCl₄ gives Addition. NBS/Light gives Substitution.",
+                difficulty: "Hard"
+            },
+            {
+                id: 20, topic: "Reaction Types", subConcept: "Identify Reaction", year: "NEET 2023",
+                question: "The reaction: CH₃CH₂Br + aq. KOH → CH₃CH₂OH + KBr is classified as:",
+                structure: `<svg width="300" height="80" viewBox="0 0 300 80">
+                    <text x="10" y="30" font-size="14" font-weight="bold">R-X → R-OH</text>
+                    <text x="10" y="60" font-size="12">Br replaced by OH</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Electrophilic Substitution", isCorrect: false, explanation: "Characteristic of Aromatic rings.", isCommonTrap: false },
+                    { id: "B", text: "Nucleophilic Substitution", isCorrect: true, explanation: "Correct! OH⁻ (Nucleophile) replaces Br⁻ (Leaving group).", isCommonTrap: false },
+                    { id: "C", text: "Elimination", isCorrect: false, explanation: "Would yield Ethene.", isCommonTrap: true },
+                    { id: "D", text: "Electrophilic Addition", isCorrect: false, explanation: "Characteristic of Alkenes.", isCommonTrap: false }
+                ],
+                hint: "One group replaces another. The attacking species (OH⁻) is electron rich.",
+                correctAnswerExplanation: "Since OH⁻ is a nucleophile and it substitutes Bromine, it is Nucleophilic Substitution.",
+                wrongAnswerExplanation: "If Alcoholic KOH was used, it would be Elimination.",
+                difficulty: "Easy"
+            },
+            {
+                id: 21, topic: "Addition Reactions", subConcept: "Cyanohydrin Formation", year: "NEET 2021",
+                question: "Acetaldehyde reacts with HCN to form a cyanohydrin. The first step is:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Mechanism of Nucleophilic Addition</text>
+                    <text x="10" y="60" font-size="12">Base catalyzed reaction</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Attack of H⁺ electrophile", isCorrect: false, explanation: "While acid helps, the rate determining attack is usually by nucleophile.", isCommonTrap: true },
+                    { id: "B", text: "Attack of CN⁻ nucleophile", isCorrect: true, explanation: "Correct! The RDS is the attack of the nucleophile (CN⁻) on the carbonyl carbon.", isCommonTrap: false },
+                    { id: "C", text: "Loss of water", isCorrect: false, explanation: "Not in simple addition.", isCommonTrap: false },
+                    { id: "D", text: "Rearrangement", isCorrect: false, explanation: "No.", isCommonTrap: false }
+                ],
+                hint: "Carbonyl carbon is partially positive. It attracts negative ions.",
+                correctAnswerExplanation: "Carbonyl reactions are Nucleophilic Additions. CN⁻ attacks the carbonyl carbon first, breaking the pi bond.",
+                wrongAnswerExplanation: "Alkene reactions start with Electrophile. Carbonyl reactions start with Nucleophile.",
+                difficulty: "Medium"
+            },
+            {
+                id: 22, topic: "Rearrangement", subConcept: "Carbylamine Reaction", year: "NEET 2019",
+                question: "Heating an aliphatic primary amine with Chloroform and ethanolic KOH gives:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">R-NH₂ + CHCl₃ + KOH → ?</text>
+                    <text x="10" y="60" font-size="12">Test for Primary Amines</text>
+                    <text x="10" y="85" font-size="12">Foul smell</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Isocyanide (Carbylamine)", isCorrect: true, explanation: "Correct! R-NC is formed. Extremely foul smelling. Test for 1° amines.", isCommonTrap: false },
+                    { id: "B", text: "Cyanide", isCorrect: false, explanation: "Wrong product.", isCommonTrap: false },
+                    { id: "C", text: "Secondary Amine", isCorrect: false, explanation: "No.", isCommonTrap: false },
+                    { id: "D", text: "Nitro compound", isCorrect: false, explanation: "Oxidation required.", isCommonTrap: false }
+                ],
+                hint: "The product has a very bad smell (Isocyanide).",
+                correctAnswerExplanation: "Reaction involves dichlorocarbene (:CCl₂) intermediate. Specific test for 1° amines (Aliphatic or Aromatic).",
+                wrongAnswerExplanation: "2° and 3° amines do not give this reaction.",
+                difficulty: "Easy"
+            },
+            {
+                id: 23, topic: "Elimination Reactions", subConcept: "Dehydration Order", year: "NEET 2022",
+                question: "Which of the following alcohols dehydrates most easily?",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Ease of Dehydration</text>
+                    <text x="10" y="60" font-size="12">Mechanism: E1 (Carbocation)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "CH₃CH₂OH (1°)", isCorrect: false, explanation: "Hardest. Requires conc H₂SO₄ and high heat.", isCommonTrap: false },
+                    { id: "B", text: "CH₃CH(OH)CH₃ (2°)", isCorrect: false, explanation: "Moderate.", isCommonTrap: false },
+                    { id: "C", text: "(CH₃)₃C-OH (3°)", isCorrect: true, explanation: "Correct! Forms stable 3° Carbocation. Reacts with mild acid.", isCommonTrap: false },
+                    { id: "D", text: "All equal", isCorrect: false, explanation: "Incorrect.", isCommonTrap: false }
+                ],
+                hint: "Rate ∝ Stability of Carbocation intermediate.",
+                correctAnswerExplanation: "3° Alcohols form 3° carbocations which are most stable. Order: 3° > 2° > 1°.",
+                wrongAnswerExplanation: "Primary alcohols proceed via E2 largely or form unstable cations, making them slow.",
+                difficulty: "Easy"
+            },
+            {
+                id: 24, topic: "Substitution Reactions", subConcept: "Finkelstein Reaction", year: "NEET 2020",
+                question: "R-Cl + NaI (acetone) → R-I + NaCl. This is known as:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Halogen Exchange</text>
+                    <text x="10" y="60" font-size="12">Driven by precipitation of NaCl</text>
+                    <text x="10" y="85" font-size="12">SN2 Mechanism</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Swarts Reaction", isCorrect: false, explanation: "Swarts uses metal fluorides (AgF) to make Alkyl Fluorides.", isCommonTrap: true },
+                    { id: "B", text: "Finkelstein Reaction", isCorrect: true, explanation: "Correct! Halogen exchange to prepare Iodides.", isCommonTrap: false },
+                    { id: "C", text: "Wurtz Reaction", isCorrect: false, explanation: "Coupling reaction using Na.", isCommonTrap: false },
+                    { id: "D", text: "Friedel-Crafts", isCorrect: false, explanation: "Aromatic substitution.", isCommonTrap: false }
+                ],
+                hint: "Named reaction for making Alkyl Iodides.",
+                correctAnswerExplanation: "NaI is soluble in acetone, NaCl is not. Le Chatelier's principle drives the reaction forward.",
+                wrongAnswerExplanation: "Swarts = Fluorides. Finkelstein = Iodides.",
+                difficulty: "Easy"
+            },
+            {
+                id: 25, topic: "Electrophilic Addition", subConcept: "Test for Unsaturation", year: "NEET 2021",
+                question: "Reaction of Cyclohexene with Br₂/CCl₄ results in:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Br₂ Addition</text>
+                    <text x="10" y="60" font-size="12">Stereochemistry: Anti-addition</text>
+                    <text x="10" y="85" font-size="12" color="orange">Decolorization of Br₂</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "cis-1,2-dibromocyclohexane", isCorrect: false, explanation: "Addition is Anti, not Syn.", isCommonTrap: true },
+                    { id: "B", text: "trans-1,2-dibromocyclohexane", isCorrect: true, explanation: "Correct! Cyclic bromonium ion intermediate forces backside attack (Anti addition).", isCommonTrap: false },
+                    { id: "C", text: "1-bromocyclohexene", isCorrect: false, explanation: "Substitution product.", isCommonTrap: false },
+                    { id: "D", text: "Hexane", isCorrect: false, explanation: "No.", isCommonTrap: false }
+                ],
+                hint: "Halogen addition to alkenes proceeds via a cyclic halonium ion. Nucleophile attacks from the opposite side.",
+                correctAnswerExplanation: "Formation of cyclic bromonium ion blocks one face. Br⁻ attacks from the other side → Trans product.",
+                wrongAnswerExplanation: "KMnO₄ (Baeyer's reagent) gives Syn-addition (cis-diol). Br₂ gives Anti-addition.",
+                difficulty: "Medium"
+            }
+        ];
+
+        const TOTAL_QUESTIONS = questionsData.length;
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let hintOpen = {};
+        let explanationOpen = {};
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function formatFormula(text) {
+            return text.replace(/(\d+)/g, '<sub>$1</sub>')
+                      .replace(/([⁺⁻])(\d*)/g, (_, sign, num) => num ? `<sup>${sign}${num}</sup>` : `<sup>${sign}</sup>`)
+                      .replace(/(\^[+-]?\d+)/g, (match) => `<sup>${match.substring(1)}</sup>`);
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = questionsData.map((q, idx) => {
+                const answer = userAnswers[q.id];
+                let statusClass = '';
+                if (answer && answer.isCorrect !== null && answer.isCorrect !== undefined) {
+                    statusClass = answer.isCorrect ? 'correct' : 'wrong';
+                }
+                let currentClass = idx === currentQuestionIndex ? 'current' : '';
+                return `<button class="question-btn ${statusClass} ${currentClass}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function renderQuestion() {
+            const question = questionsData[currentQuestionIndex];
+            const savedAnswer = userAnswers[question.id];
+            
+            let shuffledOptions;
+            if (savedAnswer && savedAnswer.shuffledOptions) {
+                shuffledOptions = savedAnswer.shuffledOptions;
+            } else {
+                const optionsWithIndex = question.options.map((opt, idx) => ({ ...opt, originalIndex: idx }));
+                const shuffled = shuffleArray(optionsWithIndex);
+                const displayIds = ['A', 'B', 'C', 'D'];
+                shuffledOptions = shuffled.map((opt, idx) => ({ ...opt, displayId: displayIds[idx] }));
+                if (!userAnswers[question.id]) {
+                    userAnswers[question.id] = { selectedOption: null, isCorrect: null, shuffledOptions };
+                }
+            }
+
+            const isSubmitted = savedAnswer && savedAnswer.isCorrect !== null;
+            const selectedDisplayId = savedAnswer ? savedAnswer.selectedOption : null;
+
+            const card = document.getElementById('question-card');
+            card.innerHTML = `
+                <div class="question-header">
+                    <div class="question-badges">
+                        <span class="badge badge-outline">Q${currentQuestionIndex + 1}/${TOTAL_QUESTIONS}</span>
+                        ${question.year ? `<span class="badge badge-year">${question.year}</span>` : ''}
+                        <span class="badge badge-outline">${question.difficulty}</span>
+                        <span class="badge badge-outline" style="margin-left:auto;">${question.subConcept}</span>
+                    </div>
+                    <h2 class="question-title">${question.question}</h2>
+                    ${question.structure ? `<div class="structure-box">${question.structure}</div>` : ''}
+                </div>
+                <div class="question-body">
+                    <div class="hint-section">
+                        <button class="hint-btn" onclick="toggleHint(${question.id})" ${isSubmitted ? 'disabled' : ''}>
+                            <span>💡 ${hintOpen[question.id] ? 'Hide Hint' : 'Show Hint'}</span>
+                            <span class="chevron ${hintOpen[question.id] ? 'rotated' : ''}">▼</span>
+                        </button>
+                        ${hintOpen[question.id] ? `<div class="hint-content"><strong>Strategy Tip:</strong> ${question.hint}</div>` : ''}
+                    </div>
+                    <div class="options-list">
+                        ${shuffledOptions.map(opt => {
+                            let optionClass = '', icon = '', idClass = '';
+                            if (!isSubmitted) {
+                                if (selectedDisplayId === opt.displayId) optionClass = 'selected';
+                            } else {
+                                if (opt.isCorrect) { optionClass = 'correct'; icon = '<span class="option-icon" style="color:var(--success);font-size:1.25rem;">✓</span>'; }
+                                else if (selectedDisplayId === opt.displayId && !opt.isCorrect) { optionClass = 'wrong'; icon = '<span class="option-icon" style="color:var(--danger);font-size:1.25rem;">✗</span>'; }
+                                else optionClass = 'disabled';
+                            }
+                            idClass = opt.isCorrect ? 'correct' : (selectedDisplayId === opt.displayId && !opt.isCorrect ? 'wrong' : (selectedDisplayId === opt.displayId ? 'selected' : ''));
+                            return `<button class="option ${optionClass}" onclick="selectOption('${opt.displayId}')" ${isSubmitted ? 'disabled' : ''}>
+                                <span class="option-id ${idClass}">${opt.displayId}</span>
+                                <span class="option-text">${formatFormula(opt.text)}</span>${icon}
+                            </button>`;
+                        }).join('')}
+                    </div>
+                    ${!isSubmitted ? `<button class="submit-btn" onclick="submitAnswer()" ${!selectedDisplayId ? 'disabled' : ''}>Submit Answer</button>` : ''}
+                    ${isSubmitted ? `
+                        <div class="explanation-section" style="margin-top:1rem;">
+                            <button class="explanation-btn" onclick="toggleExplanation(${question.id})" style="width:100%;padding:0.625rem;background:transparent;border:none;color:var(--primary);font-size:0.875rem;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-radius:0.5rem;">
+                                <span>📖 ${explanationOpen[question.id] ? 'Hide Explanation' : 'View Detailed Explanation'}</span>
+                                <span class="chevron ${explanationOpen[question.id] ? 'rotated' : ''}">▼</span>
+                            </button>
+                            ${explanationOpen[question.id] ? `
+                                <div class="explanation-content" style="margin-top:0.75rem;">
+                                    <div class="explanation-box correct">
+                                        <h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#166534;"><span>✓</span> Correct Answer: Option ${shuffledOptions.find(o => o.isCorrect).displayId}</h4>
+                                        <p>${formatFormula(shuffledOptions.find(o => o.isCorrect).explanation)}</p>
+                                    </div>
+                                    ${selectedDisplayId && !shuffledOptions.find(o => o.displayId === selectedDisplayId).isCorrect ? `
+                                        <div class="explanation-box wrong">
+                                            <h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#991b1b;"><span>✗</span> Why Option ${selectedDisplayId} is Wrong</h4>
+                                            <p>${formatFormula(shuffledOptions.find(o => o.displayId === selectedDisplayId).explanation)}</p>
+                                            ${shuffledOptions.find(o => o.displayId === selectedDisplayId).isCommonTrap ? `<div class="trap-warning"><span>⚠️</span><span>This is a common NEET trap!</span></div>` : ''}
+                                        </div>
+                                    ` : ''}
+                                    <div class="explanation-box concept"><h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#1e40af;"><span>ℹ️</span> Key Concept</h4><p>${formatFormula(question.correctAnswerExplanation)}</p></div>
+                                    <div class="explanation-box mistake"><h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#92400e;"><span>💡</span> Avoid This Mistake</h4><p>${formatFormula(question.wrongAnswerExplanation)}</p></div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            document.getElementById('question-counter').textContent = `${currentQuestionIndex + 1} / ${TOTAL_QUESTIONS}`;
+            document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-next').disabled = currentQuestionIndex === TOTAL_QUESTIONS - 1;
+            renderNavigator();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const allAnswers = Object.values(userAnswers);
+            const answered = allAnswers.filter(a => a && a.isCorrect !== null && a.isCorrect !== undefined).length;
+            const correct = allAnswers.filter(a => a && a.isCorrect === true).length;
+            const wrong = allAnswers.filter(a => a && a.isCorrect === false).length;
+            
+            document.getElementById('progress-text').textContent = `${answered} of ${TOTAL_QUESTIONS} questions attempted`;
+            document.getElementById('progress-bar').style.width = `${(answered / TOTAL_QUESTIONS) * 100}%`;
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-remaining').textContent = TOTAL_QUESTIONS - answered;
+            document.getElementById('header-score').textContent = `${correct}/${TOTAL_QUESTIONS} Correct`;
+        }
+
+        function selectOption(displayId) {
+            const question = questionsData[currentQuestionIndex];
+            const answer = userAnswers[question.id];
+            if (!answer || answer.isCorrect !== null) return;
+            userAnswers[question.id].selectedOption = displayId;
+            renderQuestion();
+        }
+
+        function submitAnswer() {
+            const question = questionsData[currentQuestionIndex];
+            const answer = userAnswers[question.id];
+            if (!answer || !answer.selectedOption) return;
+            if (answer.isCorrect !== null) return;
+            
+            const selectedOpt = answer.shuffledOptions.find(o => o.displayId === answer.selectedOption);
+            if (selectedOpt) {
+                userAnswers[question.id].isCorrect = selectedOpt.isCorrect;
+                explanationOpen[question.id] = true;
+                renderQuestion();
+            }
+        }
+
+        function toggleHint(qid) { hintOpen[qid] = !hintOpen[qid]; renderQuestion(); }
+        function toggleExplanation(qid) { explanationOpen[qid] = !explanationOpen[qid]; renderQuestion(); }
+        function nextQuestion() { if (currentQuestionIndex < TOTAL_QUESTIONS - 1) { currentQuestionIndex++; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); } }
+        function prevQuestion() { if (currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); } }
+        function jumpToQuestion(idx) { currentQuestionIndex = idx; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); }
+        function resetProgress() { if (confirm('Reset all progress? This will clear all your answers.')) { currentQuestionIndex = 0; userAnswers = {}; hintOpen = {}; explanationOpen = {}; renderQuestion(); } }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            if (tab === 'practice') {
+                document.getElementById('practice-mode').classList.remove('hidden');
+                document.getElementById('answerkey-mode').classList.add('hidden');
+                renderQuestion();
+            } else {
+                document.getElementById('practice-mode').classList.add('hidden');
+                document.getElementById('answerkey-mode').classList.remove('hidden');
+                renderAnswerKey();
+            }
+        }
+
+        function renderAnswerKey() {
+            const allAnswers = Object.values(userAnswers);
+            const answered = allAnswers.filter(a => a && a.isCorrect !== null && a.isCorrect !== undefined).length;
+            const correct = allAnswers.filter(a => a && a.isCorrect === true).length;
+            const wrong = allAnswers.filter(a => a && a.isCorrect === false).length;
+            const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+            
+            document.getElementById('perf-correct').textContent = correct;
+            document.getElementById('perf-wrong').textContent = wrong;
+            document.getElementById('perf-attempted').textContent = answered;
+            document.getElementById('perf-percentage').textContent = `${pct}%`;
+            
+            let msg = 'Start practicing to see your performance!', cls = '';
+            if (answered > 0) {
+                if (pct >= 80) { msg = '🎉 Excellent! NEET Ready!'; cls = 'color:var(--success);'; }
+                else if (pct >= 60) { msg = '👍 Good! Keep Practicing!'; cls = 'color:var(--primary);'; }
+                else if (pct >= 40) { msg = '📚 Needs Improvement'; cls = 'color:var(--warning);'; }
+                else { msg = '⚠️ More Practice Required'; cls = 'color:var(--danger);'; }
+            }
+            const el = document.getElementById('perf-message');
+            el.textContent = msg; el.style = cls;
+
+            document.getElementById('answer-key-list').innerHTML = questionsData.map((q, idx) => {
+                const ans = userAnswers[q.id];
+                const correctOpt = q.options.find(o => o.isCorrect);
+                let icon = '○', cls = 'unattempted', status = '<span style="color:#9ca3af;">Not Attempted</span>';
+                if (ans && ans.isCorrect !== null && ans.isCorrect !== undefined) {
+                    if (ans.isCorrect === true) { 
+                        icon = '✓'; 
+                        cls = 'correct'; 
+                        status = '<span style="color:var(--success);font-weight:500;">Correct</span>'; 
+                    } else { 
+                        icon = '✗'; 
+                        cls = 'wrong'; 
+                        status = '<span style="color:var(--danger);font-weight:500;">Wrong</span>'; 
+                    }
+                }
+                return `
+                    <div class="answer-item">
+                        <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+                            <span class="status-icon ${cls}">${icon}</span>
+                            <div style="flex:1;">
+                                <div class="question-badges" style="margin-bottom:0.5rem;">
+                                    <span class="badge badge-outline">Q${idx + 1}</span>
+                                    ${q.year ? `<span class="badge badge-year">${q.year}</span>` : ''}
+                                    <span class="badge badge-outline">${q.subConcept}</span>
+                                </div>
+                                <p style="font-weight:500;margin-bottom:0.5rem;">${q.question}</p>
+                                <div style="display:flex;gap:1rem;margin-top:0.75rem;font-size:0.875rem;flex-wrap:wrap;">
+                                    <span><strong style="color:#166534;">Correct:</strong> ${correctOpt.id}. ${formatFormula(correctOpt.text)}</span>
+                                    ${status}
+                                </div>
+                                <div class="answer-explanation"><strong style="color:#166534;">Explanation:</strong> ${formatFormula(correctOpt.explanation)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const topics = [...new Set(questionsData.map(q => q.subConcept))];
+            document.getElementById('topic-grid').innerHTML = topics.map(topic => {
+                const tq = questionsData.filter(q => q.subConcept === topic);
+                const tc = tq.filter(q => {
+                    const ans = userAnswers[q.id];
+                    return ans && ans.isCorrect === true;
+                }).length;
+                const ta = tq.filter(q => {
+                    const ans = userAnswers[q.id];
+                    return ans && ans.isCorrect !== null && ans.isCorrect !== undefined;
+                }).length;
+                const tp = ta > 0 ? Math.round((tc / ta) * 100) : 0;
+                const good = tp >= 60;
+                return `
+                    <div class="topic-item">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                            <span style="font-weight:500;font-size:0.875rem;">${topic}</span>
+                            <span style="font-weight:600;color:${good ? 'var(--success)' : 'var(--danger)'};">${tc}/${tq.length}</span>
+                        </div>
+                        <div class="topic-bar"><div class="topic-fill ${good ? 'good' : 'bad'}" style="width:${tp}%"></div></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderQuestion);
+    </script>
+</body>
+</html>

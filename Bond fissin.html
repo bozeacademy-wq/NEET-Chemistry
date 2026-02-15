@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Covalent Bond Fission - NEET Chemistry</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff006e;
+            --primary-glow: rgba(255, 0, 110, 0.5);
+            --secondary: #8338ec;
+            --accent: #3a86ff;
+            --success: #06ffa5;
+            --error: #ff0a54;
+            --warning: #ffbe0b;
+            --bg-main: #1a0033;
+            --bg-card: #2d0a4e;
+            --bg-elevated: #3d1566;
+            --text-primary: #ffffff;
+            --text-secondary: #d4b5f7;
+            --text-muted: #9d7dbd;
+            --border: #5c2e91;
+            --shadow-primary: rgba(255, 0, 110, 0.4);
+            --shadow-secondary: rgba(131, 56, 236, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 0, 110, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 85%, rgba(131, 56, 236, 0.08) 0%, transparent 50%),
+                linear-gradient(135deg, #1a0033 0%, #2d0a4e 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 0, 110, 0.02) 2px,
+                rgba(255, 0, 110, 0.02) 4px
+            );
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 55px 40px;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+            border-radius: 25px;
+            box-shadow: 
+                0 0 60px var(--shadow-primary),
+                0 0 100px var(--shadow-secondary),
+                inset 0 0 80px rgba(255, 0, 110, 0.05);
+            border: 3px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 0, 110, 0.2),
+                transparent
+            );
+            animation: slideLight 3s ease-in-out infinite;
+        }
+
+        @keyframes slideLight {
+            0%, 100% { left: -100%; }
+            50% { left: 100%; }
+        }
+
+        h1 {
+            font-family: 'Audiowide', cursive;
+            font-size: 3.5em;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0 0 40px var(--primary-glow);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.35em;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .neet-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 14px 36px;
+            border-radius: 35px;
+            font-size: 1.1em;
+            font-weight: 900;
+            margin-top: 18px;
+            box-shadow: 0 0 40px var(--primary-glow);
+            font-family: 'Audiowide', cursive;
+            letter-spacing: 3px;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { 
+                box-shadow: 0 0 40px var(--primary-glow);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 60px var(--primary-glow), 0 0 100px var(--shadow-secondary);
+                transform: scale(1.05);
+            }
+        }
+
+        .progress-section {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px var(--shadow-primary);
+            border: 2px solid var(--border);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 18px;
+            background: var(--bg-elevated);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 25px var(--primary-glow);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 22px;
+        }
+
+        .stat-card {
+            background: var(--bg-elevated);
+            padding: 26px;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 18px 50px var(--shadow-primary);
+            border-color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.92em;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-value {
+            font-size: 2.8em;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Audiowide', cursive;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 45px;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 50px rgba(0, 0, 0, 0.5), 0 0 40px var(--shadow-primary);
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .question-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 60px rgba(255, 0, 110, 0.4);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 3px solid var(--border);
+        }
+
+        .question-number {
+            font-size: 1.7em;
+            color: var(--primary);
+            font-weight: 900;
+            font-family: 'Audiowide', cursive;
+            text-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .marks-badge {
+            background: linear-gradient(135deg, var(--warning), #ff9500);
+            color: var(--bg-main);
+            padding: 11px 26px;
+            border-radius: 28px;
+            font-size: 1em;
+            font-weight: 900;
+            box-shadow: 0 5px 25px rgba(255, 190, 11, 0.5);
+            font-family: 'Audiowide', cursive;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.28em;
+            margin-bottom: 32px;
+            line-height: 1.85;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .structure-container {
+            margin: 32px 0;
+            padding: 38px;
+            background: var(--bg-elevated);
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--border);
+            box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .hint-section {
+            margin-bottom: 32px;
+        }
+
+        .hint-toggle {
+            background: var(--bg-elevated);
+            border: 3px solid var(--primary);
+            color: var(--primary);
+            padding: 18px 32px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 800;
+            transition: all 0.3s ease;
+            font-family: 'Exo 2', sans-serif;
+            font-size: 1.08em;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hint-toggle:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px var(--shadow-primary);
+        }
+
+        .hint-content {
+            display: none;
+            background: var(--bg-elevated);
+            padding: 28px;
+            border-radius: 16px;
+            margin-top: 20px;
+            border-left: 5px solid var(--accent);
+            font-size: 1.08em;
+            line-height: 1.85;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            color: var(--text-secondary);
+        }
+
+        .hint-content.show {
+            display: block;
+            animation: slideDown 0.4s ease;
+        }
+
+        .hint-content strong {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .options {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .option {
+            padding: 26px 30px;
+            border: 3px solid var(--border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--bg-elevated);
+            font-size: 1.18em;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .option:hover:not(.selected):not(.disabled)::before {
+            transform: scaleY(1);
+        }
+
+        .option:hover:not(.selected):not(.disabled) {
+            border-color: var(--primary);
+            transform: translateX(12px);
+            box-shadow: 0 8px 35px var(--shadow-primary);
+            background: linear-gradient(90deg, var(--bg-elevated), rgba(255, 0, 110, 0.08));
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.18), rgba(131, 56, 236, 0.18));
+            font-weight: 700;
+            box-shadow: 0 0 35px var(--shadow-primary);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, rgba(6, 255, 165, 0.25), rgba(6, 255, 165, 0.15));
+            border-color: var(--success);
+            border-width: 4px;
+            font-weight: 700;
+            box-shadow: 0 0 50px rgba(6, 255, 165, 0.5);
+        }
+
+        .option.wrong {
+            background: linear-gradient(135deg, rgba(255, 10, 84, 0.25), rgba(255, 10, 84, 0.15));
+            border-color: var(--error);
+            border-width: 4px;
+            font-weight: 700;
+            box-shadow: 0 0 50px rgba(255, 10, 84, 0.5);
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 900;
+            margin-right: 20px;
+            font-size: 1.1em;
+            font-family: 'Audiowide', cursive;
+            box-shadow: 0 5px 18px var(--shadow-primary);
+        }
+
+        .option.correct .option-letter {
+            background: linear-gradient(135deg, var(--success), #04cc85);
+        }
+
+        .option.wrong .option-letter {
+            background: linear-gradient(135deg, var(--error), #cc0844);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 20px 50px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.15em;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Audiowide', cursive;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 45px var(--shadow-primary);
+        }
+
+        .submit-btn:disabled {
+            background: linear-gradient(135deg, var(--bg-elevated), var(--border));
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, var(--accent), #1e66d9);
+            color: white;
+        }
+
+        .next-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 45px rgba(58, 134, 255, 0.6);
+        }
+
+        .explanation {
+            margin-top: 38px;
+            padding: 35px;
+            background: var(--bg-elevated);
+            border-radius: 18px;
+            border-left: 6px solid var(--success);
+            display: none;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .explanation-title {
+            font-weight: 900;
+            font-size: 1.35em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: 'Audiowide', cursive;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .explanation-title.correct {
+            color: var(--success);
+            text-shadow: 0 0 12px rgba(6, 255, 165, 0.6);
+        }
+
+        .explanation-title.incorrect {
+            color: var(--error);
+            text-shadow: 0 0 12px rgba(255, 10, 84, 0.6);
+        }
+
+        .explanation-text {
+            line-height: 1.95;
+            margin-bottom: 24px;
+            font-size: 1.1em;
+            color: var(--text-secondary);
+        }
+
+        .explanation-section {
+            margin-top: 28px;
+            padding-top: 28px;
+            border-top: 3px solid var(--border);
+        }
+
+        .expand-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.98em;
+            text-decoration: underline;
+            padding: 14px 0;
+            margin-top: 16px;
+            font-family: 'Exo 2', sans-serif;
+            transition: color 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .expand-btn:hover {
+            color: var(--secondary);
+        }
+
+        .option-explanation {
+            margin-top: 24px;
+            padding: 24px;
+            background: var(--bg-main);
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            display: none;
+            font-size: 1.05em;
+            line-height: 1.85;
+            color: var(--text-secondary);
+        }
+
+        .option-explanation.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .final-score {
+            background: var(--bg-card);
+            padding: 90px 70px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 25px 100px rgba(0, 0, 0, 0.6), 0 0 120px var(--shadow-primary);
+            border: 3px solid var(--primary);
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-score::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.12) 0%, transparent 70%);
+            animation: rotate 12s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .final-score.show {
+            display: block;
+            animation: scaleIn 0.6s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .score-icon {
+            font-size: 8em;
+            margin-bottom: 35px;
+            animation: float 3.5s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .score-number {
+            font-size: 6em;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 40px 0;
+            font-weight: 900;
+            font-family: 'Audiowide', cursive;
+            position: relative;
+            z-index: 1;
+        }
+
+        .score-message {
+            font-size: 1.7em;
+            margin-bottom: 35px;
+            color: var(--text-secondary);
+            font-weight: 700;
+            line-height: 1.65;
+            position: relative;
+            z-index: 1;
+        }
+
+        .percentage {
+            font-size: 2.5em;
+            color: var(--primary);
+            font-weight: 900;
+            margin: 28px 0;
+            font-family: 'Audiowide', cursive;
+            text-shadow: 0 0 25px var(--primary-glow);
+            position: relative;
+            z-index: 1;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, var(--accent), #1e66d9);
+            color: white;
+            padding: 22px 60px;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.25em;
+            font-weight: 900;
+            cursor: pointer;
+            margin: 20px 14px;
+            transition: all 0.3s ease;
+            font-family: 'Audiowide', cursive;
+            text-transform: uppercase;
+            box-shadow: 0 10px 35px rgba(58, 134, 255, 0.5);
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 50px rgba(58, 134, 255, 0.7);
+        }
+
+        .restart-btn.primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 10px 35px var(--shadow-primary);
+        }
+
+        .restart-btn.primary:hover {
+            box-shadow: 0 15px 50px var(--shadow-primary);
+        }
+
+        .answer-key {
+            background: var(--bg-card);
+            padding: 55px;
+            border-radius: 28px;
+            margin-top: 45px;
+            box-shadow: 0 12px 60px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--border);
+        }
+
+        .answer-key h2 {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 45px;
+            font-size: 3em;
+            font-weight: 900;
+            font-family: 'Audiowide', cursive;
+            text-transform: uppercase;
+        }
+
+        .answer-item {
+            padding: 32px;
+            margin-bottom: 32px;
+            background: var(--bg-elevated);
+            border-radius: 18px;
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .answer-item strong {
+            color: var(--primary);
+            font-size: 1.2em;
+            font-weight: 800;
+        }
+
+        sub, sup {
+            font-size: 0.75em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.4em;
+            }
+
+            .question-card {
+                padding: 32px 26px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .option {
+                padding: 22px 24px;
+            }
+
+            .score-number {
+                font-size: 4.2em;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚛️ Bond Fission</h1>
+            <p class="subtitle">Homolytic • Heterolytic • Radicals • Ions</p>
+            <span class="neet-badge">
+                <span>🎯</span>
+                <span>NEET</span>
+            </span>
+        </header>
+
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Question</div>
+                    <div class="stat-value"><span id="currentQuestion">1</span>/25</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Correct</div>
+                    <div class="stat-value" id="score">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Score</div>
+                    <div class="stat-value"><span id="marksObtained">0</span>/25</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="questionContainer"></div>
+
+        <div class="final-score" id="finalScore">
+            <div class="score-icon" id="scoreIcon">🏆</div>
+            <h2 style="color: var(--text-primary); font-size: 3em; margin-bottom: 28px; font-family: 'Audiowide', cursive;">COMPLETE!</h2>
+            <div class="score-number" id="finalScoreNumber">0/25</div>
+            <div class="percentage" id="percentage">0%</div>
+            <p class="score-message" id="scoreMessage"></p>
+            <div>
+                <button class="restart-btn" onclick="restartQuiz()">🔄 RESTART</button>
+                <button class="restart-btn primary" onclick="showAnswerKey()">📚 ANSWERS</button>
+            </div>
+        </div>
+
+        <div class="answer-key" id="answerKey" style="display: none;">
+            <h2>📖 Answer Key</h2>
+            <div id="answerKeyContent"></div>
+            <button class="restart-btn primary" onclick="restartQuiz()" style="display: block; margin: 35px auto 0;">🔄 RESTART</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                marks: 1,
+                question: "In homolytic fission of a covalent bond, the products formed are:",
+                hint: "Homolytic means 'equal splitting'. Each atom takes one electron from the bond. What species has unpaired electrons?",
+                options: [
+                    {
+                        id: "A",
+                        text: "Two ions with opposite charges",
+                        isCorrect: false,
+                        explanation: "This describes heterolytic fission where the bond breaks unevenly, giving both electrons to one atom, creating ions (cation and anion)."
+                    },
+                    {
+                        id: "B",
+                        text: "Two free radicals",
+                        isCorrect: true,
+                        explanation: "Correct! Homolytic fission (hemolysis) splits the bond symmetrically - each atom gets ONE electron from the bond pair. This creates two free radicals (atoms/groups with unpaired electrons). Example: Cl-Cl → Cl• + Cl•. Requires UV light or heat. Shown with half-headed arrows (fishhooks)."
+                    },
+                    {
+                        id: "C",
+                        text: "A carbocation and a carbanion",
+                        isCorrect: false,
+                        explanation: "Carbocations (C⁺) and carbanions (C⁻) form during heterolytic fission, not homolytic. Homolytic gives neutral radicals, not charged ions."
+                    },
+                    {
+                        id: "D",
+                        text: "Stable neutral molecules",
+                        isCorrect: false,
+                        explanation: "Free radicals are highly reactive (unstable) due to unpaired electrons. They're not stable neutral molecules - they actively seek to pair their electrons."
+                    }
+                ],
+                correctExplanation: "Homolytic fission produces two free radicals as each atom takes one electron from the shared pair, creating species with unpaired electrons."
+            },
+            {
+                id: 2,
+                marks: 1,
+                question: "Which condition favors homolytic bond fission?",
+                hint: "Homolytic fission requires energy to break bonds evenly. Consider what provides energy without polarity.",
+                options: [
+                    {
+                        id: "A",
+                        text: "Presence of polar solvents",
+                        isCorrect: false,
+                        explanation: "Polar solvents stabilize ions and favor heterolytic fission (which produces ions), not homolytic fission (which produces radicals)."
+                    },
+                    {
+                        id: "B",
+                        text: "UV light or heat",
+                        isCorrect: true,
+                        explanation: "Correct! Homolytic fission requires high energy in non-polar conditions. UV light (photochemical) or high heat (thermal) provides energy to break bonds symmetrically. Example: Cl₂ + UV → 2Cl• (initiation in free radical chlorination). Non-polar solvents or gas phase favor this process."
+                    },
+                    {
+                        id: "C",
+                        text: "Presence of ionic compounds",
+                        isCorrect: false,
+                        explanation: "Ionic compounds and ionic conditions favor heterolytic fission (ion formation). Homolytic fission occurs in non-polar, high-energy conditions."
+                    },
+                    {
+                        id: "D",
+                        text: "Low temperature",
+                        isCorrect: false,
+                        explanation: "Low temperature doesn't provide sufficient energy for bond breaking. Homolytic fission needs high energy (heat or UV light)."
+                    }
+                ],
+                correctExplanation: "UV light or heat provides the energy needed for homolytic fission in non-polar conditions, breaking bonds symmetrically to form radicals."
+            },
+            {
+                id: 3,
+                marks: 1,
+                question: "The stability order of carbocations is:",
+                hint: "Carbocations are stabilized by electron donation through +I effect and hyperconjugation. More alkyl groups = more stabilization.",
+                options: [
+                    {
+                        id: "A",
+                        text: "1° > 2° > 3° > CH₃⁺",
+                        isCorrect: false,
+                        explanation: "Completely backwards! Primary carbocations are LEAST stable (except methyl). The order is reversed."
+                    },
+                    {
+                        id: "B",
+                        text: "3° > 2° > 1° > CH₃⁺",
+                        isCorrect: true,
+                        explanation: "Correct! Tertiary (3°) > Secondary (2°) > Primary (1°) > Methyl (CH₃⁺). Stability increases with: (1) +I effect: more alkyl groups donate electrons, (2) Hyperconjugation: 3° has 9 α-H, 2° has 6 α-H, 1° has 3 α-H, CH₃⁺ has 0 α-H. Example: (CH₃)₃C⁺ (most stable) vs CH₃⁺ (least stable). Allylic/benzylic > 3° due to resonance."
+                    },
+                    {
+                        id: "C",
+                        text: "CH₃⁺ > 1° > 2° > 3°",
+                        isCorrect: false,
+                        explanation: "Opposite order! Methyl carbocation is the LEAST stable due to no hyperconjugation (0 α-H) and no +I effect from alkyl groups."
+                    },
+                    {
+                        id: "D",
+                        text: "All are equally stable",
+                        isCorrect: false,
+                        explanation: "Carbocation stability varies greatly! Tertiary is ~10⁴ times more stable than primary. This difference drives Markovnikov addition and SN1/E1 mechanisms."
+                    }
+                ],
+                correctExplanation: "Carbocation stability increases with substitution: 3° > 2° > 1° > CH₃⁺ due to +I effect and hyperconjugation from alkyl groups."
+            },
+            {
+                id: 4,
+                marks: 1,
+                question: "A species that accepts an electron pair is called:",
+                hint: "Think about electron-deficient species. 'Philos' means loving - what loves electrons?",
+                options: [
+                    {
+                        id: "A",
+                        text: "Nucleophile",
+                        isCorrect: false,
+                        explanation: "Nucleophiles are electron-rich species that DONATE electron pairs (nucleus-loving). Examples: OH⁻, NH₃, CN⁻. They attack electron-deficient centers."
+                    },
+                    {
+                        id: "B",
+                        text: "Electrophile",
+                        isCorrect: true,
+                        explanation: "Correct! Electrophiles are electron-deficient species that ACCEPT electron pairs (electron-loving). They have empty orbitals or partial positive charge. Examples: H⁺, NO₂⁺, BF₃, carbocations (C⁺), carbonyl carbon (δ⁺). In reactions, electrophiles are attacked by nucleophiles."
+                    },
+                    {
+                        id: "C",
+                        text: "Free radical",
+                        isCorrect: false,
+                        explanation: "Free radicals have unpaired electrons and seek to PAIR electrons, not necessarily accept pairs. They're different from electrophiles - radicals participate in homolytic reactions."
+                    },
+                    {
+                        id: "D",
+                        text: "Leaving group",
+                        isCorrect: false,
+                        explanation: "A leaving group departs with electron pair in substitution reactions (like Cl⁻, Br⁻, H₂O). It doesn't accept electron pairs; it leaves with them."
+                    }
+                ],
+                correctExplanation: "Electrophiles (electron-loving) are electron-deficient species that accept electron pairs from nucleophiles in chemical reactions."
+            },
+            {
+                id: 5,
+                marks: 1,
+                question: "Which of the following is the strongest nucleophile in polar aprotic solvents?",
+                hint: "In polar aprotic solvents (DMSO, acetone), smaller anions are less solvated and more reactive. Consider basicity and solvation.",
+                options: [
+                    {
+                        id: "A",
+                        text: "F⁻",
+                        isCorrect: true,
+                        explanation: "Correct! In polar aprotic solvents (like DMSO, acetone, DMF), F⁻ is the strongest nucleophile among halides. These solvents don't solvate anions well, so nucleophilicity follows basicity: F⁻ > Cl⁻ > Br⁻ > I⁻. F⁻ is most basic (smallest, holds electrons tightly). NOTE: In polar protic solvents (water, alcohols), the order reverses due to solvation."
+                    },
+                    {
+                        id: "B",
+                        text: "Cl⁻",
+                        isCorrect: false,
+                        explanation: "Cl⁻ is less nucleophilic than F⁻ in polar aprotic solvents. It's larger and less basic than F⁻."
+                    },
+                    {
+                        id: "C",
+                        text: "Br⁻",
+                        isCorrect: false,
+                        explanation: "Br⁻ is less nucleophilic than F⁻ in polar aprotic solvents. Larger size and lower basicity make it weaker."
+                    },
+                    {
+                        id: "D",
+                        text: "I⁻",
+                        isCorrect: false,
+                        explanation: "I⁻ is the weakest nucleophile among halides in polar aprotic solvents. It's the largest and least basic. Note: In protic solvents, I⁻ becomes the strongest due to least solvation."
+                    }
+                ],
+                correctExplanation: "In polar aprotic solvents, F⁻ is the strongest nucleophile because these solvents don't solvate anions, so nucleophilicity follows basicity."
+            },
+            {
+                id: 6,
+                marks: 1,
+                question: "Heterolytic fission of C-Cl bond in CH₃Cl produces:",
+                hint: "Heterolytic means unequal splitting - both electrons go to the more electronegative atom. Which is more electronegative: C or Cl?",
+                options: [
+                    {
+                        id: "A",
+                        text: "CH₃⁺ and Cl⁻",
+                        isCorrect: true,
+                        explanation: "Correct! In heterolytic fission, both electrons go to the more electronegative atom (Cl). CH₃-Cl → CH₃⁺ + Cl⁻. Chlorine takes both bonding electrons (more electronegative), leaving carbon with positive charge (carbocation). This occurs in SN1 mechanism in polar solvents. Shown with curved arrows."
+                    },
+                    {
+                        id: "B",
+                        text: "CH₃• and Cl•",
+                        isCorrect: false,
+                        explanation: "This would be homolytic fission (each atom takes one electron). Heterolytic fission gives ions (CH₃⁺ and Cl⁻), not radicals."
+                    },
+                    {
+                        id: "C",
+                        text: "CH₃⁻ and Cl⁺",
+                        isCorrect: false,
+                        explanation: "Wrong direction! Cl is MORE electronegative than C, so it takes both electrons to become Cl⁻, not Cl⁺. Carbon becomes positive (CH₃⁺)."
+                    },
+                    {
+                        id: "D",
+                        text: "No products formed",
+                        isCorrect: false,
+                        explanation: "Heterolytic fission does occur under appropriate conditions (polar solvents, heat). It produces CH₃⁺ and Cl⁻."
+                    }
+                ],
+                correctExplanation: "Heterolytic fission of C-Cl gives CH₃⁺ (carbocation) and Cl⁻ (chloride ion) as Cl is more electronegative and takes both electrons."
+            },
+            {
+                id: 7,
+                marks: 1,
+                question: "The stability order of free radicals is:",
+                hint: "Like carbocations, free radicals are stabilized by hyperconjugation. More α-H atoms = more stability.",
+                options: [
+                    {
+                        id: "A",
+                        text: "3° > 2° > 1° > CH₃•",
+                        isCorrect: true,
+                        explanation: "Correct! Tertiary > Secondary > Primary > Methyl radical. Stability increases with hyperconjugation and +I effect. 3° has 9 α-H (9 hyperconjugative structures), 2° has 6 α-H, 1° has 3 α-H, CH₃• has 0 α-H. Allylic (CH₂=CH-CH₂•) and benzylic (C₆H₅-CH₂•) radicals are even more stable due to resonance. Order: Allylic/Benzylic > 3° > 2° > 1° > CH₃•."
+                    },
+                    {
+                        id: "B",
+                        text: "CH₃• > 1° > 2° > 3°",
+                        isCorrect: false,
+                        explanation: "Opposite! Methyl radical is LEAST stable due to zero hyperconjugation. Tertiary is most stable with maximum hyperconjugation."
+                    },
+                    {
+                        id: "C",
+                        text: "1° > 2° > 3° > CH₃•",
+                        isCorrect: false,
+                        explanation: "Backwards! Primary radicals are less stable than tertiary. More substitution = more hyperconjugation = more stability."
+                    },
+                    {
+                        id: "D",
+                        text: "All equally stable",
+                        isCorrect: false,
+                        explanation: "Free radical stability varies significantly! Tertiary radicals are much more stable than methyl radicals, affecting halogenation selectivity."
+                    }
+                ],
+                correctExplanation: "Free radical stability: 3° > 2° > 1° > CH₃• due to hyperconjugation (more α-H atoms) and +I effect from alkyl groups."
+            },
+            {
+                id: 8,
+                marks: 1,
+                question: "Which of the following is NOT a nucleophile?",
+                hint: "Nucleophiles have lone pairs or negative charges to donate. Look for electron-deficient species.",
+                options: [
+                    {
+                        id: "A",
+                        text: "OH⁻",
+                        isCorrect: false,
+                        explanation: "OH⁻ (hydroxide) IS a strong nucleophile - it has negative charge and three lone pairs on oxygen, readily donating electrons."
+                    },
+                    {
+                        id: "B",
+                        text: "NH₃",
+                        isCorrect: false,
+                        explanation: "NH₃ (ammonia) IS a nucleophile - it has a lone pair on nitrogen that can attack electrophiles. It's a neutral nucleophile."
+                    },
+                    {
+                        id: "C",
+                        text: "BF₃",
+                        isCorrect: true,
+                        explanation: "Correct! BF₃ is NOT a nucleophile - it's an ELECTROPHILE. Boron has only 6 electrons (incomplete octet), making it electron-deficient. It ACCEPTS electron pairs (Lewis acid). Used in Friedel-Crafts reactions. Nucleophiles must be electron-rich to donate pairs."
+                    },
+                    {
+                        id: "D",
+                        text: "CN⁻",
+                        isCorrect: false,
+                        explanation: "CN⁻ (cyanide) IS an excellent nucleophile - it has negative charge and can donate electrons from carbon or nitrogen."
+                    }
+                ],
+                correctExplanation: "BF₃ is an electrophile (electron-deficient, accepts electrons), not a nucleophile. Nucleophiles must have electrons to donate."
+            },
+            {
+                id: 9,
+                marks: 1,
+                question: "The stability of carbanions is in the order:",
+                hint: "Carbanions have negative charge on carbon. They're stabilized by electron-withdrawing groups (-I effect), opposite to carbocations.",
+                options: [
+                    {
+                        id: "A",
+                        text: "3° > 2° > 1° > CH₃⁻",
+                        isCorrect: false,
+                        explanation: "This is carbocation stability order! Carbanions have OPPOSITE stability - they need electron-withdrawing groups, not electron-donating ones."
+                    },
+                    {
+                        id: "B",
+                        text: "CH₃⁻ > 1° > 2° > 3°",
+                        isCorrect: true,
+                        explanation: "Correct! Carbanion stability: CH₃⁻ > 1° > 2° > 3°. OPPOSITE to carbocations! Carbanions are destabilized by electron-donating (+I) groups. Fewer alkyl groups = more stable. Stabilized by: (1) -I groups: CCl₃⁻ > CHCl₂⁻ > CH₂Cl⁻ > CH₃⁻; (2) Resonance: CH₂=CH-CH₂⁻ (allylic); (3) s-character: sp > sp² > sp³ (acetylide anions very stable)."
+                    },
+                    {
+                        id: "C",
+                        text: "2° > 1° > CH₃⁻ > 3°",
+                        isCorrect: false,
+                        explanation: "Wrong order! Methyl carbanion is more stable than tertiary, not less. Fewer electron-donating groups = more stable carbanion."
+                    },
+                    {
+                        id: "D",
+                        text: "All equally stable",
+                        isCorrect: false,
+                        explanation: "Carbanion stability varies greatly! Methyl is significantly more stable than tertiary due to less electron donation destabilizing the negative charge."
+                    }
+                ],
+                correctExplanation: "Carbanion stability: CH₃⁻ > 1° > 2° > 3° (opposite to carbocations) as electron-donating groups destabilize the negative charge."
+            },
+            {
+                id: 10,
+                marks: 1,
+                question: "Which compound will undergo heterolytic fission most easily?",
+                hint: "Heterolytic fission is favored when one fragment can stabilize positive charge and the other can stabilize negative charge. Consider bond polarity.",
+                options: [
+                    {
+                        id: "A",
+                        text: "H-H",
+                        isCorrect: false,
+                        explanation: "H-H is non-polar (identical atoms). Heterolytic fission would give H⁺ + H⁻, both unstable. This bond undergoes homolytic fission more easily."
+                    },
+                    {
+                        id: "B",
+                        text: "C-C",
+                        isCorrect: false,
+                        explanation: "C-C bonds are non-polar (identical atoms). Heterolytic fission would give unstable C⁺ and C⁻. These bonds prefer homolytic fission."
+                    },
+                    {
+                        id: "C",
+                        text: "C-O in (CH₃)₃C-OH",
+                        isCorrect: true,
+                        explanation: "Correct! C-O in tertiary alcohols undergoes heterolytic fission easily: (CH₃)₃C-OH → (CH₃)₃C⁺ + OH⁻. The bond is polar (O more electronegative), and the products are stable: tertiary carbocation (very stable due to hyperconjugation + +I) and hydroxide ion (stable anion). This occurs in SN1/E1 mechanisms in acidic conditions."
+                    },
+                    {
+                        id: "D",
+                        text: "Cl-Cl",
+                        isCorrect: false,
+                        explanation: "Cl-Cl is non-polar (identical atoms). Heterolytic fission would give Cl⁺ + Cl⁻, but Cl⁺ is very unstable. This bond undergoes homolytic fission (with UV) to give 2Cl•."
+                    }
+                ],
+                correctExplanation: "C-O in tertiary alcohols undergoes heterolytic fission easily because it produces stable tertiary carbocation and hydroxide ion."
+            },
+            {
+                id: 11,
+                marks: 1,
+                question: "Which electrophile is involved in nitration of benzene?",
+                hint: "Nitration uses concentrated HNO₃ and H₂SO₄. The active electrophile is a positively charged nitrogen species.",
+                options: [
+                    {
+                        id: "A",
+                        text: "NO₂⁺ (nitronium ion)",
+                        isCorrect: true,
+                        explanation: "Correct! The nitronium ion (NO₂⁺) is the electrophile in nitration. Generated from: HNO₃ + 2H₂SO₄ → NO₂⁺ + 2HSO₄⁻ + H₃O⁺. The linear NO₂⁺ attacks the benzene ring in electrophilic aromatic substitution. The positive charge and empty orbital on N make it strongly electrophilic. It's the active species, not HNO₃ itself."
+                    },
+                    {
+                        id: "B",
+                        text: "NO⁺ (nitrosonium ion)",
+                        isCorrect: false,
+                        explanation: "NO⁺ is not used in nitration; it's involved in diazotization reactions. The nitration electrophile is NO₂⁺ (has one more oxygen)."
+                    },
+                    {
+                        id: "C",
+                        text: "N₂O₅",
+                        isCorrect: false,
+                        explanation: "N₂O₅ is not the active electrophile. While it can be used as a nitrating agent, it first generates NO₂⁺ which does the actual electrophilic attack."
+                    },
+                    {
+                        id: "D",
+                        text: "HNO₃",
+                        isCorrect: false,
+                        explanation: "HNO₃ itself is not electrophilic enough. It must be converted to NO₂⁺ (by reaction with H₂SO₄) to become an effective electrophile for benzene."
+                    }
+                ],
+                correctExplanation: "NO₂⁺ (nitronium ion) is the electrophile in nitration, formed from HNO₃ and H₂SO₄, attacking benzene with its positive charge."
+            },
+            {
+                id: 12,
+                marks: 1,
+                question: "Allylic carbocation (CH₂=CH-CH₂⁺) is more stable than propyl carbocation (CH₃CH₂CH₂⁺) due to:",
+                hint: "Allylic carbocations have a C=C double bond adjacent to C⁺. Consider what effect this allows.",
+                options: [
+                    {
+                        id: "A",
+                        text: "Hyperconjugation only",
+                        isCorrect: false,
+                        explanation: "Hyperconjugation contributes but is NOT the main reason. Both have similar numbers of α-H. The key difference is resonance in allylic carbocation."
+                    },
+                    {
+                        id: "B",
+                        text: "Resonance",
+                        isCorrect: true,
+                        explanation: "Correct! Allylic carbocation is stabilized by RESONANCE: CH₂=CH-CH₂⁺ ↔ ⁺CH₂-CH=CH₂. The positive charge delocalizes over C1 and C3 via the π-system. This gives exceptional stability. Propyl carbocation (primary) has no resonance, only weak hyperconjugation. Stability: Allylic/Benzylic ≈ 3° > 2° > 1°. Resonance is stronger than hyperconjugation."
+                    },
+                    {
+                        id: "C",
+                        text: "Inductive effect only",
+                        isCorrect: false,
+                        explanation: "+I effect contributes minimally. Both carbocations have similar alkyl substitution. The major stabilizing factor in allylic cation is resonance, not inductive effect."
+                    },
+                    {
+                        id: "D",
+                        text: "Steric effects",
+                        isCorrect: false,
+                        explanation: "Steric effects don't explain the stability. Electronic delocalization through resonance is the key factor making allylic carbocation highly stable."
+                    }
+                ],
+                correctExplanation: "Allylic carbocation is resonance-stabilized - the positive charge delocalizes over two carbons through the adjacent π-bond system."
+            },
+            {
+                id: 13,
+                marks: 1,
+                question: "Which species is both a nucleophile and an electrophile?",
+                hint: "Some species can both donate and accept electrons depending on the reaction partner. Consider molecules with both lone pairs and electrophilic centers.",
+                options: [
+                    {
+                        id: "A",
+                        text: "H₂O",
+                        isCorrect: true,
+                        explanation: "Correct! Water is AMPHOTERIC - acts as both nucleophile and electrophile. (1) As nucleophile: lone pairs on O attack electrophiles (SN1, SN2 with carbocations); (2) As electrophile: H atoms accept electrons in reactions with strong bases/nucleophiles. H₂O + R⁻ → ROH + H⁻. Similarly, alcohols (R-OH) are also amphoteric."
+                    },
+                    {
+                        id: "B",
+                        text: "BF₃",
+                        isCorrect: false,
+                        explanation: "BF₃ is ONLY an electrophile (Lewis acid) - electron-deficient boron accepts electron pairs. It has no lone pairs to donate, so can't be nucleophilic."
+                    },
+                    {
+                        id: "C",
+                        text: "OH⁻",
+                        isCorrect: false,
+                        explanation: "OH⁻ is ONLY a nucleophile - it's electron-rich with negative charge and readily donates electrons. It doesn't accept electrons (not electrophilic)."
+                    },
+                    {
+                        id: "D",
+                        text: "H⁺",
+                        isCorrect: false,
+                        explanation: "H⁺ is ONLY an electrophile - it's electron-deficient (no electrons!) and accepts electron pairs. It cannot donate electrons (not nucleophilic)."
+                    }
+                ],
+                correctExplanation: "H₂O is amphoteric - acts as nucleophile (donates lone pair) or electrophile (H accepts electrons) depending on the reaction."
+            },
+            {
+                id: 14,
+                marks: 1,
+                question: "Free radical chlorination of methane proceeds through which mechanism?",
+                hint: "Free radical reactions have three stages: starting radicals, propagating the chain, and ending the chain.",
+                options: [
+                    {
+                        id: "A",
+                        text: "Initiation → Propagation → Termination",
+                        isCorrect: true,
+                        explanation: "Correct! Free radical mechanism has 3 steps: (1) INITIATION: Cl₂ + UV → 2Cl• (homolytic fission); (2) PROPAGATION (chain): Cl• + CH₄ → HCl + CH₃•, then CH₃• + Cl₂ → CH₃Cl + Cl• (regenerates Cl•, continues); (3) TERMINATION: Cl• + Cl• → Cl₂, or CH₃• + Cl• → CH₃Cl, or CH₃• + CH₃• → C₂H₆ (radicals combine, chain stops)."
+                    },
+                    {
+                        id: "B",
+                        text: "SN1 mechanism",
+                        isCorrect: false,
+                        explanation: "SN1 is a heterolytic ionic mechanism (carbocation intermediate), not a free radical mechanism. Chlorination uses homolytic free radical mechanism."
+                    },
+                    {
+                        id: "C",
+                        text: "SN2 mechanism",
+                        isCorrect: false,
+                        explanation: "SN2 is a heterolytic ionic mechanism (nucleophilic substitution), not a free radical mechanism. Free radicals don't participate in SN reactions."
+                    },
+                    {
+                        id: "D",
+                        text: "E2 mechanism",
+                        isCorrect: false,
+                        explanation: "E2 is a heterolytic elimination mechanism (forms double bonds via ionic intermediates), not a free radical mechanism. Chlorination is radical substitution."
+                    }
+                ],
+                correctExplanation: "Free radical chlorination proceeds via Initiation (Cl₂ → 2Cl•) → Propagation (chain reactions) → Termination (radical combination)."
+            },
+            {
+                id: 15,
+                marks: 1,
+                question: "Which factor does NOT stabilize carbocations?",
+                hint: "Carbocations need electron donation to stabilize positive charge. Consider what would withdraw electrons instead.",
+                options: [
+                    {
+                        id: "A",
+                        text: "+I effect of alkyl groups",
+                        isCorrect: false,
+                        explanation: "The +I effect DOES stabilize carbocations! Alkyl groups donate electrons through σ-bonds, reducing positive charge. More alkyl groups = more stable."
+                    },
+                    {
+                        id: "B",
+                        text: "Hyperconjugation",
+                        isCorrect: false,
+                        explanation: "Hyperconjugation DOES stabilize carbocations! C-H σ-bonds overlap with empty p-orbital, delocalizing electrons. More α-H = more hyperconjugation = more stability."
+                    },
+                    {
+                        id: "C",
+                        text: "-I effect of electron-withdrawing groups",
+                        isCorrect: true,
+                        explanation: "Correct! The -I effect DESTABILIZES carbocations. Electron-withdrawing groups (like -NO₂, -CN, -F) pull electrons away, increasing positive charge. This makes carbocation less stable. For stability, carbocations need electron DONATION (+I, +R, hyperconjugation), not withdrawal."
+                    },
+                    {
+                        id: "D",
+                        text: "Resonance delocalization",
+                        isCorrect: false,
+                        explanation: "Resonance DOES stabilize carbocations! Allylic and benzylic carbocations delocalize positive charge over multiple atoms, providing exceptional stability."
+                    }
+                ],
+                correctExplanation: "The -I effect (electron withdrawal) destabilizes carbocations by removing electron density, increasing the positive charge concentration."
+            },
+            {
+                id: 16,
+                marks: 1,
+                question: "The order of nucleophilicity in polar protic solvents (like water) is:",
+                hint: "In protic solvents, hydrogen bonding solvates small anions heavily. Larger anions are less solvated and more reactive.",
+                options: [
+                    {
+                        id: "A",
+                        text: "F⁻ > Cl⁻ > Br⁻ > I⁻",
+                        isCorrect: false,
+                        explanation: "This is the order in polar APROTIC solvents. In protic solvents, it's REVERSED due to differential solvation."
+                    },
+                    {
+                        id: "B",
+                        text: "I⁻ > Br⁻ > Cl⁻ > F⁻",
+                        isCorrect: true,
+                        explanation: "Correct! In polar protic solvents (H₂O, ROH), nucleophilicity: I⁻ > Br⁻ > Cl⁻ > F⁻ (opposite to basicity!). Reason: Protic solvents form H-bonds with anions. Small F⁻ is heavily solvated (tightly held), reducing reactivity. Large I⁻ is loosely solvated, more available for nucleophilic attack. Size effect > basicity effect in protic solvents. This is crucial for SN2 mechanism understanding."
+                    },
+                    {
+                        id: "C",
+                        text: "Cl⁻ > F⁻ > I⁻ > Br⁻",
+                        isCorrect: false,
+                        explanation: "Wrong order! In protic solvents, larger halides are more nucleophilic. The correct order is I⁻ > Br⁻ > Cl⁻ > F⁻."
+                    },
+                    {
+                        id: "D",
+                        text: "All are equally nucleophilic",
+                        isCorrect: false,
+                        explanation: "Nucleophilicity varies significantly! Solvation effects in protic solvents create a large difference in reactivity among halides."
+                    }
+                ],
+                correctExplanation: "In protic solvents: I⁻ > Br⁻ > Cl⁻ > F⁻ because smaller ions are more heavily solvated, reducing their nucleophilicity."
+            },
+            {
+                id: 17,
+                marks: 1,
+                question: "Benzylic carbocation (C₆H₅-CH₂⁺) is highly stable due to:",
+                hint: "Benzyl cation has a benzene ring adjacent to C⁺. Consider how the ring's π-electrons can interact with the positive charge.",
+                options: [
+                    {
+                        id: "A",
+                        text: "Resonance with benzene ring",
+                        isCorrect: true,
+                        explanation: "Correct! Benzylic carbocation is resonance-stabilized: the positive charge delocalizes into the benzene ring through 5 resonance structures (one with +charge on CH₂, four with +charge at ortho/para positions in ring). This extensive delocalization provides exceptional stability, comparable to tertiary carbocations. Structure: C₆H₅-CH₂⁺ ↔ [ring resonance structures]. This explains easy formation of benzyl halides in SN1."
+                    },
+                    {
+                        id: "B",
+                        text: "-I effect of benzene ring",
+                        isCorrect: false,
+                        explanation: "The benzene ring shows slight -I effect, which would DESTABILIZE the carbocation. The major stabilization comes from +R (resonance) effect, not -I."
+                    },
+                    {
+                        id: "C",
+                        text: "Steric hindrance",
+                        isCorrect: false,
+                        explanation: "Steric hindrance doesn't stabilize carbocations - if anything, it would cause strain. The stability comes from electronic delocalization (resonance)."
+                    },
+                    {
+                        id: "D",
+                        text: "Hyperconjugation only",
+                        isCorrect: false,
+                        explanation: "While hyperconjugation contributes (from benzene C-H), the PRIMARY stabilization is resonance with the benzene π-system. Resonance effect >> hyperconjugation."
+                    }
+                ],
+                correctExplanation: "Benzylic carbocation is highly stable due to resonance - positive charge delocalizes over the benzene ring through five resonance structures."
+            },
+            {
+                id: 18,
+                marks: 1,
+                question: "Which reagent acts as an electrophile in the Friedel-Crafts alkylation?",
+                hint: "Alkyl halide reacts with AlCl₃ catalyst. The catalyst creates a more electrophilic species from the alkyl halide.",
+                options: [
+                    {
+                        id: "A",
+                        text: "R-Cl itself",
+                        isCorrect: false,
+                        explanation: "R-Cl alone is not electrophilic enough to attack benzene. It needs activation by AlCl₃ to generate the active electrophile."
+                    },
+                    {
+                        id: "B",
+                        text: "R⁺ (carbocation) or R-Cl-AlCl₃ complex",
+                        isCorrect: true,
+                        explanation: "Correct! The electrophile is R⁺ carbocation or R-Cl-AlCl₃ polarized complex: R-Cl + AlCl₃ → R⁺AlCl₄⁻ (or R^δ⁺-Cl-AlCl₃^δ⁻). The carbocation (or highly polarized complex) attacks benzene. Primary R-Cl gives complex; secondary/tertiary can form free R⁺. AlCl₃ (Lewis acid) polarizes C-Cl bond, making carbon electrophilic."
+                    },
+                    {
+                        id: "C",
+                        text: "AlCl₃",
+                        isCorrect: false,
+                        explanation: "AlCl₃ is the catalyst (Lewis acid), not the electrophile that attacks benzene. It activates R-Cl to form the carbocation electrophile."
+                    },
+                    {
+                        id: "D",
+                        text: "Benzene",
+                        isCorrect: false,
+                        explanation: "Benzene is the nucleophile (electron-rich π-system attacks electrophiles). The electrophile is the activated alkyl group (R⁺)."
+                    }
+                ],
+                correctExplanation: "The electrophile is R⁺ carbocation (or R-Cl-AlCl₃ complex), formed when AlCl₃ activates the alkyl halide."
+            },
+            {
+                id: 19,
+                marks: 1,
+                question: "Free radicals are paramagnetic because they:",
+                hint: "Paramagnetism is caused by unpaired electrons. Consider what makes radicals unique.",
+                options: [
+                    {
+                        id: "A",
+                        text: "Have paired electrons",
+                        isCorrect: false,
+                        explanation: "Paired electrons cause diamagnetism, not paramagnetism. Free radicals are paramagnetic because they have UNPAIRED electrons."
+                    },
+                    {
+                        id: "B",
+                        text: "Have unpaired electrons",
+                        isCorrect: true,
+                        explanation: "Correct! Free radicals contain one or more unpaired electrons, making them paramagnetic (attracted to magnetic fields). Example: Cl• has 7 electrons in valence shell with one unpaired. CH₃• has one unpaired electron in sp³ hybrid orbital. This unpaired electron also makes radicals highly reactive - they seek to pair electrons through reactions."
+                    },
+                    {
+                        id: "C",
+                        text: "Are positively charged",
+                        isCorrect: false,
+                        explanation: "Free radicals are NEUTRAL (not charged). Paramagnetism comes from unpaired electrons, not charge. Carbocations are charged but not necessarily paramagnetic."
+                    },
+                    {
+                        id: "D",
+                        text: "Have complete octets",
+                        isCorrect: false,
+                        explanation: "Most free radicals have incomplete octets or unpaired electrons in their octets. Complete pairing would make them diamagnetic, not paramagnetic."
+                    }
+                ],
+                correctExplanation: "Free radicals are paramagnetic because they contain unpaired electrons, which create a magnetic moment and are attracted to magnetic fields."
+            },
+            {
+                id: 20,
+                marks: 1,
+                question: "Which carbocation will undergo rearrangement most readily?",
+                hint: "Carbocations rearrange to form more stable carbocations through hydride or methyl shifts. Consider which can form a much more stable cation.",
+                options: [
+                    {
+                        id: "A",
+                        text: "Tertiary carbocation",
+                        isCorrect: false,
+                        explanation: "Tertiary carbocations are already very stable and rarely rearrange (unless to form resonance-stabilized or another 3° cation). They don't need to rearrange."
+                    },
+                    {
+                        id: "B",
+                        text: "Secondary carbocation adjacent to tertiary carbon",
+                        isCorrect: true,
+                        explanation: "Correct! This readily rearranges: CH₃-CH⁺-CH(CH₃)₂ → CH₃-CH₂-C⁺(CH₃)₂ via 1,2-hydride shift. A 2° cation rearranges to more stable 3° cation. Driving force: increased stability (2° → 3°). Such rearrangements are common in SN1, E1, and carbocation-involved reactions. Primary → secondary and secondary → tertiary shifts are favorable."
+                    },
+                    {
+                        id: "C",
+                        text: "Methyl carbocation",
+                        isCorrect: false,
+                        explanation: "Methyl carbocation is so unstable it rarely forms. If formed, it can rearrange, but the question asks which will rearrange most readily among those that actually form."
+                    },
+                    {
+                        id: "D",
+                        text: "Benzylic carbocation",
+                        isCorrect: false,
+                        explanation: "Benzylic carbocations are already very stable (resonance-stabilized). They don't need to rearrange and typically don't."
+                    }
+                ],
+                correctExplanation: "Secondary carbocations adjacent to tertiary carbons readily rearrange via hydride/methyl shifts to form more stable tertiary carbocations."
+            },
+            {
+                id: 21,
+                marks: 1,
+                question: "The curved arrow in organic mechanisms represents:",
+                hint: "Curved arrows show electron movement in reactions. Consider whether they show single electrons or pairs.",
+                options: [
+                    {
+                        id: "A",
+                        text: "Movement of atoms",
+                        isCorrect: false,
+                        explanation: "Arrows show ELECTRON movement, not atom movement. Atoms may move as a consequence of electron redistribution, but the arrow specifically tracks electrons."
+                    },
+                    {
+                        id: "B",
+                        text: "Movement of electron pairs",
+                        isCorrect: true,
+                        explanation: "Correct! Full curved arrows (→) represent movement of ELECTRON PAIRS (2 electrons) in heterolytic mechanisms. Arrow starts from electron source (lone pair or bond) and points to electron sink (atom/bond). For homolytic mechanisms, half-headed arrows (fishhooks: ⇀) show SINGLE electron movement. Example: Nu:⁻ + C⁺ uses curved arrow from lone pair to C."
+                    },
+                    {
+                        id: "C",
+                        text: "Movement of protons only",
+                        isCorrect: false,
+                        explanation: "Arrows don't specifically track protons. They track electrons. When H⁺ 'moves', the arrow shows electrons moving TO the H⁺, causing it to depart."
+                    },
+                    {
+                        id: "D",
+                        text: "Energy changes",
+                        isCorrect: false,
+                        explanation: "Arrows don't represent energy changes. They specifically track electron flow in bond-making and bond-breaking processes."
+                    }
+                ],
+                correctExplanation: "Curved arrows represent movement of electron pairs in heterolytic mechanisms, showing how bonds break and form through electron redistribution."
+            },
+            {
+                id: 22,
+                marks: 1,
+                question: "Which intermediate is formed in SN1 mechanism?",
+                hint: "SN1 is a two-step mechanism. The first step involves heterolytic bond breaking. What intermediate forms?",
+                options: [
+                    {
+                        id: "A",
+                        text: "Free radical",
+                        isCorrect: false,
+                        explanation: "Free radicals form in homolytic fission (radical mechanisms). SN1 involves heterolytic fission, not radicals."
+                    },
+                    {
+                        id: "B",
+                        text: "Carbocation",
+                        isCorrect: true,
+                        explanation: "Correct! SN1 mechanism: (1) R-X → R⁺ + X⁻ (slow, rate-determining - carbocation forms); (2) R⁺ + Nu⁻ → R-Nu (fast - nucleophile attacks). The carbocation intermediate is planar (sp²), allowing attack from both sides (racemization in chiral centers). Tertiary > secondary >> primary for SN1 due to carbocation stability. Occurs in polar protic solvents."
+                    },
+                    {
+                        id: "C",
+                        text: "Carbanion",
+                        isCorrect: false,
+                        explanation: "Carbanions don't form in SN1. The leaving group departs with electrons, leaving positive charge (carbocation), not negative."
+                    },
+                    {
+                        id: "D",
+                        text: "Transition state only, no intermediate",
+                        isCorrect: false,
+                        explanation: "SN1 has a stable intermediate (carbocation), not just a transition state. SN2 has no intermediate - just one transition state."
+                    }
+                ],
+                correctExplanation: "SN1 mechanism proceeds through a carbocation intermediate formed when the leaving group departs with both electrons."
+            },
+            {
+                id: 23,
+                marks: 1,
+                question: "Nucleophilicity is primarily determined by:",
+                hint: "Nucleophilicity is kinetic (rate of reaction). Consider what makes a species react faster as a nucleophile.",
+                options: [
+                    {
+                        id: "A",
+                        text: "Basicity only",
+                        isCorrect: false,
+                        explanation: "Basicity (thermodynamic) correlates with nucleophilicity but they're not the same. Nucleophilicity also depends on solvent, polarizability, and steric factors. Example: In protic solvents, I⁻ is more nucleophilic than F⁻ despite being less basic."
+                    },
+                    {
+                        id: "B",
+                        text: "Rate of attack on electrophilic carbon",
+                        isCorrect: true,
+                        explanation: "Correct! Nucleophilicity is a KINETIC property - the rate at which a species attacks electrophilic centers (usually carbon). Factors: (1) Charge (anions > neutrals); (2) Solvent effects (protic vs aprotic); (3) Polarizability (larger atoms more nucleophilic in protic solvents); (4) Steric effects (less hindered = more nucleophilic). Basicity is thermodynamic (equilibrium), nucleophilicity is kinetic (rate)."
+                    },
+                    {
+                        id: "C",
+                        text: "Electronegativity only",
+                        isCorrect: false,
+                        explanation: "Electronegativity affects basicity but nucleophilicity is more complex. In protic solvents, less electronegative (larger) halides are MORE nucleophilic despite lower electronegativity."
+                    },
+                    {
+                        id: "D",
+                        text: "Molecular weight",
+                        isCorrect: false,
+                        explanation: "Molecular weight alone doesn't determine nucleophilicity. While size/polarizability (related to weight) matters in protic solvents, it's not the defining factor."
+                    }
+                ],
+                correctExplanation: "Nucleophilicity is determined by the rate of attack on electrophilic carbon - a kinetic property depending on charge, solvent, polarizability, and sterics."
+            },
+            {
+                id: 24,
+                marks: 1,
+                question: "Vinyl and aryl halides are unreactive in SN2 reactions because:",
+                hint: "Consider the geometry and orbital involved in SN2 backside attack. What's different about sp² carbon?",
+                options: [
+                    {
+                        id: "A",
+                        text: "The halogen is too small",
+                        isCorrect: false,
+                        explanation: "Halogen size isn't the issue - the same halogens work fine in alkyl halides. The problem is with the carbon hybridization and geometry."
+                    },
+                    {
+                        id: "B",
+                        text: "Backside attack is sterically blocked by sp² hybridization",
+                        isCorrect: true,
+                        explanation: "Correct! In vinyl (C=C-X) and aryl (benzene-X) halides, C-X carbon is sp² hybridized. SN2 requires backside attack, but: (1) sp² carbon is trigonal planar; (2) Backside is blocked by π-bond (in vinyl) or ring (in aryl); (3) Transition state would require unfavorable geometry. Also, C-X bond is stronger (more s-character = shorter, stronger). These halides can undergo SN1 under extreme conditions or other mechanisms."
+                    },
+                    {
+                        id: "C",
+                        text: "They are too stable",
+                        isCorrect: false,
+                        explanation: "While C-X bond is stronger in sp² carbons, this alone doesn't explain SN2 unreactivity. The key issue is geometric - backside attack is impossible."
+                    },
+                    {
+                        id: "D",
+                        text: "They form carbocations too easily",
+                        isCorrect: false,
+                        explanation: "Actually the opposite! Vinyl and aryl carbocations are extremely UNSTABLE (sp² carbocations are high energy), so SN1 is also unfavorable. Neither SN1 nor SN2 works well."
+                    }
+                ],
+                correctExplanation: "Vinyl and aryl halides can't undergo SN2 because sp² hybridization makes backside attack geometrically impossible - blocked by π-bond or ring."
+            },
+            {
+                id: 25,
+                marks: 1,
+                question: "The best leaving group among the following is:",
+                hint: "Good leaving groups are weak bases - they're stable when they leave with electrons. Consider conjugate acids' strength.",
+                options: [
+                    {
+                        id: "A",
+                        text: "OH⁻",
+                        isCorrect: false,
+                        explanation: "OH⁻ is a POOR leaving group - it's a strong base (unstable with negative charge). Alcohols need activation (protonation to H₂O or conversion to tosylate) to make OH a good leaving group."
+                    },
+                    {
+                        id: "B",
+                        text: "Br⁻",
+                        isCorrect: false,
+                        explanation: "Br⁻ is a good leaving group (weak base, stable), but not the BEST among these options. I⁻ is better."
+                    },
+                    {
+                        id: "C",
+                        text: "I⁻",
+                        isCorrect: true,
+                        explanation: "Correct! I⁻ is the best leaving group among halides. Leaving group ability: I⁻ > Br⁻ > Cl⁻ >> F⁻ > OH⁻. Good leaving groups are weak bases (stable anions). I⁻ is weakest base (largest, most stable - charge spread over large volume). Also correlates with conjugate acid strength: HI (strongest acid) gives best leaving group I⁻. Tosylate (OTs⁻) and triflate (OTf⁻) are even better."
+                    },
+                    {
+                        id: "D",
+                        text: "NH₂⁻",
+                        isCorrect: false,
+                        explanation: "NH₂⁻ (amide ion) is a VERY POOR leaving group - it's an extremely strong base (very unstable). Amines don't undergo SN reactions directly."
+                    }
+                ],
+                correctExplanation: "I⁻ is the best leaving group among halides because it's the weakest base (most stable anion) - large size stabilizes negative charge."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let marksObtained = 0;
+        let selectedOption = null;
+        let questionOrder = [];
+        let shuffledOptions = [];
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function initQuiz() {
+            questionOrder = shuffleArray([...Array(questions.length).keys()]);
+            currentQuestionIndex = 0;
+            score = 0;
+            marksObtained = 0;
+            selectedOption = null;
+            updateProgress();
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const questionData = questions[questionOrder[currentQuestionIndex]];
+            shuffledOptions = shuffleArray(questionData.options);
+            
+            const questionHTML = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number">Q${currentQuestionIndex + 1}</span>
+                        <span class="marks-badge">${questionData.marks} MARK</span>
+                    </div>
+                    
+                    <div class="question-text">${questionData.question}</div>
+                    
+                    ${questionData.structure ? `<div class="structure-container">${questionData.structure}</div>` : ''}
+                    
+                    <div class="hint-section">
+                        <button class="hint-toggle" onclick="toggleHint()">
+                            <span>💡</span>
+                            <span>Strategy</span>
+                        </button>
+                        <div class="hint-content" id="hintContent">
+                            <strong>Strategy:</strong> ${questionData.hint}
+                        </div>
+                    </div>
+                    
+                    <div class="options" id="optionsContainer">
+                        ${shuffledOptions.map((option, index) => `
+                            <div class="option" data-option-id="${option.id}" onclick="selectOption('${option.id}')">
+                                <span class="option-letter">${String.fromCharCode(65 + index)}</span>
+                                <span>${option.text}</span>
+                                <button class="expand-btn" onclick="event.stopPropagation(); toggleOptionExplanation('${option.id}')">
+                                    📖 Why?
+                                </button>
+                                <div class="option-explanation" id="explanation-${option.id}">
+                                    ${option.explanation}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="btn submit-btn" id="submitBtn" onclick="submitAnswer()" disabled>
+                            SUBMIT
+                        </button>
+                        <button class="btn next-btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">
+                            NEXT →
+                        </button>
+                    </div>
+                    
+                    <div class="explanation" id="mainExplanation">
+                        <div id="feedbackContent"></div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('questionContainer').innerHTML = questionHTML;
+            selectedOption = null;
+        }
+
+        function toggleHint() {
+            const hintContent = document.getElementById('hintContent');
+            hintContent.classList.toggle('show');
+        }
+
+        function toggleOptionExplanation(optionId) {
+            const explanation = document.getElementById(`explanation-${optionId}`);
+            explanation.classList.toggle('show');
+        }
+
+        function selectOption(optionId) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                if (!opt.classList.contains('disabled')) {
+                    opt.classList.remove('selected');
+                }
+            });
+            
+            const selectedOpt = document.querySelector(`[data-option-id="${optionId}"]`);
+            if (!selectedOpt.classList.contains('disabled')) {
+                selectedOpt.classList.add('selected');
+                selectedOption = optionId;
+                document.getElementById('submitBtn').disabled = false;
+            }
+        }
+
+        function submitAnswer() {
+            if (!selectedOption) return;
+            
+            const questionData = questions[questionOrder[currentQuestionIndex]];
+            const selectedOptionData = shuffledOptions.find(opt => opt.id === selectedOption);
+            const correctOptionData = shuffledOptions.find(opt => opt.isCorrect);
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                const optId = opt.getAttribute('data-option-id');
+                const optData = shuffledOptions.find(o => o.id === optId);
+                
+                if (optData.isCorrect) {
+                    opt.classList.add('correct');
+                }
+                if (optId === selectedOption && !optData.isCorrect) {
+                    opt.classList.add('wrong');
+                }
+            });
+            
+            let feedbackHTML = '';
+            
+            if (selectedOptionData.isCorrect) {
+                score++;
+                marksObtained += questionData.marks;
+                updateScore();
+                feedbackHTML = `
+                    <div class="explanation-title correct">✓ CORRECT!</div>
+                    <div class="explanation-text">
+                        <strong>Your answer:</strong> ${selectedOptionData.text}<br><br>
+                        ${questionData.correctExplanation}
+                    </div>
+                    <div class="explanation-section">
+                        <strong>Complete Explanation:</strong><br>
+                        ${correctOptionData.explanation}
+                    </div>
+                `;
+            } else {
+                feedbackHTML = `
+                    <div class="explanation-title incorrect">✗ INCORRECT</div>
+                    <div class="explanation-text">
+                        <strong>Your answer:</strong> ${selectedOptionData.text}<br><br>
+                        <strong>Why wrong:</strong> ${selectedOptionData.explanation}
+                    </div>
+                    <div class="explanation-section">
+                        <div class="explanation-title correct">✓ Correct: ${correctOptionData.text}</div>
+                        ${questionData.correctExplanation}<br><br>
+                        ${correctOptionData.explanation}
+                    </div>
+                `;
+            }
+            
+            document.getElementById('feedbackContent').innerHTML = feedbackHTML;
+            document.getElementById('mainExplanation').classList.add('show');
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                updateProgress();
+                displayQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('marksObtained').textContent = marksObtained;
+        }
+
+        function showFinalScore() {
+            document.getElementById('questionContainer').style.display = 'none';
+            document.getElementById('finalScore').classList.add('show');
+            document.getElementById('finalScoreNumber').textContent = `${marksObtained}/25`;
+            
+            const percentage = (marksObtained / 25) * 100;
+            document.getElementById('percentage').textContent = `${percentage.toFixed(1)}%`;
+            
+            let message = '';
+            let icon = '';
+            
+            if (percentage >= 90) {
+                message = 'OUTSTANDING! 🌟 Perfect mastery of bond fission, radicals, and ionic mechanisms. You understand homolytic/heterolytic processes deeply!';
+                icon = '🏆';
+            } else if (percentage >= 75) {
+                message = 'EXCELLENT! ⚡ Strong grasp of carbocations, radicals, and nucleophiles. Review stability orders to perfect your understanding!';
+                icon = '⭐';
+            } else if (percentage >= 60) {
+                message = 'GOOD WORK! 💪 Solid foundation in bond fission mechanisms. Focus on carbocation/radical stability and electrophile-nucleophile concepts!';
+                icon = '📚';
+            } else if (percentage >= 40) {
+                message = 'FAIR ATTEMPT! 📖 Review homolytic vs heterolytic fission, stability orders, and mechanism basics. Practice more to strengthen understanding!';
+                icon = '✏️';
+            } else {
+                message = 'KEEP LEARNING! 🎓 This topic needs thorough study. Master the fundamentals of bond breaking, radical vs ionic mechanisms systematically!';
+                icon = '💡';
+            }
+            
+            document.getElementById('scoreMessage').textContent = message;
+            document.getElementById('scoreIcon').textContent = icon;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showAnswerKey() {
+            document.getElementById('finalScore').style.display = 'none';
+            
+            let answerKeyHTML = '';
+            
+            questions.forEach((q, index) => {
+                const correctOption = q.options.find(opt => opt.isCorrect);
+                answerKeyHTML += `
+                    <div class="answer-item">
+                        <strong>Q${index + 1}. ${q.question}</strong> <span style="color: var(--accent);">[${q.marks} Mark]</span><br><br>
+                        <div style="background: rgba(6, 255, 165, 0.15); padding: 18px; border-radius: 10px; margin: 12px 0; border: 2px solid var(--success);">
+                            <span style="color: var(--success); font-weight: 800; font-size: 1.15em;">✓ Answer: ${correctOption.text}</span>
+                        </div>
+                        <strong style="color: var(--primary);">📝 Explanation:</strong><br>
+                        ${q.correctExplanation}<br><br>
+                        ${correctOption.explanation}
+                    </div>
+                `;
+            });
+            
+            document.getElementById('answerKeyContent').innerHTML = answerKeyHTML;
+            document.getElementById('answerKey').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartQuiz() {
+            document.getElementById('finalScore').classList.remove('show');
+            document.getElementById('finalScore').style.display = 'none';
+            document.getElementById('answerKey').style.display = 'none';
+            document.getElementById('questionContainer').style.display = 'block';
+            initQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize quiz on page load
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>

@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET Chemistry - Aromatic Compounds</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #3b82f6; --primary-dark: #2563eb;
+            --success: #22c55e; --success-light: #dcfce7;
+            --danger: #ef4444; --danger-light: #fee2e2;
+            --warning: #f59e0b; --warning-light: #fef3c7;
+            --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+            --gray-300: #d1d5db; --gray-600: #4b5563;
+            --gray-800: #1f2937; --white: #ffffff;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #eff6ff 0%, #fff 50%, #fef3c7 100%);
+            min-height: 100vh; color: var(--gray-800); line-height: 1.6;
+        }
+        .header {
+            background: rgba(255,255,255,0.9); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .header-content {
+            max-width: 1200px; margin: 0 auto; padding: 1rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo { display: flex; align-items: center; gap: 0.75rem; }
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.25rem;
+        }
+        .logo-text h1 {
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo-text p { font-size: 0.75rem; color: var(--gray-600); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem; }
+        .tabs {
+            display: flex; justify-content: center; margin-bottom: 1.5rem;
+            background: var(--gray-100); padding: 0.25rem; border-radius: 0.5rem;
+            max-width: 400px; margin-left: auto; margin-right: auto;
+        }
+        .tab {
+            flex: 1; padding: 0.625rem 1rem; border: none; background: transparent;
+            cursor: pointer; font-size: 0.875rem; font-weight: 500;
+            border-radius: 0.375rem; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .tab.active { background: white; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .progress-card {
+            background: white; border-radius: 0.75rem; padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem;
+        }
+        .progress-header { display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 0.5rem; }
+        .progress-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); border-radius: 4px; transition: width 0.3s; }
+        .main-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (min-width: 1024px) { .main-layout { grid-template-columns: 280px 1fr; } }
+        .navigator {
+            background: white; border-radius: 0.75rem; padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); height: fit-content; position: sticky; top: 80px;
+        }
+        .question-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+        .question-btn {
+            width: 40px; height: 40px; border: none; border-radius: 0.5rem;
+            font-size: 0.875rem; font-weight: 500; cursor: pointer;
+            background: var(--gray-100); transition: all 0.2s;
+        }
+        .question-btn:hover { transform: scale(1.05); }
+        .question-btn.current { box-shadow: 0 0 0 2px var(--primary), 0 0 0 4px white; }
+        .question-btn.correct { background: var(--success); color: white; }
+        .question-btn.wrong { background: var(--danger); color: white; }
+        .question-card {
+            background: white; border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); overflow: hidden;
+        }
+        .question-header { padding: 1.25rem; border-bottom: 1px solid var(--gray-100); }
+        .question-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .badge {
+            padding: 0.25rem 0.5rem; border-radius: 0.25rem;
+            font-size: 0.75rem; font-weight: 500;
+        }
+        .badge-outline { border: 1px solid var(--gray-300); color: var(--gray-600); }
+        .badge-year { background: #fef3c7; color: #92400e; }
+        .question-title { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+        .structure-box {
+            margin: 1rem auto; padding: 1rem; background: var(--gray-50);
+            border-radius: 0.5rem; border: 1px solid var(--gray-200);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 150px;
+        }
+        .question-body { padding: 1.25rem; }
+        .hint-btn {
+            width: 100%; padding: 0.625rem; background: transparent; border: none;
+            color: #d97706; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between;
+            border-radius: 0.5rem;
+        }
+        .hint-btn:hover:not(:disabled) { background: #fef3c7; }
+        .hint-content {
+            padding: 0.75rem; background: #fef3c7; border: 1px solid #fcd34d;
+            border-radius: 0.5rem; margin-top: 0.5rem; font-size: 0.875rem; color: #92400e;
+        }
+        .options-list { display: flex; flex-direction: column; gap: 0.75rem; }
+        .option {
+            display: flex; align-items: flex-start; gap: 0.75rem; padding: 1rem;
+            border: 1px solid var(--gray-200); border-radius: 0.5rem;
+            cursor: pointer; transition: all 0.2s; text-align: left; width: 100%; background: white;
+        }
+        .option:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+        .option.selected { border-color: var(--primary); background: #eff6ff; border-width: 2px; }
+        .option.correct { border-color: var(--success); background: var(--success-light); border-width: 2px; }
+        .option.wrong { border-color: var(--danger); background: var(--danger-light); border-width: 2px; }
+        .option-id {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.875rem; font-weight: 600; flex-shrink: 0;
+            background: var(--gray-200); color: var(--gray-700);
+        }
+        .option.selected .option-id { background: var(--primary); color: white; }
+        .option.correct .option-id { background: var(--success); color: white; }
+        .option.wrong .option-id { background: var(--danger); color: white; }
+        .option-text { flex: 1; font-size: 0.9375rem; line-height: 1.5; }
+        .submit-btn {
+            width: 100%; padding: 0.875rem; background: var(--primary); color: white;
+            border: none; border-radius: 0.5rem; font-size: 1rem; font-weight: 600;
+            cursor: pointer; margin-top: 1rem;
+        }
+        .submit-btn:hover:not(:disabled) { background: var(--primary-dark); }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .explanation-box {
+            padding: 0.875rem; border-radius: 0.5rem; font-size: 0.875rem; margin-bottom: 0.75rem;
+        }
+        .explanation-box.correct { background: var(--success-light); border: 1px solid #86efac; }
+        .explanation-box.wrong { background: var(--danger-light); border: 1px solid #fca5a5; }
+        .explanation-box.concept { background: #eff6ff; border: 1px solid #93c5fd; }
+        .explanation-box.mistake { background: #fef3c7; border: 1px solid #fcd34d; }
+        .trap-warning { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.5rem; font-size: 0.75rem; color: var(--danger); font-weight: 500; }
+        .question-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+        .nav-btn {
+            padding: 0.625rem 1rem; background: white; border: 1px solid var(--gray-300);
+            border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+        }
+        .nav-btn:hover:not(:disabled) { background: var(--gray-100); }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .reset-btn { display: block; margin: 1.5rem auto 0; padding: 0.5rem 1rem; background: transparent; border: none; color: var(--gray-500); font-size: 0.875rem; cursor: pointer; }
+        .reset-btn:hover { color: var(--danger); }
+        .performance-card { background: white; border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+        .stat-box { text-align: center; padding: 1rem; background: var(--gray-100); border-radius: 0.5rem; }
+        .stat-box .number { font-size: 2rem; font-weight: 700; }
+        .stat-box.correct .number { color: var(--success); }
+        .stat-box.wrong .number { color: var(--danger); }
+        .answer-key-list { background: white; border-radius: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); max-height: 600px; overflow-y: auto; }
+        .answer-item { padding: 1.25rem; border-bottom: 1px solid var(--gray-200); }
+        .status-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .status-icon.correct { color: var(--success); }
+        .status-icon.wrong { color: var(--danger); }
+        .answer-explanation { margin-top: 0.75rem; padding: 0.75rem; background: var(--success-light); border: 1px solid #86efac; border-radius: 0.5rem; font-size: 0.875rem; }
+        .topic-analysis { background: white; border-radius: 0.75rem; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-top: 1.5rem; }
+        .topic-item { padding: 0.75rem; border: 1px solid var(--gray-200); border-radius: 0.5rem; margin-bottom: 0.75rem; }
+        .topic-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; margin-top: 0.5rem; }
+        .topic-fill { height: 100%; border-radius: 4px; }
+        .topic-fill.good { background: var(--success); }
+        .topic-fill.bad { background: var(--danger); }
+        .footer { background: white; border-top: 1px solid var(--gray-200); margin-top: 3rem; padding: 1.5rem 1rem; text-align: center; }
+        .hidden { display: none !important; }
+        .chevron { transition: transform 0.2s; }
+        .chevron.rotated { transform: rotate(180deg); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🔶</div>
+                <div class="logo-text">
+                    <h1>NEET Chemistry</h1>
+                    <p>Aromatic Compounds</p>
+                </div>
+            </div>
+            <div class="score-display">
+                <span>⚛️</span>
+                <span id="header-score">0/25 Correct</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" id="tab-practice" onclick="switchTab('practice')">🎓 Practice Mode</button>
+            <button class="tab" id="tab-answerkey" onclick="switchTab('answerkey')">📖 Answer Key</button>
+        </div>
+
+        <div id="practice-mode">
+            <div class="progress-card">
+                <div class="progress-header">
+                    <span>Your Progress</span>
+                    <span id="progress-text">0 of 25 questions attempted</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="progress-stats" style="display:flex;justify-content:space-between;margin-top:0.5rem;font-size:0.75rem;color:var(--gray-600);">
+                    <span style="color:var(--success);">✓ <span id="stat-correct">0</span> Correct</span>
+                    <span style="color:var(--danger);">✗ <span id="stat-wrong">0</span> Incorrect</span>
+                    <span>○ <span id="stat-remaining">25</span> Remaining</span>
+                </div>
+            </div>
+
+            <div class="main-layout">
+                <div class="navigator">
+                    <h3 style="font-size:0.875rem;font-weight:600;margin-bottom:1rem;">☰ Question Navigator</h3>
+                    <div class="question-grid" id="question-grid"></div>
+                    <div style="margin-top:1rem;font-size:0.75rem;">
+                        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.375rem;"><div style="width:12px;height:12px;background:var(--success);border-radius:2px;"></div><span>Correct</span></div>
+                        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.375rem;"><div style="width:12px;height:12px;background:var(--danger);border-radius:2px;"></div><span>Incorrect</span></div>
+                        <div style="display:flex;align-items:center;gap:0.5rem;"><div style="width:12px;height:12px;background:var(--gray-200);border-radius:2px;"></div><span>Unattempted</span></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="question-card" id="question-card"></div>
+                    <div class="question-nav">
+                        <button class="nav-btn" id="btn-prev" onclick="prevQuestion()" disabled>← Previous</button>
+                        <span id="question-counter">1 / 25</span>
+                        <button class="nav-btn" id="btn-next" onclick="nextQuestion()">Next →</button>
+                    </div>
+                    <button class="reset-btn" onclick="resetProgress()">🔄 Reset Progress</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="answerkey-mode" class="hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <h2 style="font-size:1.5rem;">📖 Complete Answer Key</h2>
+                <button class="nav-btn" onclick="switchTab('practice')">Back to Practice</button>
+            </div>
+            <div class="performance-card">
+                <h3 style="margin-bottom:1rem;">📊 Performance Summary</h3>
+                <div class="stats-grid">
+                    <div class="stat-box correct"><div class="number" id="perf-correct">0</div><div class="label">Correct</div></div>
+                    <div class="stat-box wrong"><div class="number" id="perf-wrong">0</div><div class="label">Incorrect</div></div>
+                    <div class="stat-box" style="background:var(--gray-100);"><div class="number" id="perf-attempted" style="color:var(--primary);">0</div><div class="label">Attempted</div></div>
+                    <div class="stat-box" style="background:var(--gray-100);"><div class="number" id="perf-percentage" style="color:var(--warning);">0%</div><div class="label">Score</div></div>
+                </div>
+                <div class="performance-message" id="perf-message" style="margin-top:1rem;text-align:center;font-weight:500;">Start practicing to see your performance!</div>
+            </div>
+            <div class="answer-key-list" id="answer-key-list"></div>
+            <div class="topic-analysis">
+                <h3 style="margin-bottom:1rem;">💡 Topic-wise Analysis</h3>
+                <div class="topic-grid" id="topic-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p style="font-weight:500;">🎓 NEET Chemistry Practice Module</p>
+        <p style="font-size:0.875rem;color:var(--gray-600);margin-top:0.5rem;">25 Questions • Aromatic Compounds • Grade 11 NCERT + PYQs</p>
+        <p style="font-size:0.75rem;color:var(--gray-500);margin-top:0.5rem;">Practice with authentic NEET-level questions featuring chemical structures.</p>
+    </footer>
+
+    <script>
+        const questionsData = [
+            {
+                id: 1, topic: "Aromatic Compounds", subConcept: "Hückel's Rule", year: "NEET 2023",
+                question: "Which of the following is aromatic according to Hückel's rule?",
+                structure: `<svg width="300" height="150" viewBox="0 0 300 150">
+                    <text x="10" y="30" font-size="14" font-weight="bold">Cyclooctatetraene:</text>
+                    <polygon points="80,80 100,65 120,65 140,80 140,100 120,115 100,115 80,100" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="160" y="95" font-size="14">(8π electrons)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Cyclooctatetraene (8π electrons)", isCorrect: false, explanation: "8π = 4n (n=2). Follows 4n rule → antiaromatic (non-planar to avoid).", isCommonTrap: true },
+                    { id: "B", text: "Cyclopentadienyl cation C₅H₅⁺ (4π electrons)", isCorrect: false, explanation: "4π = 4n (n=1). Antiaromatic and highly unstable.", isCommonTrap: true },
+                    { id: "C", text: "Cyclopentadienyl anion C₅H₅⁻ (6π electrons)", isCorrect: true, explanation: "Correct! 6π = 4n+2 (n=1). Follows Hückel's rule. Planar, cyclic, conjugated.", isCommonTrap: false },
+                    { id: "D", text: "Cyclopropenyl anion C₃H₃⁻ (4π electrons)", isCorrect: false, explanation: "4π = 4n (n=1). Antiaromatic.", isCommonTrap: false }
+                ],
+                hint: "Aromatic: 4n+2 π electrons. Antiaromatic: 4n π electrons. Must be cyclic, planar, conjugated.",
+                correctAnswerExplanation: "C₅H₅⁻ has 6π electrons (4×1+2). Cyclic, planar, fully conjugated → aromatic.",
+                wrongAnswerExplanation: "Count π electrons carefully. 4n = antiaromatic, 4n+2 = aromatic.",
+                difficulty: "Medium"
+            },
+            {
+                id: 2, topic: "Aromatic Compounds", subConcept: "Benzene Structure", year: "NEET 2022",
+                question: "The C-C bond length in benzene is:",
+                structure: `<svg width="200" height="180" viewBox="0 0 200 180">
+                    <text x="60" y="20" font-size="14" font-weight="bold">Benzene</text>
+                    <polygon points="100,50 130,67.5 130,102.5 100,120 70,102.5 70,67.5" fill="none" stroke="black" stroke-width="2"/>
+                    <circle cx="100" cy="85" r="25" fill="none" stroke="black" stroke-width="1" stroke-dasharray="3,3"/>
+                    <text x="50" y="150" font-size="12">All bonds equal</text>
+                    <text x="50" y="165" font-size="12">1.39 Å (139 pm)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "1.54 Å (C-C single bond)", isCorrect: false, explanation: "This is typical C-C single bond length, not benzene.", isCommonTrap: true },
+                    { id: "B", text: "1.34 Å (C=C double bond)", isCorrect: false, explanation: "This is typical C=C double bond, shorter than benzene.", isCommonTrap: true },
+                    { id: "C", text: "1.39 Å (intermediate)", isCorrect: true, explanation: "Correct! Resonance hybrid. Bond length between single (1.54Å) and double (1.34Å).", isCommonTrap: false },
+                    { id: "D", text: "Alternating 1.34 Å and 1.54 Å", isCorrect: false, explanation: "All bonds are equal due to resonance, not alternating.", isCommonTrap: true }
+                ],
+                hint: "Benzene shows resonance. All C-C bonds are equivalent - hybrid of single and double.",
+                correctAnswerExplanation: "Resonance makes all bonds equal at 1.39 Å, intermediate between single and double bonds.",
+                wrongAnswerExplanation: "Benzene doesn't have distinct single and double bonds due to resonance delocalization.",
+                difficulty: "Easy"
+            },
+            {
+                id: 3, topic: "Aromatic Compounds", subConcept: "Electrophilic Substitution", year: "NEET 2021",
+                question: "In nitration of benzene, the electrophile is:",
+                structure: `<svg width="280" height="100" viewBox="0 0 280 100">
+                    <text x="10" y="25" font-size="14" font-weight="bold">Benzene + HNO₃/H₂SO₄ →</text>
+                    <text x="10" y="50" font-size="14">Electrophile = ?</text>
+                    <text x="10" y="80" font-size="12" fill="#666">(Nitronium ion formation)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "NO₂ (nitrogen dioxide)", isCorrect: false, explanation: "NO₂ is neutral radical, not the electrophile.", isCommonTrap: true },
+                    { id: "B", text: "NO₂⁺ (nitronium ion)", isCorrect: true, explanation: "Correct! HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O. NO₂⁺ attacks benzene.", isCommonTrap: false },
+                    { id: "C", text: "NO₃⁻ (nitrate ion)", isCorrect: false, explanation: "Negatively charged - nucleophile, not electrophile.", isCommonTrap: false },
+                    { id: "D", text: "HNO₃ (nitric acid)", isCorrect: false, explanation: "HNO₃ is reagent, not the active electrophile.", isCommonTrap: true }
+                ],
+                hint: "Electrophile must be electron-deficient. H₂SO₄ protonates HNO₃ to form cation.",
+                correctAnswerExplanation: "H₂SO₄ protonates HNO₃ → H₂NO₃⁺ → NO₂⁺ + H₂O. NO₂⁺ is linear, positively charged electrophile.",
+                wrongAnswerExplanation: "Electrophile = electron-loving species = electron-deficient = positive or neutral.",
+                difficulty: "Easy"
+            },
+            {
+                id: 4, topic: "Aromatic Compounds", subConcept: "Directing Effects", year: "NEET 2020",
+                question: "Which group is ortho-para directing and activating?",
+                structure: `<svg width="260" height="120" viewBox="0 0 260 120">
+                    <polygon points="60,50 82,62.5 82,87.5 60,100 38,87.5 38,62.5" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="90" y="78" font-size="16">-X</text>
+                    <circle cx="60" cy="40" r="5" fill="red" opacity="0.3"/>
+                    <circle cx="30" cy="90" r="5" fill="red" opacity="0.3"/>
+                    <circle cx="90" cy="90" r="5" fill="red" opacity="0.3"/>
+                    <text x="10" y="25" font-size="12" font-weight="bold">o/p directing</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "-NO₂ (nitro group)", isCorrect: false, explanation: "-NO₂ is meta-directing and deactivating (electron-withdrawing).", isCommonTrap: true },
+                    { id: "B", text: "-CN (cyano group)", isCorrect: false, explanation: "-CN is meta-directing and deactivating.", isCommonTrap: false },
+                    { id: "C", text: "-OH (hydroxyl group)", isCorrect: true, explanation: "Correct! -OH is o/p directing and activating (+R > -I). Lone pairs on O donate by resonance.", isCommonTrap: false },
+                    { id: "D", text: "-COOH (carboxyl group)", isCorrect: false, explanation: "-COOH is meta-directing and deactivating.", isCommonTrap: true }
+                ],
+                hint: "Activating groups: EDG (electron-donating). +R effect groups are o/p directing.",
+                correctAnswerExplanation: "-OH has +R effect (resonance donation) > -I effect. Increases electron density at o/p positions.",
+                wrongAnswerExplanation: "Groups with lone pairs adjacent to ring (O, N, halogens) are o/p directors. -NO₂, -CN, -COOH are meta directors.",
+                difficulty: "Medium"
+            },
+            {
+                id: 5, topic: "Aromatic Compounds", subConcept: "Friedel-Crafts Alkylation", year: "NEET 2019",
+                question: "Friedel-Crafts alkylation of benzene with CH₃Cl/AlCl₃ gives predominantly:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="25" font-size="14" font-weight="bold">C₆H₆ + CH₃Cl + AlCl₃ → ?</text>
+                    <text x="10" y="55" font-size="12" fill="#666">(Carbocation rearrangement?)</text>
+                    <text x="10" y="80" font-size="12">Product analysis needed</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Only toluene (C₆H₅CH₃)", isCorrect: false, explanation: "Not only toluene - polyalkylation occurs.", isCommonTrap: true },
+                    { id: "B", text: "Mixture of mono, di, and trialkylated products", isCorrect: true, explanation: "Correct! Toluene is more reactive than benzene. Leads to polyalkylation (mixture).", isCommonTrap: false },
+                    { id: "C", text: "Ethylbenzene (C₆H₅C₂H₅)", isCorrect: false, explanation: "Methyl carbocation doesn't rearrange to ethyl. Product is methylated.", isCommonTrap: false },
+                    { id: "D", text: "Chlorobenzene", isCorrect: false, explanation: "This is halogenation, not alkylation.", isCommonTrap: false }
+                ],
+                hint: "Alkylated benzene is more activated than benzene. Problem: difficult to stop at monosubstitution.",
+                correctAnswerExplanation: "CH₃⁺ attacks benzene → toluene. Toluene more reactive than benzene → further alkylation → mixture.",
+                wrongAnswerExplanation: "Major limitation of Friedel-Crafts alkylation: polyalkylation and carbocation rearrangements.",
+                difficulty: "Medium"
+            },
+            {
+                id: 6, topic: "Aromatic Compounds", subConcept: "Resonance Stability", year: "NEET 2024",
+                question: "The most stable carbocation among the following is:",
+                structure: `<svg width="320" height="130" viewBox="0 0 320 130">
+                    <text x="10" y="20" font-size="14" font-weight="bold">Compare stability:</text>
+                    <text x="10" y="50" font-size="13">A) CH₃-CH₂⁺ (1° aliphatic)</text>
+                    <text x="10" y="75" font-size="13">B) (CH₃)₃C⁺ (3° aliphatic)</text>
+                    <text x="10" y="100" font-size="13">C) C₆H₅-CH₂⁺ (benzylic)</text>
+                    <text x="10" y="125" font-size="13">D) C₆H₅⁺ (phenyl cation)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "CH₃CH₂⁺ (primary carbocation)", isCorrect: false, explanation: "Primary carbocation - least stable. No resonance.", isCommonTrap: false },
+                    { id: "B", text: "(CH₃)₃C⁺ (tertiary carbocation)", isCorrect: false, explanation: "Stable due to hyperconjugation, but less stable than benzylic.", isCommonTrap: true },
+                    { id: "C", text: "C₆H₅CH₂⁺ (benzyl carbocation)", isCorrect: true, explanation: "Correct! Benzylic cation stabilized by resonance with benzene ring (4 resonance structures).", isCommonTrap: false },
+                    { id: "D", text: "C₆H₅⁺ (phenyl cation)", isCorrect: false, explanation: "Very unstable - disrupts aromaticity. sp² hybridized, poor resonance.", isCommonTrap: false }
+                ],
+                hint: "Stability: Resonance-stabilized > 3° > 2° > 1° > methyl. Benzyl cation has extended conjugation.",
+                correctAnswerExplanation: "C₆H₅-CH₂⁺: positive charge delocalizes into benzene ring through resonance. 4 resonance structures.",
+                wrongAnswerExplanation: "Benzylic > allylic > 3° > 2° > 1° > CH₃⁺. Resonance > hyperconjugation.",
+                difficulty: "Medium"
+            },
+            {
+                id: 7, topic: "Aromatic Compounds", subConcept: "Halogenation", year: "NEET 2018",
+                question: "Which catalyst is used for bromination of benzene?",
+                structure: `<svg width="280" height="90" viewBox="0 0 280 90">
+                    <text x="10" y="25" font-size="14" font-weight="bold">C₆H₆ + Br₂ → C₆H₅Br + HBr</text>
+                    <text x="10" y="55" font-size="13">Catalyst required: ?</text>
+                    <text x="10" y="80" font-size="11" fill="#666">(Lewis acid needed)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "FeBr₃ or AlBr₃", isCorrect: true, explanation: "Correct! Lewis acids polarize Br₂ → Br⁺ and Br⁻. Br⁺ acts as electrophile.", isCommonTrap: false },
+                    { id: "B", text: "UV light", isCorrect: false, explanation: "UV light used for free radical halogenation of alkanes, not aromatic substitution.", isCommonTrap: true },
+                    { id: "C", text: "HBr", isCorrect: false, explanation: "HBr is product, not catalyst.", isCommonTrap: false },
+                    { id: "D", text: "No catalyst needed", isCorrect: false, explanation: "Benzene is stable - needs activation of Br₂ by Lewis acid.", isCommonTrap: true }
+                ],
+                hint: "Electrophilic aromatic substitution needs electrophile. Br₂ → Br⁺ requires Lewis acid.",
+                correctAnswerExplanation: "FeBr₃ + Br₂ → FeBr₄⁻ + Br⁺. Br⁺ (electrophile) attacks benzene ring.",
+                wrongAnswerExplanation: "UV light causes free radical substitution. EAS requires Lewis acid catalyst.",
+                difficulty: "Easy"
+            },
+            {
+                id: 8, topic: "Aromatic Compounds", subConcept: "Deactivating Groups", year: "NEET 2023",
+                question: "Which is a deactivating but ortho-para directing group?",
+                structure: `<svg width="280" height="110" viewBox="0 0 280 110">
+                    <text x="10" y="25" font-size="14" font-weight="bold">Unusual directing effect:</text>
+                    <text x="10" y="55" font-size="12">Deactivating (electron-withdrawing)</text>
+                    <text x="10" y="80" font-size="12">BUT o/p directing</text>
+                    <text x="10" y="105" font-size="11" fill="#666">(Exception to general rule)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "-OH (hydroxyl)", isCorrect: false, explanation: "-OH is activating and o/p directing.", isCommonTrap: false },
+                    { id: "B", text: "-NO₂ (nitro)", isCorrect: false, explanation: "-NO₂ is deactivating but meta directing.", isCommonTrap: true },
+                    { id: "C", text: "-Cl (chloro)", isCorrect: true, explanation: "Correct! Halogens: deactivating (-I effect) but o/p directing (+R lone pair resonance).", isCommonTrap: false },
+                    { id: "D", text: "-COCH₃ (acetyl)", isCorrect: false, explanation: "-COCH₃ is deactivating and meta directing.", isCommonTrap: false }
+                ],
+                hint: "Halogens are exception: -I > +R (net deactivating) but lone pair gives o/p direction.",
+                correctAnswerExplanation: "Halogens: -I effect (deactivating) but lone pair resonance directs to o/p positions.",
+                wrongAnswerExplanation: "Only halogens (-F, -Cl, -Br, -I) show this unusual behavior: deactivating + o/p directing.",
+                difficulty: "Hard"
+            },
+            {
+                id: 9, topic: "Aromatic Compounds", subConcept: "Sulfonation", year: "NEET 2022",
+                question: "Sulfonation of benzene is a reversible reaction because:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="25" font-size="14" font-weight="bold">C₆H₆ + H₂SO₄ ⇌ C₆H₅SO₃H</text>
+                    <text x="10" y="55" font-size="12">Forward: concentrated H₂SO₄</text>
+                    <text x="10" y="80" font-size="12">Reverse: dilute H₂SO₄, heat</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "SO₃H group is a good leaving group", isCorrect: true, explanation: "Correct! -SO₃H easily protonated and removed as H₂SO₄. Useful for blocking positions temporarily.", isCommonTrap: false },
+                    { id: "B", text: "Reaction is endothermic", isCorrect: false, explanation: "Thermodynamics not the main reason - it's about -SO₃H as leaving group.", isCommonTrap: false },
+                    { id: "C", text: "SO₃ is unstable", isCorrect: false, explanation: "SO₃ stability not the reason for reversibility.", isCommonTrap: false },
+                    { id: "D", text: "Benzene is very stable", isCorrect: false, explanation: "Benzene stability applies to all reactions, not specific to sulfonation.", isCommonTrap: true }
+                ],
+                hint: "Unique among aromatic substitutions. -SO₃H can be removed by dilute acid/heat.",
+                correctAnswerExplanation: "Desulfonation: C₆H₅SO₃H + H₂O → C₆H₆ + H₂SO₄. Used to protect positions in synthesis.",
+                wrongAnswerExplanation: "-SO₃H is unique - can be introduced and removed. Other groups (NO₂, alkyl) not easily removed.",
+                difficulty: "Medium"
+            },
+            {
+                id: 10, topic: "Aromatic Compounds", subConcept: "Reactivity Order", year: "NEET 2021",
+                question: "Arrange in increasing order of reactivity towards electrophilic substitution:",
+                structure: `<svg width="320" height="120" viewBox="0 0 320 120">
+                    <text x="10" y="25" font-size="14" font-weight="bold">Compare reactivity:</text>
+                    <text x="10" y="55" font-size="13">(i) Benzene</text>
+                    <text x="10" y="80" font-size="13">(ii) Toluene (C₆H₅-CH₃)</text>
+                    <text x="10" y="105" font-size="13">(iii) Nitrobenzene (C₆H₅-NO₂)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Benzene < Toluene < Nitrobenzene", isCorrect: false, explanation: "Wrong order. Nitrobenzene is least reactive (deactivated).", isCommonTrap: true },
+                    { id: "B", text: "Nitrobenzene < Benzene < Toluene", isCorrect: true, explanation: "Correct! -NO₂ deactivates. -CH₃ activates (+I). Order: deactivated < H < activated.", isCommonTrap: false },
+                    { id: "C", text: "Toluene < Benzene < Nitrobenzene", isCorrect: false, explanation: "Completely reversed. Toluene most reactive.", isCommonTrap: false },
+                    { id: "D", text: "Benzene < Nitrobenzene < Toluene", isCorrect: false, explanation: "Nitrobenzene less reactive than benzene.", isCommonTrap: true }
+                ],
+                hint: "Activating groups increase reactivity. Deactivating groups decrease reactivity. -CH₃ activates, -NO₂ deactivates.",
+                correctAnswerExplanation: "-NO₂ withdraws electrons (deactivating). H = reference. -CH₃ donates electrons (+I, activating).",
+                wrongAnswerExplanation: "Electron-donating groups activate (increase reactivity). Electron-withdrawing groups deactivate.",
+                difficulty: "Medium"
+            },
+            {
+                id: 11, topic: "Aromatic Compounds", subConcept: "Pyrrole Aromaticity", year: "NEET 2020",
+                question: "Pyrrole is aromatic because:",
+                structure: `<svg width="220" height="160" viewBox="0 0 220 160">
+                    <text x="70" y="20" font-size="14" font-weight="bold">Pyrrole</text>
+                    <path d="M 80,50 L 110,35 L 140,50 L 140,80 L 110,95 L 80,80 Z" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="105" y="100" font-size="16" font-weight="bold">N</text>
+                    <text x="102" y="115" font-size="12">H</text>
+                    <text x="20" y="140" font-size="12">5-membered ring</text>
+                    <text x="20" y="155" font-size="12">6π electrons</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Nitrogen has sp² hybridization", isCorrect: false, explanation: "Hybridization alone doesn't ensure aromaticity.", isCommonTrap: false },
+                    { id: "B", text: "Nitrogen lone pair is in sp² orbital (not conjugated)", isCorrect: false, explanation: "Wrong! Lone pair IS in p-orbital and conjugated.", isCommonTrap: true },
+                    { id: "C", text: "Nitrogen lone pair participates in π system (6π electrons)", isCorrect: true, explanation: "Correct! 4π from C=C + 2π from N lone pair = 6π (4n+2, n=1). Aromatic.", isCommonTrap: false },
+                    { id: "D", text: "It has 5 atoms in ring", isCorrect: false, explanation: "Ring size alone doesn't determine aromaticity.", isCommonTrap: false }
+                ],
+                hint: "Count π electrons: 4 from two C=C bonds + 2 from N lone pair = 6π (Hückel's rule).",
+                correctAnswerExplanation: "N lone pair in p-orbital conjugated with C=C bonds. Total: 6π electrons. 4n+2 where n=1.",
+                wrongAnswerExplanation: "Pyrrole: N lone pair essential for aromaticity. Without it, only 4π electrons (antiaromatic).",
+                difficulty: "Hard"
+            },
+            {
+                id: 12, topic: "Aromatic Compounds", subConcept: "Friedel-Crafts Acylation", year: "NEET 2019",
+                question: "Advantage of Friedel-Crafts acylation over alkylation is:",
+                structure: `<svg width="310" height="100" viewBox="0 0 310 100">
+                    <text x="10" y="25" font-size="14" font-weight="bold">Acylation: C₆H₆ + RCOCl/AlCl₃</text>
+                    <text x="10" y="55" font-size="12">vs Alkylation: C₆H₆ + RCl/AlCl₃</text>
+                    <text x="10" y="85" font-size="11" fill="#666">Which is better controlled?</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Acylation is faster", isCorrect: false, explanation: "Speed is not the main advantage.", isCommonTrap: false },
+                    { id: "B", text: "No polyacylation (stops at mono-substitution)", isCorrect: true, explanation: "Correct! -COR is deactivating. Product less reactive than benzene → no polysubstitution.", isCommonTrap: false },
+                    { id: "C", text: "No catalyst needed", isCorrect: false, explanation: "Both need Lewis acid catalyst (AlCl₃).", isCommonTrap: false },
+                    { id: "D", text: "Acyl cations rearrange easily", isCorrect: false, explanation: "Opposite - acyl cations DON'T rearrange (resonance stabilized). This IS an advantage.", isCommonTrap: true }
+                ],
+                hint: "Alkylation problem: product more reactive than starting material. Acylation: product deactivated.",
+                correctAnswerExplanation: "Acyl group (-COR) is electron-withdrawing → deactivates ring → stops at monosubstitution.",
+                wrongAnswerExplanation: "Alkylation: -R activates → polysubstitution. Acylation: -COR deactivates → stops after one substitution.",
+                difficulty: "Medium"
+            },
+            {
+                id: 13, topic: "Aromatic Compounds", subConcept: "Benzene Stability", year: "NEET 2024",
+                question: "The resonance energy of benzene is approximately:",
+                structure: `<svg width="250" height="140" viewBox="0 0 250 140">
+                    <text x="60" y="20" font-size="14" font-weight="bold">Benzene</text>
+                    <polygon points="125,40 147,52 147,76 125,88 103,76 103,52" fill="none" stroke="black" stroke-width="2"/>
+                    <circle cx="125" cy="64" r="20" fill="none" stroke="black" stroke-width="1" stroke-dasharray="2,2"/>
+                    <text x="30" y="115" font-size="12">Extra stability</text>
+                    <text x="30" y="130" font-size="12">due to resonance</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "36 kcal/mol", isCorrect: true, explanation: "Correct! Measured by hydrogenation. Benzene more stable than hypothetical cyclohexatriene by ~36 kcal/mol.", isCommonTrap: false },
+                    { id: "B", text: "10 kcal/mol", isCorrect: false, explanation: "Too low. Benzene is highly stabilized.", isCommonTrap: false },
+                    { id: "C", text: "72 kcal/mol", isCorrect: false, explanation: "Double the actual value.", isCommonTrap: false },
+                    { id: "D", text: "0 kcal/mol (no resonance energy)", isCorrect: false, explanation: "Benzene has significant resonance stabilization.", isCommonTrap: false }
+                ],
+                hint: "Compare hydrogenation of benzene vs cyclohexene. Difference = resonance energy.",
+                correctAnswerExplanation: "Expected: 3 × 28.6 kcal/mol = 85.8 kcal/mol. Actual: 49.8 kcal/mol. Difference: ~36 kcal/mol.",
+                wrongAnswerExplanation: "Resonance energy = difference between actual energy and energy of hypothetical structure.",
+                difficulty: "Medium"
+            },
+            {
+                id: 14, topic: "Aromatic Compounds", subConcept: "Naphthalene Reactivity", year: "NEET 2018",
+                question: "In naphthalene, electrophilic substitution occurs preferentially at:",
+                structure: `<svg width="280" height="180" viewBox="0 0 280 180">
+                    <text x="90" y="25" font-size="14" font-weight="bold">Naphthalene</text>
+                    <path d="M 80,50 L 120,50 L 140,75 L 140,115 L 120,140 L 80,140 L 60,115 L 60,75 Z" fill="none" stroke="black" stroke-width="2"/>
+                    <line x1="80" y1="50" x2="80" y2="140" stroke="black" stroke-width="2"/>
+                    <text x="50" y="95" font-size="14" fill="red">α</text>
+                    <text x="145" y="95" font-size="14" fill="blue">β</text>
+                    <text x="30" y="165" font-size="12">α = 1,4,5,8 positions</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "β-position (2,3,6,7)", isCorrect: false, explanation: "β-position less reactive. α more exposed to electrophile.", isCommonTrap: true },
+                    { id: "B", text: "α-position (1,4,5,8)", isCorrect: true, explanation: "Correct! α-substitution gives more stable carbocation (2 benzenoid structures vs 1).", isCommonTrap: false },
+                    { id: "C", text: "Equally at both positions", isCorrect: false, explanation: "α-position significantly more reactive (~90% α product).", isCommonTrap: false },
+                    { id: "D", text: "Bridge carbon", isCorrect: false, explanation: "Bridge carbons not sites of substitution.", isCommonTrap: false }
+                ],
+                hint: "Compare resonance structures of carbocation intermediate. α gives more benzenoid structures.",
+                correctAnswerExplanation: "α-substitution: carbocation has 2 resonance structures with intact benzene ring. β: only 1.",
+                wrongAnswerExplanation: "More resonance structures with intact benzene ring = more stable intermediate = faster reaction.",
+                difficulty: "Hard"
+            },
+            {
+                id: 15, topic: "Aromatic Compounds", subConcept: "Aniline Reactivity", year: "NEET 2023",
+                question: "Aniline is more reactive than benzene towards electrophilic substitution because:",
+                structure: `<svg width="250" height="160" viewBox="0 0 250 160">
+                    <text x="85" y="20" font-size="14" font-weight="bold">Aniline</text>
+                    <polygon points="125,45 147,57 147,81 125,93 103,81 103,57" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="115" y="110" font-size="14">NH₂</text>
+                    <path d="M 125,35 L 125,25" stroke="red" stroke-width="2" marker-end="url(#arrowred)"/>
+                    <text x="30" y="140" font-size="12">Lone pair donation</text>
+                    <text x="30" y="155" font-size="12">+R effect (activating)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "-NH₂ shows -I effect", isCorrect: false, explanation: "-NH₂ does show -I effect but +R effect dominates.", isCommonTrap: false },
+                    { id: "B", text: "-NH₂ shows +R effect (lone pair donation)", isCorrect: true, explanation: "Correct! N lone pair delocalizes into ring → increases electron density → activating.", isCommonTrap: false },
+                    { id: "C", text: "Nitrogen is more electronegative", isCorrect: false, explanation: "Electronegativity causes -I effect, but +R dominates.", isCommonTrap: true },
+                    { id: "D", text: "-NH₂ is meta-directing", isCorrect: false, explanation: "-NH₂ is o/p directing, not meta.", isCommonTrap: false }
+                ],
+                hint: "Lone pair on N can delocalize into benzene ring. +R (resonance) > -I (inductive).",
+                correctAnswerExplanation: "+R effect increases electron density at ortho and para positions. Strongly activating group.",
+                wrongAnswerExplanation: "Groups with lone pairs adjacent to ring (OH, NH₂, OR) show strong +R activation.",
+                difficulty: "Easy"
+            },
+            {
+                id: 16, topic: "Aromatic Compounds", subConcept: "Side Chain Oxidation", year: "NEET 2022",
+                question: "Oxidation of toluene with KMnO₄ gives:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">C₆H₅-CH₃ + KMnO₄ (hot) → ?</text>
+                    <text x="10" y="60" font-size="12">Side chain oxidation</text>
+                    <text x="10" y="85" font-size="11" fill="#666">(Ring remains intact)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Benzyl alcohol (C₆H₅CH₂OH)", isCorrect: false, explanation: "Intermediate product, not final. Further oxidized to benzoic acid.", isCommonTrap: true },
+                    { id: "B", text: "Benzaldehyde (C₆H₅CHO)", isCorrect: false, explanation: "Intermediate product. KMnO₄ is strong oxidizer → goes to acid.", isCommonTrap: true },
+                    { id: "C", text: "Benzoic acid (C₆H₅COOH)", isCorrect: true, explanation: "Correct! Side chain completely oxidized to -COOH. Requires at least one benzylic H.", isCommonTrap: false },
+                    { id: "D", text: "Phenol (C₆H₅OH)", isCorrect: false, explanation: "Ring not oxidized. Side chain oxidized, not substituted.", isCommonTrap: false }
+                ],
+                hint: "Strong oxidizer (KMnO₄, K₂Cr₂O₇) oxidizes alkyl side chain to -COOH (if α-H present).",
+                correctAnswerExplanation: "Toluene → Benzyl alcohol → Benzaldehyde → Benzoic acid. Final product: C₆H₅COOH.",
+                wrongAnswerExplanation: "Aromatic ring very stable. Side chain gets oxidized, not ring. Need at least one H on benzylic carbon.",
+                difficulty: "Easy"
+            },
+            {
+                id: 17, topic: "Aromatic Compounds", subConcept: "Chlorination", year: "NEET 2021",
+                question: "Chlorination of toluene in presence of light gives:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">C₆H₅-CH₃ + Cl₂/UV → ?</text>
+                    <text x="10" y="60" font-size="12">Side chain vs Ring?</text>
+                    <text x="10" y="85" font-size="11" fill="#666">(Light = free radical)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "o-chlorotoluene and p-chlorotoluene (ring substitution)", isCorrect: false, explanation: "Ring substitution needs Lewis acid (FeCl₃), not light.", isCommonTrap: true },
+                    { id: "B", text: "Benzyl chloride (C₆H₅CH₂Cl) (side chain substitution)", isCorrect: true, explanation: "Correct! UV light → free radical mechanism. Benzylic H most reactive → C₆H₅CH₂Cl.", isCommonTrap: false },
+                    { id: "C", text: "Benzoyl chloride (C₆H₅COCl)", isCorrect: false, explanation: "This requires oxidation + chlorination, not direct chlorination.", isCommonTrap: false },
+                    { id: "D", text: "No reaction", isCorrect: false, explanation: "Reaction occurs at benzylic position via free radical.", isCommonTrap: false }
+                ],
+                hint: "UV light = free radical. Benzylic H more reactive than ring H. FeCl₃ = EAS at ring.",
+                correctAnswerExplanation: "Free radical chlorination: attacks most reactive H (benzylic). Stability: benzyl radical > 3° > 2° > 1°.",
+                wrongAnswerExplanation: "Conditions determine site: Light/heat → side chain (free radical). Lewis acid → ring (EAS).",
+                difficulty: "Medium"
+            },
+            {
+                id: 18, topic: "Aromatic Compounds", subConcept: "Phenol Reactivity", year: "NEET 2020",
+                question: "Phenol reacts with bromine water to give:",
+                structure: `<svg width="280" height="100" viewBox="0 0 280 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">C₆H₅OH + Br₂/H₂O → ?</text>
+                    <text x="10" y="60" font-size="12">(No catalyst needed)</text>
+                    <text x="10" y="85" font-size="11" fill="#666">-OH highly activating</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Bromobenzene", isCorrect: false, explanation: "This would be displacement of -OH (doesn't happen).", isCommonTrap: false },
+                    { id: "B", text: "o-bromophenol and p-bromophenol (monosubstituted)", isCorrect: false, explanation: "Phenol so activated that polysubstitution occurs.", isCommonTrap: true },
+                    { id: "C", text: "2,4,6-tribromophenol (trisubstituted)", isCorrect: true, explanation: "Correct! -OH strongly activating. All o/p positions substituted. White precipitate forms.", isCommonTrap: false },
+                    { id: "D", text: "Benzoquinone", isCorrect: false, explanation: "Requires oxidation, not just bromination.", isCommonTrap: false }
+                ],
+                hint: "-OH is strongest activating group. Phenol + Br₂/H₂O → no catalyst needed → polysubstitution.",
+                correctAnswerExplanation: "-OH so activating that Br₂/H₂O (no FeBr₃) causes tribromination at all o/p positions.",
+                wrongAnswerExplanation: "Phenol extremely activated by -OH. Bromine water sufficient for complete o/p substitution.",
+                difficulty: "Medium"
+            },
+            {
+                id: 19, topic: "Aromatic Compounds", subConcept: "Anthracene", year: "NEET 2019",
+                question: "Anthracene undergoes electrophilic substitution preferentially at:",
+                structure: `<svg width="300" height="200" viewBox="0 0 300 200">
+                    <text x="100" y="25" font-size="14" font-weight="bold">Anthracene</text>
+                    <path d="M 80,50 L 120,50 L 140,75 L 140,115 L 120,140 L 80,140 L 60,115 L 60,75 Z" fill="none" stroke="black" stroke-width="2"/>
+                    <line x1="80" y1="50" x2="80" y2="140" stroke="black" stroke-width="2"/>
+                    <path d="M 120,50 L 160,50 L 180,75 L 180,115 L 160,140 L 120,140" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="190" y="95" font-size="14" fill="red">9,10</text>
+                    <text x="30" y="95" font-size="14" fill="blue">1,4</text>
+                    <text x="50" y="175" font-size="12">9,10 (meso positions)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "1,4 positions (alpha)", isCorrect: false, explanation: "Less reactive. Loses aromaticity of 2 rings.", isCommonTrap: false },
+                    { id: "B", text: "2,3 positions (beta)", isCorrect: false, explanation: "Least reactive position.", isCommonTrap: false },
+                    { id: "C", text: "9,10 positions (meso)", isCorrect: true, explanation: "Correct! Meso carbocation retains aromaticity of 2 benzene rings. Most stable.", isCommonTrap: false },
+                    { id: "D", text: "Equally at all positions", isCorrect: false, explanation: "9,10 positions much more reactive.", isCommonTrap: false }
+                ],
+                hint: "Substitution at 9,10: keeps 2 benzene rings intact. Substitution at 1,4: only 1 ring intact.",
+                correctAnswerExplanation: "9,10-substitution: intermediate retains aromaticity of both outer rings → most stable.",
+                wrongAnswerExplanation: "Polyaromatic: substitution occurs where most aromaticity retained in intermediate.",
+                difficulty: "Hard"
+            },
+            {
+                id: 20, topic: "Aromatic Compounds", subConcept: "Pyridine Basicity", year: "NEET 2024",
+                question: "Pyridine is less basic than piperidine because:",
+                structure: `<svg width="300" height="140" viewBox="0 0 300 140">
+                    <text x="10" y="20" font-size="13" font-weight="bold">Pyridine (aromatic)</text>
+                    <polygon points="60,50 85,40 110,50 110,75 85,85 60,75" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="82" y="95" font-size="14">N</text>
+                    <text x="160" y="20" font-size="13" font-weight="bold">Piperidine (saturated)</text>
+                    <path d="M 210,50 Q 235,40 260,50 Q 265,62.5 260,75 Q 235,85 210,75 Q 205,62.5 210,50" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="232" y="95" font-size="14">N</text>
+                    <text x="230" y="110" font-size="12">H</text>
+                    <text x="10" y="130" font-size="11" fill="#666">Compare N lone pair availability</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Nitrogen is sp³ hybridized in pyridine", isCorrect: false, explanation: "Wrong. N is sp² in pyridine, sp³ in piperidine.", isCommonTrap: true },
+                    { id: "B", text: "N lone pair in pyridine is in sp² orbital (more s-character)", isCorrect: true, explanation: "Correct! sp² (33% s) holds electrons tighter than sp³ (25% s). Less available for bonding.", isCommonTrap: false },
+                    { id: "C", text: "Pyridine is aromatic", isCorrect: false, explanation: "Aromaticity not the direct reason for reduced basicity.", isCommonTrap: true },
+                    { id: "D", text: "Piperidine has more carbon atoms", isCorrect: false, explanation: "Number of carbons doesn't determine basicity.", isCommonTrap: false }
+                ],
+                hint: "Basicity = electron pair availability. sp³ (25% s) > sp² (33% s) > sp (50% s) in electron donating.",
+                correctAnswerExplanation: "Pyridine: N lone pair in sp² (more s-character, held tighter). Piperidine: N in sp³ (more available).",
+                wrongAnswerExplanation: "More s-character → electrons held closer to nucleus → less basic. sp³ > sp² > sp in basicity.",
+                difficulty: "Hard"
+            },
+            {
+                id: 21, topic: "Aromatic Compounds", subConcept: "Furan Reactivity", year: "NEET 2018",
+                question: "Furan is less aromatic than benzene because:",
+                structure: `<svg width="280" height="150" viewBox="0 0 280 150">
+                    <text x="100" y="20" font-size="14" font-weight="bold">Furan</text>
+                    <path d="M 100,50 L 130,35 L 160,50 L 160,80 L 130,95 L 100,80 Z" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="125" y="100" font-size="16" font-weight="bold">O</text>
+                    <text x="30" y="130" font-size="12">Less aromatic than</text>
+                    <text x="30" y="145" font-size="12">benzene or pyrrole</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Oxygen has no lone pairs", isCorrect: false, explanation: "Oxygen has 2 lone pairs, one contributes to aromaticity.", isCommonTrap: false },
+                    { id: "B", text: "Oxygen is more electronegative than carbon", isCorrect: true, explanation: "Correct! O holds lone pair tightly (less effective delocalization). Smaller resonance energy.", isCommonTrap: false },
+                    { id: "C", text: "Furan has only 4π electrons", isCorrect: false, explanation: "Furan has 6π electrons (4 from C=C + 2 from O lone pair).", isCommonTrap: true },
+                    { id: "D", text: "Furan is not cyclic", isCorrect: false, explanation: "Furan is cyclic.", isCommonTrap: false }
+                ],
+                hint: "Electronegativity of heteroatom affects electron delocalization. O > N > C in electronegativity.",
+                correctAnswerExplanation: "High electronegativity of O → less willing to share lone pair → lower resonance stabilization.",
+                wrongAnswerExplanation: "Aromaticity order: Benzene > Pyrrole > Furan > Thiophene. Related to heteroatom electronegativity.",
+                difficulty: "Hard"
+            },
+            {
+                id: 22, topic: "Aromatic Compounds", subConcept: "Directing Groups Combination", year: "NEET 2023",
+                question: "In nitration of chlorobenzene, the major product is:",
+                structure: `<svg width="280" height="160" viewBox="0 0 280 160">
+                    <text x="70" y="20" font-size="13" font-weight="bold">Chlorobenzene</text>
+                    <polygon points="110,45 132,57 132,81 110,93 88,81 88,57" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="103" y="110" font-size="14">Cl</text>
+                    <text x="10" y="140" font-size="12">Cl = o/p directing</text>
+                    <text x="10" y="155" font-size="12">but deactivating</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "o-nitrochlorobenzene (ortho)", isCorrect: false, explanation: "Some ortho forms, but para is major due to less steric hindrance.", isCommonTrap: true },
+                    { id: "B", text: "m-nitrochlorobenzene (meta)", isCorrect: false, explanation: "Cl is o/p directing, not meta.", isCommonTrap: false },
+                    { id: "C", text: "p-nitrochlorobenzene (para)", isCorrect: true, explanation: "Correct! Cl directs to o/p. Para major product (less steric hindrance than ortho).", isCommonTrap: false },
+                    { id: "D", text: "Equal mixture of ortho and para", isCorrect: false, explanation: "Para predominates over ortho (steric factors).", isCommonTrap: true }
+                ],
+                hint: "Halogens: o/p directing. When both possible, para usually major (less crowding).",
+                correctAnswerExplanation: "-Cl directs NO₂⁺ to ortho and para. Para favored: less steric repulsion. Typical ratio: 30% ortho, 70% para.",
+                wrongAnswerExplanation: "O/p directing groups give both products, but para usually predominates due to steric factors.",
+                difficulty: "Medium"
+            },
+            {
+                id: 23, topic: "Aromatic Compounds", subConcept: "Thiophene Aromaticity", year: "NEET 2022",
+                question: "Thiophene undergoes electrophilic substitution more readily than benzene because:",
+                structure: `<svg width="250" height="150" viewBox="0 0 250 150">
+                    <text x="80" y="20" font-size="14" font-weight="bold">Thiophene</text>
+                    <path d="M 90,50 L 120,35 L 150,50 L 150,80 L 120,95 L 90,80 Z" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="115" y="100" font-size="16" font-weight="bold">S</text>
+                    <text x="30" y="130" font-size="12">More reactive than</text>
+                    <text x="30" y="145" font-size="12">benzene, less than furan</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Sulfur is more electronegative than carbon", isCorrect: false, explanation: "Actually less electronegative. S ~ 2.5, C ~ 2.5.", isCommonTrap: false },
+                    { id: "B", text: "S has larger size allowing better orbital overlap", isCorrect: false, explanation: "Larger size actually decreases overlap efficiency.", isCommonTrap: true },
+                    { id: "C", text: "S lone pair more available for resonance than benzene π electrons", isCorrect: true, explanation: "Correct! S less electronegative than O, shares lone pair more readily. Still aromatic.", isCommonTrap: false },
+                    { id: "D", text: "Thiophene has 8π electrons", isCorrect: false, explanation: "Thiophene has 6π electrons (4 from C=C + 2 from S).", isCommonTrap: false }
+                ],
+                hint: "Reactivity with electrophiles: Furan > Thiophene > Pyrrole > Benzene. Related to electron availability.",
+                correctAnswerExplanation: "S less electronegative than O or N → lone pair more available → higher electron density → more reactive.",
+                wrongAnswerExplanation: "Five-membered aromatic heterocycles generally more reactive than benzene toward electrophiles.",
+                difficulty: "Hard"
+            },
+            {
+                id: 24, topic: "Aromatic Compounds", subConcept: "Kolbe's Reaction", year: "NEET 2021",
+                question: "In Kolbe's reaction, phenol reacts with CO₂ to give:",
+                structure: `<svg width="300" height="100" viewBox="0 0 300 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">C₆H₅ONa + CO₂ (pressure) → ?</text>
+                    <text x="10" y="60" font-size="12">Kolbe-Schmitt reaction</text>
+                    <text x="10" y="85" font-size="11" fill="#666">(Carboxylation of phenol)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Benzoic acid (C₆H₅COOH)", isCorrect: false, explanation: "Benzoic acid has -COOH at C1 (where -OH was). Wrong position.", isCommonTrap: true },
+                    { id: "B", text: "Salicylic acid (o-hydroxybenzoic acid)", isCorrect: true, explanation: "Correct! -COOH enters ortho to -OH. Used to make aspirin (acetyl salicylic acid).", isCommonTrap: false },
+                    { id: "C", text: "Phthalic acid (benzene-1,2-dicarboxylic acid)", isCorrect: false, explanation: "Would need two -COOH groups. This is different reaction.", isCommonTrap: false },
+                    { id: "D", text: "Phenyl carbonate", isCorrect: false, explanation: "Not the product of Kolbe's reaction.", isCommonTrap: false }
+                ],
+                hint: "Phenoxide ion (C₆H₅O⁻) acts as nucleophile. CO₂ electrophile. Addition at ortho position.",
+                correctAnswerExplanation: "Sodium phenoxide + CO₂ → sodium salicylate. Acidification → salicylic acid (2-hydroxybenzoic acid).",
+                wrongAnswerExplanation: "Important industrial synthesis of salicylic acid, precursor to aspirin.",
+                difficulty: "Medium"
+            },
+            {
+                id: 25, topic: "Aromatic Compounds", subConcept: "Sandmeyer Reaction", year: "NEET 2020",
+                question: "Aniline can be converted to chlorobenzene via:",
+                structure: `<svg width="320" height="100" viewBox="0 0 320 100">
+                    <text x="10" y="30" font-size="14" font-weight="bold">C₆H₅NH₂ → ? → C₆H₅Cl</text>
+                    <text x="10" y="60" font-size="12">Intermediate: diazonium salt</text>
+                    <text x="10" y="85" font-size="11" fill="#666">(Sandmeyer reaction)</text>
+                </svg>`,
+                options: [
+                    { id: "A", text: "Direct chlorination with Cl₂", isCorrect: false, explanation: "Would give polysubstitution at ortho/para positions.", isCommonTrap: true },
+                    { id: "B", text: "Diazotization followed by treatment with CuCl/HCl", isCorrect: true, explanation: "Correct! C₆H₅NH₂ + NaNO₂/HCl → C₆H₅N₂⁺Cl⁻ + CuCl/HCl → C₆H₅Cl. Sandmeyer reaction.", isCommonTrap: false },
+                    { id: "C", text: "Reaction with HCl only", isCorrect: false, explanation: "-NH₂ is not a good leaving group. Need diazonium intermediate.", isCommonTrap: false },
+                    { id: "D", text: "Friedel-Crafts chlorination", isCorrect: false, explanation: "Friedel-Crafts doesn't work with -NH₂ (deactivating + Lewis base).", isCommonTrap: true }
+                ],
+                hint: "Converting -NH₂ to other groups: first form diazonium salt (N₂⁺). Then replace with Cl using Cu salt.",
+                correctAnswerExplanation: "Step 1: C₆H₅NH₂ + NaNO₂ + HCl (0-5°C) → C₆H₅N₂⁺Cl⁻. Step 2: + CuCl → C₆H₅Cl + N₂",
+                wrongAnswerExplanation: "Diazonium salts versatile intermediates. Can be replaced by Cl, Br, I, CN, OH, F, H.",
+                difficulty: "Medium"
+            }
+        ];
+
+        const TOTAL_QUESTIONS = 25;
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let hintOpen = {};
+        let explanationOpen = {};
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function formatFormula(text) {
+            return text.replace(/(\d+)/g, '<sub>$1</sub>')
+                      .replace(/([⁺⁻])(\d*)/g, (_, sign, num) => num ? `<sup>${sign}${num}</sup>` : `<sup>${sign}</sup>`)
+                      .replace(/(\^[+-]?\d+)/g, (match) => `<sup>${match.substring(1)}</sup>`);
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = questionsData.map((q, idx) => {
+                const answer = userAnswers[q.id];
+                let statusClass = '';
+                if (answer && answer.isCorrect !== null && answer.isCorrect !== undefined) {
+                    statusClass = answer.isCorrect ? 'correct' : 'wrong';
+                }
+                let currentClass = idx === currentQuestionIndex ? 'current' : '';
+                return `<button class="question-btn ${statusClass} ${currentClass}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function renderQuestion() {
+            const question = questionsData[currentQuestionIndex];
+            const savedAnswer = userAnswers[question.id];
+            
+            let shuffledOptions;
+            if (savedAnswer && savedAnswer.shuffledOptions) {
+                shuffledOptions = savedAnswer.shuffledOptions;
+            } else {
+                const optionsWithIndex = question.options.map((opt, idx) => ({ ...opt, originalIndex: idx }));
+                const shuffled = shuffleArray(optionsWithIndex);
+                const displayIds = ['A', 'B', 'C', 'D'];
+                shuffledOptions = shuffled.map((opt, idx) => ({ ...opt, displayId: displayIds[idx] }));
+                if (!userAnswers[question.id]) {
+                    userAnswers[question.id] = { selectedOption: null, isCorrect: null, shuffledOptions };
+                }
+            }
+
+            const isSubmitted = savedAnswer && savedAnswer.isCorrect !== null;
+            const selectedDisplayId = savedAnswer ? savedAnswer.selectedOption : null;
+
+            const card = document.getElementById('question-card');
+            card.innerHTML = `
+                <div class="question-header">
+                    <div class="question-badges">
+                        <span class="badge badge-outline">Q${currentQuestionIndex + 1}/${TOTAL_QUESTIONS}</span>
+                        ${question.year ? `<span class="badge badge-year">${question.year}</span>` : ''}
+                        <span class="badge badge-outline">${question.difficulty}</span>
+                        <span class="badge badge-outline" style="margin-left:auto;">${question.subConcept}</span>
+                    </div>
+                    <h2 class="question-title">${question.question}</h2>
+                    ${question.structure ? `<div class="structure-box">${question.structure}</div>` : ''}
+                </div>
+                <div class="question-body">
+                    <div class="hint-section">
+                        <button class="hint-btn" onclick="toggleHint(${question.id})" ${isSubmitted ? 'disabled' : ''}>
+                            <span>💡 ${hintOpen[question.id] ? 'Hide Hint' : 'Show Hint'}</span>
+                            <span class="chevron ${hintOpen[question.id] ? 'rotated' : ''}">▼</span>
+                        </button>
+                        ${hintOpen[question.id] ? `<div class="hint-content"><strong>Strategy Tip:</strong> ${question.hint}</div>` : ''}
+                    </div>
+                    <div class="options-list">
+                        ${shuffledOptions.map(opt => {
+                            let optionClass = '', icon = '', idClass = '';
+                            if (!isSubmitted) {
+                                if (selectedDisplayId === opt.displayId) optionClass = 'selected';
+                            } else {
+                                if (opt.isCorrect) { optionClass = 'correct'; icon = '<span class="option-icon" style="color:var(--success);font-size:1.25rem;">✓</span>'; }
+                                else if (selectedDisplayId === opt.displayId && !opt.isCorrect) { optionClass = 'wrong'; icon = '<span class="option-icon" style="color:var(--danger);font-size:1.25rem;">✗</span>'; }
+                                else optionClass = 'disabled';
+                            }
+                            idClass = opt.isCorrect ? 'correct' : (selectedDisplayId === opt.displayId && !opt.isCorrect ? 'wrong' : (selectedDisplayId === opt.displayId ? 'selected' : ''));
+                            return `<button class="option ${optionClass}" onclick="selectOption('${opt.displayId}')" ${isSubmitted ? 'disabled' : ''}>
+                                <span class="option-id ${idClass}">${opt.displayId}</span>
+                                <span class="option-text">${formatFormula(opt.text)}</span>${icon}
+                            </button>`;
+                        }).join('')}
+                    </div>
+                    ${!isSubmitted ? `<button class="submit-btn" onclick="submitAnswer()" ${!selectedDisplayId ? 'disabled' : ''}>Submit Answer</button>` : ''}
+                    ${isSubmitted ? `
+                        <div class="explanation-section" style="margin-top:1rem;">
+                            <button class="explanation-btn" onclick="toggleExplanation(${question.id})" style="width:100%;padding:0.625rem;background:transparent;border:none;color:var(--primary);font-size:0.875rem;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-radius:0.5rem;">
+                                <span>📖 ${explanationOpen[question.id] ? 'Hide Explanation' : 'View Detailed Explanation'}</span>
+                                <span class="chevron ${explanationOpen[question.id] ? 'rotated' : ''}">▼</span>
+                            </button>
+                            ${explanationOpen[question.id] ? `
+                                <div class="explanation-content" style="margin-top:0.75rem;">
+                                    <div class="explanation-box correct">
+                                        <h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#166534;"><span>✓</span> Correct Answer: Option ${shuffledOptions.find(o => o.isCorrect).displayId}</h4>
+                                        <p>${formatFormula(shuffledOptions.find(o => o.isCorrect).explanation)}</p>
+                                    </div>
+                                    ${selectedDisplayId && !shuffledOptions.find(o => o.displayId === selectedDisplayId).isCorrect ? `
+                                        <div class="explanation-box wrong">
+                                            <h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#991b1b;"><span>✗</span> Why Option ${selectedDisplayId} is Wrong</h4>
+                                            <p>${formatFormula(shuffledOptions.find(o => o.displayId === selectedDisplayId).explanation)}</p>
+                                            ${shuffledOptions.find(o => o.displayId === selectedDisplayId).isCommonTrap ? `<div class="trap-warning"><span>⚠️</span><span>This is a common NEET trap!</span></div>` : ''}
+                                        </div>
+                                    ` : ''}
+                                    <div class="explanation-box concept"><h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#1e40af;"><span>ℹ️</span> Key Concept</h4><p>${formatFormula(question.correctAnswerExplanation)}</p></div>
+                                    <div class="explanation-box mistake"><h4 style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;color:#92400e;"><span>💡</span> Avoid This Mistake</h4><p>${formatFormula(question.wrongAnswerExplanation)}</p></div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            document.getElementById('question-counter').textContent = `${currentQuestionIndex + 1} / ${TOTAL_QUESTIONS}`;
+            document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-next').disabled = currentQuestionIndex === TOTAL_QUESTIONS - 1;
+            renderNavigator();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const allAnswers = Object.values(userAnswers);
+            const answered = allAnswers.filter(a => a && a.isCorrect !== null && a.isCorrect !== undefined).length;
+            const correct = allAnswers.filter(a => a && a.isCorrect === true).length;
+            const wrong = allAnswers.filter(a => a && a.isCorrect === false).length;
+            
+            document.getElementById('progress-text').textContent = `${answered} of ${TOTAL_QUESTIONS} questions attempted`;
+            document.getElementById('progress-bar').style.width = `${(answered / TOTAL_QUESTIONS) * 100}%`;
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-remaining').textContent = TOTAL_QUESTIONS - answered;
+            document.getElementById('header-score').textContent = `${correct}/${TOTAL_QUESTIONS} Correct`;
+        }
+
+        function selectOption(displayId) {
+            const question = questionsData[currentQuestionIndex];
+            const answer = userAnswers[question.id];
+            if (!answer || answer.isCorrect !== null) return;
+            userAnswers[question.id].selectedOption = displayId;
+            renderQuestion();
+        }
+
+        function submitAnswer() {
+            const question = questionsData[currentQuestionIndex];
+            const answer = userAnswers[question.id];
+            if (!answer || !answer.selectedOption) return;
+            if (answer.isCorrect !== null) return;
+            
+            const selectedOpt = answer.shuffledOptions.find(o => o.displayId === answer.selectedOption);
+            if (selectedOpt) {
+                userAnswers[question.id].isCorrect = selectedOpt.isCorrect;
+                explanationOpen[question.id] = true;
+                renderQuestion();
+            }
+        }
+
+        function toggleHint(qid) { hintOpen[qid] = !hintOpen[qid]; renderQuestion(); }
+        function toggleExplanation(qid) { explanationOpen[qid] = !explanationOpen[qid]; renderQuestion(); }
+        function nextQuestion() { if (currentQuestionIndex < TOTAL_QUESTIONS - 1) { currentQuestionIndex++; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); } }
+        function prevQuestion() { if (currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); } }
+        function jumpToQuestion(idx) { currentQuestionIndex = idx; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); }
+        function resetProgress() { if (confirm('Reset all progress? This will clear all your answers.')) { currentQuestionIndex = 0; userAnswers = {}; hintOpen = {}; explanationOpen = {}; renderQuestion(); } }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            if (tab === 'practice') {
+                document.getElementById('practice-mode').classList.remove('hidden');
+                document.getElementById('answerkey-mode').classList.add('hidden');
+                renderQuestion();
+            } else {
+                document.getElementById('practice-mode').classList.add('hidden');
+                document.getElementById('answerkey-mode').classList.remove('hidden');
+                renderAnswerKey();
+            }
+        }
+
+        function renderAnswerKey() {
+            const allAnswers = Object.values(userAnswers);
+            const answered = allAnswers.filter(a => a && a.isCorrect !== null && a.isCorrect !== undefined).length;
+            const correct = allAnswers.filter(a => a && a.isCorrect === true).length;
+            const wrong = allAnswers.filter(a => a && a.isCorrect === false).length;
+            const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+            
+            document.getElementById('perf-correct').textContent = correct;
+            document.getElementById('perf-wrong').textContent = wrong;
+            document.getElementById('perf-attempted').textContent = answered;
+            document.getElementById('perf-percentage').textContent = `${pct}%`;
+            
+            let msg = 'Start practicing to see your performance!', cls = '';
+            if (answered > 0) {
+                if (pct >= 80) { msg = '🎉 Excellent! NEET Ready!'; cls = 'color:var(--success);'; }
+                else if (pct >= 60) { msg = '👍 Good! Keep Practicing!'; cls = 'color:var(--primary);'; }
+                else if (pct >= 40) { msg = '📚 Needs Improvement'; cls = 'color:var(--warning);'; }
+                else { msg = '⚠️ More Practice Required'; cls = 'color:var(--danger);'; }
+            }
+            const el = document.getElementById('perf-message');
+            el.textContent = msg; el.style = cls;
+
+            document.getElementById('answer-key-list').innerHTML = questionsData.map((q, idx) => {
+                const ans = userAnswers[q.id];
+                const correctOpt = q.options.find(o => o.isCorrect);
+                let icon = '○', cls = 'unattempted', status = '<span style="color:#9ca3af;">Not Attempted</span>';
+                if (ans && ans.isCorrect !== null && ans.isCorrect !== undefined) {
+                    if (ans.isCorrect === true) { 
+                        icon = '✓'; 
+                        cls = 'correct'; 
+                        status = '<span style="color:var(--success);font-weight:500;">Correct</span>'; 
+                    } else { 
+                        icon = '✗'; 
+                        cls = 'wrong'; 
+                        status = '<span style="color:var(--danger);font-weight:500;">Wrong</span>'; 
+                    }
+                }
+                return `
+                    <div class="answer-item">
+                        <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+                            <span class="status-icon ${cls}">${icon}</span>
+                            <div style="flex:1;">
+                                <div class="question-badges" style="margin-bottom:0.5rem;">
+                                    <span class="badge badge-outline">Q${idx + 1}</span>
+                                    ${q.year ? `<span class="badge badge-year">${q.year}</span>` : ''}
+                                    <span class="badge badge-outline">${q.subConcept}</span>
+                                </div>
+                                <p style="font-weight:500;margin-bottom:0.5rem;">${q.question}</p>
+                                <div style="display:flex;gap:1rem;margin-top:0.75rem;font-size:0.875rem;flex-wrap:wrap;">
+                                    <span><strong style="color:#166534;">Correct:</strong> ${correctOpt.id}. ${formatFormula(correctOpt.text)}</span>
+                                    ${status}
+                                </div>
+                                <div class="answer-explanation"><strong style="color:#166534;">Explanation:</strong> ${formatFormula(correctOpt.explanation)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const topics = [...new Set(questionsData.map(q => q.subConcept))];
+            document.getElementById('topic-grid').innerHTML = topics.map(topic => {
+                const tq = questionsData.filter(q => q.subConcept === topic);
+                const tc = tq.filter(q => {
+                    const ans = userAnswers[q.id];
+                    return ans && ans.isCorrect === true;
+                }).length;
+                const ta = tq.filter(q => {
+                    const ans = userAnswers[q.id];
+                    return ans && ans.isCorrect !== null && ans.isCorrect !== undefined;
+                }).length;
+                const tp = ta > 0 ? Math.round((tc / ta) * 100) : 0;
+                const good = tp >= 60;
+                return `
+                    <div class="topic-item">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;">
+                            <span style="font-weight:500;font-size:0.875rem;">${topic}</span>
+                            <span style="font-weight:600;color:${good ? 'var(--success)' : 'var(--danger)'};">${tc}/${tq.length}</span>
+                        </div>
+                        <div class="topic-bar"><div class="topic-fill ${good ? 'good' : 'bad'}" style="width:${tp}%"></div></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderQuestion);
+    </script>
+</body>
+</html>

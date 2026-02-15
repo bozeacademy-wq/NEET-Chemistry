@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET Chemistry - Classification of Organic Compounds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --success: #22c55e;
+            --success-light: #dcfce7;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #f5f3ff 100%);
+            min-height: 100vh;
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            background: var(--gray-100);
+            padding: 0.25rem;
+            border-radius: 0.5rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 0.625rem 1rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tab.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .tab:hover:not(.active) {
+            color: var(--gray-600);
+        }
+
+        /* Progress Bar */
+        .progress-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-header span:first-child {
+            font-weight: 500;
+        }
+
+        .progress-header span:last-child {
+            color: var(--gray-600);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        .progress-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .stat-correct { color: var(--success); }
+        .stat-wrong { color: var(--danger); }
+        .stat-remaining { color: var(--gray-600); }
+
+        /* Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 250px 1fr;
+            }
+        }
+
+        /* Navigator */
+        .navigator {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+        }
+
+        .navigator h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .question-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--gray-100);
+        }
+
+        .question-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .question-btn.current {
+            box-shadow: 0 0 0 2px var(--primary), 0 0 0 4px white;
+        }
+
+        .question-btn.correct {
+            background: var(--success);
+            color: white;
+        }
+
+        .question-btn.wrong {
+            background: var(--danger);
+            color: white;
+        }
+
+        .navigator-legend {
+            margin-top: 1rem;
+            font-size: 0.75rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.375rem;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+
+        .legend-dot.correct { background: var(--success); }
+        .legend-dot.wrong { background: var(--danger); }
+        .legend-dot.unattempted { background: var(--gray-200); }
+
+        /* Question Card */
+        .question-card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .question-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .question-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-outline {
+            border: 1px solid var(--gray-300);
+            color: var(--gray-600);
+        }
+
+        .badge-year {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-difficulty {
+            border: 1px solid var(--gray-300);
+            color: var(--gray-600);
+        }
+
+        .badge-topic {
+            border: 1px solid var(--gray-300);
+            color: var(--gray-600);
+            margin-left: auto;
+        }
+
+        .question-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .formula-box {
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            background: var(--gray-100);
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.125rem;
+        }
+
+        .question-body {
+            padding: 1.25rem;
+        }
+
+        /* Hint Section */
+        .hint-section {
+            margin-bottom: 1rem;
+        }
+
+        .hint-btn {
+            width: 100%;
+            padding: 0.625rem;
+            background: transparent;
+            border: none;
+            color: #d97706;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .hint-btn:hover:not(:disabled) {
+            background: #fef3c7;
+        }
+
+        .hint-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .hint-content {
+            padding: 0.75rem;
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: #92400e;
+        }
+
+        .hint-content strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Options */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            width: 100%;
+            background: white;
+        }
+
+        .option:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+            border-width: 2px;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: var(--success-light);
+            border-width: 2px;
+        }
+
+        .option.wrong {
+            border-color: var(--danger);
+            background: var(--danger-light);
+            border-width: 2px;
+        }
+
+        .option.disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .option-id {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .option.selected .option-id {
+            background: var(--primary);
+            color: white;
+        }
+
+        .option.correct .option-id {
+            background: var(--success);
+            color: white;
+        }
+
+        .option.wrong .option-id {
+            background: var(--danger);
+            color: white;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 0.9375rem;
+            line-height: 1.5;
+        }
+
+        .option-icon {
+            flex-shrink: 0;
+            font-size: 1.25rem;
+        }
+
+        .icon-check { color: var(--success); }
+        .icon-x { color: var(--danger); }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background: var(--primary-dark);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Explanation Section */
+        .explanation-section {
+            margin-top: 1rem;
+        }
+
+        .explanation-btn {
+            width: 100%;
+            padding: 0.625rem;
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .explanation-btn:hover {
+            background: #eff6ff;
+        }
+
+        .explanation-content {
+            margin-top: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .explanation-box {
+            padding: 0.875rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .explanation-box.correct {
+            background: var(--success-light);
+            border: 1px solid #86efac;
+        }
+
+        .explanation-box.wrong {
+            background: var(--danger-light);
+            border: 1px solid #fca5a5;
+        }
+
+        .explanation-box.concept {
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+        }
+
+        .explanation-box.mistake {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+        }
+
+        .explanation-box h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .explanation-box.correct h4 { color: #166534; }
+        .explanation-box.wrong h4 { color: #991b1b; }
+        .explanation-box.concept h4 { color: #1e40af; }
+        .explanation-box.mistake h4 { color: #92400e; }
+
+        .explanation-box p {
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        .trap-warning {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--danger);
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        .question-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.625rem 1rem;
+            background: white;
+            border: 1px solid var(--gray-300);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--gray-100);
+            border-color: var(--gray-400);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .question-counter {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 1.5rem auto 0;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--gray-500);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .reset-btn:hover {
+            color: var(--danger);
+        }
+
+        /* Answer Key Page */
+        .answer-key-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .answer-key-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .back-btn {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid var(--gray-300);
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--gray-100);
+        }
+
+        /* Performance Summary */
+        .performance-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .performance-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1rem;
+            background: var(--gray-100);
+            border-radius: 0.5rem;
+        }
+
+        .stat-box .number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-box.correct .number { color: var(--success); }
+        .stat-box.wrong .number { color: var(--danger); }
+        .stat-box.attempted .number { color: var(--primary); }
+        .stat-box.percentage .number { color: var(--warning); }
+
+        .stat-box .label {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-top: 0.25rem;
+        }
+
+        .performance-message {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .message-excellent { color: var(--success); }
+        .message-good { color: var(--primary); }
+        .message-improve { color: var(--warning); }
+        .message-practice { color: var(--danger); }
+
+        /* Answer Key List */
+        .answer-key-list {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .answer-item {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .answer-item:last-child {
+            border-bottom: none;
+        }
+
+        .answer-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .status-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .status-icon.correct { color: var(--success); }
+        .status-icon.wrong { color: var(--danger); }
+        .status-icon.unattempted { color: var(--gray-400); }
+
+        .answer-content {
+            flex: 1;
+        }
+
+        .answer-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer-question {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .answer-formula {
+            font-family: 'Courier New', monospace;
+            background: var(--gray-100);
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .answer-result {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .result-correct {
+            color: var(--success);
+            font-weight: 500;
+        }
+
+        .result-wrong {
+            color: var(--danger);
+            font-weight: 500;
+        }
+
+        .answer-explanation {
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            background: var(--success-light);
+            border: 1px solid #86efac;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .answer-explanation h5 {
+            color: #166534;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Topic Analysis */
+        .topic-analysis {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-top: 1.5rem;
+        }
+
+        .topic-analysis h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .topic-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .topic-item {
+            padding: 0.75rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 0.5rem;
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .topic-score {
+            font-weight: 600;
+        }
+
+        .topic-score.good { color: var(--success); }
+        .topic-score.bad { color: var(--danger); }
+
+        .topic-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .topic-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .topic-fill.good { background: var(--success); }
+        .topic-fill.bad { background: var(--danger); }
+
+        /* Footer */
+        .footer {
+            background: white;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 3rem;
+            padding: 1.5rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-top {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .footer-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Chevron rotation */
+        .chevron {
+            transition: transform 0.2s;
+        }
+        .chevron.rotated {
+            transform: rotate(180deg);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-300);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-400);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">⚗️</div>
+                <div class="logo-text">
+                    <h1>NEET Chemistry</h1>
+                    <p>Classification of Organic Compounds</p>
+                </div>
+            </div>
+            <div class="score-display">
+                <span>⚛️</span>
+                <span id="header-score">0/10 Correct</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" id="tab-practice" onclick="switchTab('practice')">
+                <span>🎓</span> Practice Mode
+            </button>
+            <button class="tab" id="tab-answerkey" onclick="switchTab('answerkey')">
+                <span>📖</span> Answer Key
+            </button>
+        </div>
+
+        <!-- Practice Mode -->
+        <div id="practice-mode">
+            <!-- Progress Card -->
+            <div class="progress-card">
+                <div class="progress-header">
+                    <span>Your Progress</span>
+                    <span id="progress-text">0 of 10 questions attempted</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="progress-stats">
+                    <span class="stat-correct">✓ <span id="stat-correct">0</span> Correct</span>
+                    <span class="stat-wrong">✗ <span id="stat-wrong">0</span> Incorrect</span>
+                    <span class="stat-remaining">○ <span id="stat-remaining">10</span> Remaining</span>
+                </div>
+            </div>
+
+            <div class="main-layout">
+                <!-- Navigator -->
+                <div class="navigator">
+                    <h3><span>☰</span> Question Navigator</h3>
+                    <div class="question-grid" id="question-grid">
+                        <!-- Generated by JS -->
+                    </div>
+                    <div class="navigator-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot correct"></div>
+                            <span>Correct</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot wrong"></div>
+                            <span>Incorrect</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot unattempted"></div>
+                            <span>Unattempted</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Area -->
+                <div>
+                    <div class="question-card" id="question-card">
+                        <!-- Generated by JS -->
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="question-nav">
+                        <button class="nav-btn" id="btn-prev" onclick="prevQuestion()">
+                            <span>←</span> Previous
+                        </button>
+                        <span class="question-counter" id="question-counter">1 / 10</span>
+                        <button class="nav-btn" id="btn-next" onclick="nextQuestion()">
+                            Next <span>→</span>
+                        </button>
+                    </div>
+
+                    <button class="reset-btn" onclick="resetProgress()">
+                        🔄 Reset Progress
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Answer Key Mode -->
+        <div id="answerkey-mode" class="hidden">
+            <div class="answer-key-header">
+                <h2><span>📖</span> Complete Answer Key</h2>
+                <button class="back-btn" onclick="switchTab('practice')">Back to Practice</button>
+            </div>
+
+            <!-- Performance Summary -->
+            <div class="performance-card">
+                <h3><span>📊</span> Performance Summary</h3>
+                <div class="stats-grid">
+                    <div class="stat-box correct">
+                        <div class="number" id="perf-correct">0</div>
+                        <div class="label">Correct</div>
+                    </div>
+                    <div class="stat-box wrong">
+                        <div class="number" id="perf-wrong">0</div>
+                        <div class="label">Incorrect</div>
+                    </div>
+                    <div class="stat-box attempted">
+                        <div class="number" id="perf-attempted">0</div>
+                        <div class="label">Attempted</div>
+                    </div>
+                    <div class="stat-box percentage">
+                        <div class="number" id="perf-percentage">0%</div>
+                        <div class="label">Score</div>
+                    </div>
+                </div>
+                <div class="performance-message" id="perf-message">
+                    Start practicing to see your performance!
+                </div>
+            </div>
+
+            <!-- Answer Key List -->
+            <div class="answer-key-list" id="answer-key-list">
+                <!-- Generated by JS -->
+            </div>
+
+            <!-- Topic Analysis -->
+            <div class="topic-analysis">
+                <h3><span>💡</span> Topic-wise Analysis</h3>
+                <div class="topic-grid" id="topic-grid">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span>🎓</span>
+                    <span>NEET Chemistry Practice Module</span>
+                </div>
+                <div class="footer-meta">
+                    <span>10 Questions</span>
+                    <span>•</span>
+                    <span>Classification of Organic Compounds</span>
+                    <span>•</span>
+                    <span>PYQs 2018-2024</span>
+                </div>
+            </div>
+            <p class="footer-note">Practice with authentic NEET-level questions. Options shuffle on every refresh for better learning.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== QUESTION DATA ====================
+        const questionsData = [
+            {
+                id: 1,
+                topic: "Classification of Organic Compounds",
+                subConcept: "Hybridization and Bonding",
+                year: "NEET 2022",
+                question: "What is the hybridization shown by C₁ and C₂ carbons, respectively in the given compound?",
+                formula: "OHC − CH = CH − CH₂COOCH₃",
+                options: [
+                    {
+                        id: "A",
+                        text: "sp³ and sp³",
+                        isCorrect: false,
+                        explanation: "Incorrect. C₁ (aldehyde carbon) is sp² hybridized, not sp³. The -CHO group has trigonal planar geometry.",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "B",
+                        text: "sp² and sp³",
+                        isCorrect: true,
+                        explanation: "Correct! C₁ (aldehyde carbon in -CHO) is sp² hybridized (trigonal planar). C₂ (the carbon in -CH₂- of the ester group) is sp³ hybridized (tetrahedral). The -COOCH₃ group has higher priority than -C=C- and -CHO in IUPAC nomenclature.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "C",
+                        text: "sp² and sp²",
+                        isCorrect: false,
+                        explanation: "Incorrect. While C₁ is indeed sp², C₂ is sp³ hybridized because it's a saturated carbon in the -CH₂- group attached to the ester.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "D",
+                        text: "sp³ and sp²",
+                        isCorrect: false,
+                        explanation: "Incorrect. This reverses the correct hybridization. The aldehyde carbon (C₁) must be sp² due to the C=O double bond.",
+                        isCommonTrap: true
+                    }
+                ],
+                hint: "Remember the priority order: -COOR > -CHO > -C=C-. Count the sigma bonds and lone pairs to determine hybridization. sp² = 3 sigma bonds, sp³ = 4 sigma bonds.",
+                correctAnswerExplanation: "C₁ (aldehyde carbon) has 3 sigma bonds (C-H, C=O, C-C) → sp². C₂ (-CH₂- carbon) has 4 sigma bonds → sp³.",
+                wrongAnswerExplanation: "Students often confuse the priority of functional groups. The ester group (-COOCH₃) has the highest priority, followed by aldehyde (-CHO), then alkene (-C=C-).",
+                difficulty: "Medium"
+            },
+            {
+                id: 2,
+                topic: "Classification of Organic Compounds",
+                subConcept: "Aromaticity",
+                year: "NEET 2022",
+                question: "Which of the following compounds is NOT an aromatic compound?",
+                options: [
+                    {
+                        id: "A",
+                        text: "Benzene",
+                        isCorrect: false,
+                        explanation: "Incorrect. Benzene is the classic aromatic compound with 6 π electrons following Hückel's rule (4n+2, n=1).",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "B",
+                        text: "Pyridine",
+                        isCorrect: false,
+                        explanation: "Incorrect. Pyridine is aromatic. It has 6 π electrons in a planar ring. The nitrogen's lone pair is in an sp² orbital and doesn't participate in the π system.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "C",
+                        text: "Furan",
+                        isCorrect: false,
+                        explanation: "Incorrect. Furan is aromatic. The oxygen contributes one lone pair to the π system, giving 6 π electrons total (4n+2, n=1).",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "D",
+                        text: "Cyclooctatetraene",
+                        isCorrect: true,
+                        explanation: "Correct! Cyclooctatetraene has 8 π electrons which follows the 4n rule (anti-aromatic). To avoid anti-aromaticity, it adopts a non-planar tub-shaped conformation, making it non-aromatic.",
+                        isCommonTrap: true
+                    }
+                ],
+                hint: "Apply Hückel's rule: (4n+2) π electrons for aromaticity. Check if the compound is planar, cyclic, and fully conjugated. Remember: 4n electrons = anti-aromatic (unstable), non-planar = non-aromatic.",
+                correctAnswerExplanation: "Cyclooctatetraene has 8 π electrons (4n, n=2). To avoid the instability of anti-aromaticity, it becomes non-planar (tub-shaped), losing conjugation and aromatic character.",
+                wrongAnswerExplanation: "Many students forget that compounds with 4n π electrons can avoid anti-aromaticity by becoming non-planar. Always check both electron count AND planarity.",
+                difficulty: "Hard"
+            },
+            {
+                id: 3,
+                topic: "Classification of Organic Compounds",
+                subConcept: "Metamerism",
+                year: "NEET 2021",
+                question: "The compound which shows metamerism is:",
+                options: [
+                    {
+                        id: "A",
+                        text: "C₃H₆O",
+                        isCorrect: false,
+                        explanation: "Incorrect. C₃H₆O can show functional isomerism (aldehyde/ketone) but not metamerism as it requires a polyvalent functional group with different alkyl groups on either side.",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "B",
+                        text: "C₄H₁₀O",
+                        isCorrect: true,
+                        explanation: "Correct! C₄H₁₀O (ethers) can show metamerism. For example: CH₃-O-CH₂CH₂CH₃ (methyl propyl ether) and CH₃CH₂-O-CH₂CH₃ (diethyl ether) are metamers. They have the same molecular formula but different alkyl groups attached to the polyvalent functional group (oxygen).",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "C",
+                        text: "C₅H₁₂",
+                        isCorrect: false,
+                        explanation: "Incorrect. C₅H₁₂ is an alkane (pentane). Alkanes show chain isomerism, not metamerism, as they lack a polyvalent functional group.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "D",
+                        text: "C₃H₈O",
+                        isCorrect: false,
+                        explanation: "Incorrect. C₃H₈O can be an alcohol or ether, but with only 3 carbons, ethers cannot have different alkyl groups on both sides of oxygen to show metamerism.",
+                        isCommonTrap: true
+                    }
+                ],
+                hint: "Metamerism requires: (1) Same molecular formula, (2) Polyvalent functional group (-O-, -S-, -NH-, -CO-), (3) Different alkyl groups on either side of the functional group. Think about ethers and thioethers!",
+                correctAnswerExplanation: "C₄H₁₀O as an ether can have different alkyl group combinations: CH₃-OC₃H₇ (methyl propyl ether) and C₂H₅-OC₂H₅ (diethyl ether) are metamers.",
+                wrongAnswerExplanation: "Common mistake: Confusing metamerism with functional isomerism. Metamerism is a special type of structural isomerism that requires a polyvalent functional group with different alkyl substituents.",
+                difficulty: "Medium"
+            },
+            {
+                id: 4,
+                topic: "Classification of Organic Compounds",
+                subConcept: "Carbocation Stability",
+                year: "NEET 2020",
+                question: "A tertiary butyl carbocation is more stable than a secondary butyl carbocation because of which of the following?",
+                options: [
+                    {
+                        id: "A",
+                        text: "-R effect of -CH₃ groups",
+                        isCorrect: false,
+                        explanation: "Incorrect. The -R (resonance) effect is not applicable here as there are no π systems or lone pairs involved in alkyl carbocations.",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "B",
+                        text: "Hyperconjugation",
+                        isCorrect: true,
+                        explanation: "Correct! Tertiary carbocation (CH₃)₃C⁺ has 9 α-hydrogens (from three CH₃ groups) that can participate in hyperconjugation. Secondary carbocation has only 5 α-hydrogens. More hyperconjugative structures = greater stability.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "C",
+                        text: "-I effect of -CH₃ groups",
+                        isCorrect: false,
+                        explanation: "Incorrect. The -I (inductive) effect of CH₃ groups is electron-donating (+I), not electron-withdrawing (-I). While +I effect does help stabilize carbocations, hyperconjugation is the primary reason for the stability difference.",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "D",
+                        text: "+R effect of -CH₃ groups",
+                        isCorrect: false,
+                        explanation: "Incorrect. CH₃ groups do not have a +R (resonance) effect. They only show +I (inductive) effect and hyperconjugation.",
+                        isCommonTrap: false
+                    }
+                ],
+                hint: "Carbocation stability order: 3° > 2° > 1° > methyl. Think about the number of α-hydrogens available for hyperconjugation. Each CH₃ group contributes 3 α-hydrogens.",
+                correctAnswerExplanation: "(CH₃)₃C⁺ (3°) has 9 α-hydrogens → 9 hyperconjugative structures. (CH₃)₂CH⁺ (2°) has 5 α-hydrogens → 5 hyperconjugative structures. More hyperconjugation = more stability.",
+                wrongAnswerExplanation: "Many students confuse -I and +I effects, or incorrectly apply resonance effects to alkyl groups. Remember: alkyl groups show +I effect and hyperconjugation, NOT resonance effects.",
+                difficulty: "Medium"
+            },
+            {
+                id: 5,
+                topic: "Classification of Organic Compounds",
+                subConcept: "Electrophiles and Nucleophiles",
+                year: "NEET 2017",
+                question: "The correct statement regarding electrophile is:",
+                options: [
+                    {
+                        id: "A",
+                        text: "Electrophile is a negatively charged species and can form a bond by accepting a pair of electrons from another electrophile",
+                        isCorrect: false,
+                        explanation: "Incorrect. Electrophiles are electron-deficient species (positive or neutral), not negatively charged. Also, electrophiles accept electrons from nucleophiles, not other electrophiles.",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "B",
+                        text: "Electrophiles are generally neutral species and can form a bond by accepting a pair of electrons from a nucleophile",
+                        isCorrect: false,
+                        explanation: "Incorrect. While some electrophiles are neutral (like BF₃, AlCl₃), many are positively charged (like carbocations, NO₂⁺). This statement is incomplete.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "C",
+                        text: "Electrophile can be either neutral or positively charged species and can form a bond by accepting a pair of electrons from a nucleophile",
+                        isCorrect: true,
+                        explanation: "Correct! Electrophiles are 'electron-loving' species that are electron-deficient. They can be: (1) Positively charged: H⁺, NO₂⁺, carbocations, or (2) Neutral: BF₃, AlCl₃, SO₃. They always accept electron pairs from nucleophiles.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "D",
+                        text: "Electrophile is a negatively charged species and can form a bond by accepting a pair of electrons from a nucleophile",
+                        isCorrect: false,
+                        explanation: "Incorrect. Electrophiles are never negatively charged. Negatively charged species are typically nucleophiles (electron-rich).",
+                        isCommonTrap: true
+                    }
+                ],
+                hint: "Remember: Electrophile = 'electron-loving' = electron-deficient. Nucleophile = 'nucleus-loving' = electron-rich. Electrophiles attack regions of high electron density.",
+                correctAnswerExplanation: "Electrophiles are electron-deficient species that can be positively charged (cations) or neutral molecules with incomplete octets. They accept electron pairs from nucleophiles.",
+                wrongAnswerExplanation: "Common confusion between electrophiles and nucleophiles. Remember the prefixes: 'electro-' relates to electrons (they want electrons), 'nucleo-' relates to nucleus (they want positive centers).",
+                difficulty: "Easy"
+            },
+            {
+                id: 6,
+                topic: "Classification of Organic Compounds",
+                subConcept: "IUPAC Nomenclature - Priority Order",
+                year: "NEET 2017",
+                question: "The IUPAC name of the compound CH₃COCH₂CH=CHCHO is:",
+                options: [
+                    {
+                        id: "A",
+                        text: "5-formylhex-2-en-3-one",
+                        isCorrect: false,
+                        explanation: "Incorrect. 'Formyl' is used as a substituent, not as the principal group. The aldehyde (-CHO) should be the principal functional group with suffix '-al'.",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "B",
+                        text: "5-methyl-4-oxohex-2-en-5-al",
+                        isCorrect: false,
+                        explanation: "Incorrect. The numbering is wrong. The aldehyde group should get the lowest possible number (position 1), not position 5.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "C",
+                        text: "3-keto-2-methylhex-5-enal",
+                        isCorrect: false,
+                        explanation: "Incorrect. The numbering is reversed and there's no methyl group in the compound. The ketone is at position 4, not 3.",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "D",
+                        text: "4-oxohex-2-enal",
+                        isCorrect: true,
+                        explanation: "Correct! Priority order: -CHO (aldehyde) > -CO- (ketone) > -C=C- (alkene). The aldehyde gets position 1. Numbering from the aldehyde end: CHO (1), =CH (2), -CH₂ (3), -CO- (4), -CH₃ (5). The correct name is 4-oxohex-2-enal.",
+                        isCommonTrap: false
+                    }
+                ],
+                hint: "Priority order for principal groups: Carboxylic acid > Anhydride > Ester > Acid halide > Amide > Nitrile > Aldehyde > Ketone > Alcohol > Amine. The principal group gets the suffix, others get prefixes.",
+                correctAnswerExplanation: "Number from the aldehyde end to give it position 1. The 6-carbon chain has: aldehyde at C-1, double bond at C-2, ketone at C-4. Name: 4-oxohex-2-enal.",
+                wrongAnswerExplanation: "Common errors: (1) Not following priority order, (2) Numbering from the wrong end, (3) Using 'formyl' instead of '-al' suffix. Remember: aldehyde always takes precedence over ketone.",
+                difficulty: "Medium"
+            },
+            {
+                id: 7,
+                topic: "Classification of Organic Compounds",
+                subConcept: "Hybridization in Chain",
+                year: "NEET 2018",
+                question: "Which of the following molecules represents the order of hybridization sp², sp², sp, sp from left to right atoms?",
+                options: [
+                    {
+                        id: "A",
+                        text: "HC≡C—C≡CH",
+                        isCorrect: false,
+                        explanation: "Incorrect. In this molecule, all carbons are sp hybridized (two triple bonds). The order would be sp, sp, sp, sp.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "B",
+                        text: "CH₂=CH—C≡CH",
+                        isCorrect: true,
+                        explanation: "Correct! CH₂=CH—C≡CH (vinylacetylene): C-1 (CH₂=) is sp² (3 sigma bonds), C-2 (=CH-) is sp² (3 sigma bonds), C-3 (-C≡) is sp (2 sigma bonds), C-4 (≡CH) is sp (2 sigma bonds). Order: sp², sp², sp, sp.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "C",
+                        text: "CH₂=CH—CH=CH₂",
+                        isCorrect: false,
+                        explanation: "Incorrect. In 1,3-butadiene, all carbons are sp² hybridized (each has 3 sigma bonds). The order would be sp², sp², sp², sp².",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "D",
+                        text: "CH₃—CH=CH—CH₃",
+                        isCorrect: false,
+                        explanation: "Incorrect. In 2-butene, the terminal carbons (CH₃-) are sp³ hybridized, and the middle carbons (=CH-) are sp² hybridized. The order would be sp³, sp², sp², sp³.",
+                        isCommonTrap: true
+                    }
+                ],
+                hint: "sp³ = 4 sigma bonds (tetrahedral), sp² = 3 sigma bonds (trigonal planar), sp = 2 sigma bonds (linear). Count sigma bonds on each carbon atom.",
+                correctAnswerExplanation: "In CH₂=CH—C≡CH: C-1 (CH₂=) has 3 σ bonds → sp²; C-2 (=CH-) has 3 σ bonds → sp²; C-3 (-C≡) has 2 σ bonds → sp; C-4 (≡CH) has 2 σ bonds → sp.",
+                wrongAnswerExplanation: "Common mistake: Forgetting that double bonds consist of 1 σ + 1 π bond, and triple bonds consist of 1 σ + 2 π bonds. Only count sigma bonds for hybridization.",
+                difficulty: "Medium"
+            },
+            {
+                id: 8,
+                topic: "Classification of Organic Compounds",
+                subConcept: "Heterocyclic Compounds",
+                year: "NEET 2019",
+                question: "Which of the following is an aromatic heterocyclic compound?",
+                options: [
+                    {
+                        id: "A",
+                        text: "Tetrahydrofuran",
+                        isCorrect: false,
+                        explanation: "Incorrect. Tetrahydrofuran is a saturated heterocycle (no double bonds in the ring). It lacks the conjugated π system required for aromaticity.",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "B",
+                        text: "Pyrrole",
+                        isCorrect: true,
+                        explanation: "Correct! Pyrrole is a 5-membered aromatic heterocycle. It has 6 π electrons (4n+2, n=1): 4 electrons from the two double bonds and 2 electrons from the nitrogen lone pair that participates in the aromatic π system. It follows Hückel's rule.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "C",
+                        text: "Piperidine",
+                        isCorrect: false,
+                        explanation: "Incorrect. Piperidine is a saturated heterocyclic amine (no double bonds). It is not aromatic as it lacks a conjugated π system.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "D",
+                        text: "1,4-Dioxane",
+                        isCorrect: false,
+                        explanation: "Incorrect. 1,4-Dioxane is a saturated heterocycle with two oxygen atoms. It has no conjugated double bonds and is therefore not aromatic.",
+                        isCommonTrap: true
+                    }
+                ],
+                hint: "For aromatic heterocycles: (1) Must be cyclic and planar, (2) Must be fully conjugated, (3) Must have (4n+2) π electrons. Check if heteroatom lone pairs participate in the π system.",
+                correctAnswerExplanation: "Pyrrole: 5-membered ring, planar, 6 π electrons (4 from C=C bonds + 2 from N lone pair). Nitrogen's lone pair is in a p orbital and participates in aromaticity.",
+                wrongAnswerExplanation: "Common trap: Confusing saturated heterocycles (tetrahydrofuran, piperidine, dioxane) with aromatic ones. Look for alternating double bonds and check Hückel's rule.",
+                difficulty: "Medium"
+            },
+            {
+                id: 9,
+                topic: "Classification of Organic Compounds",
+                subConcept: "Functional Group Classification",
+                year: "NEET 2023",
+                question: "The general molecular formula CₙH₂ₙO can represent:",
+                options: [
+                    {
+                        id: "A",
+                        text: "Only aldehydes",
+                        isCorrect: false,
+                        explanation: "Incorrect. CₙH₂ₙO represents compounds with one degree of unsaturation (DBE = 1). This can be an aldehyde, ketone, or even an unsaturated alcohol (enol) or cyclic ether.",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "B",
+                        text: "Only ketones",
+                        isCorrect: false,
+                        explanation: "Incorrect. While ketones have the formula CₙH₂ₙO, this formula is not exclusive to ketones. Aldehydes also share this general formula.",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "C",
+                        text: "Both aldehydes and ketones",
+                        isCorrect: true,
+                        explanation: "Correct! CₙH₂ₙO represents compounds with one double bond equivalent (DBE = 1). Both aldehydes (R-CHO) and ketones (R-CO-R') have this general formula. For example: C₂H₄O can be CH₃CHO (acetaldehyde) or it could theoretically represent other isomers.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "D",
+                        text: "Only cyclic ethers",
+                        isCorrect: false,
+                        explanation: "Incorrect. While cyclic ethers (like oxirane, C₂H₄O) also have this formula, the formula CₙH₂ₙO is not limited to cyclic ethers. It includes aldehydes and ketones as well.",
+                        isCommonTrap: false
+                    }
+                ],
+                hint: "Calculate Degree of Unsaturation (DBE) = (2C + 2 + N - H - X)/2. For CₙH₂ₙO: DBE = (2n + 2 - 2n)/2 = 1. One DBE can be a C=O bond (aldehyde/ketone) or a C=C bond with an -OH (enol) or a ring.",
+                correctAnswerExplanation: "CₙH₂ₙO has DBE = 1. This one degree of unsaturation can be satisfied by: (1) C=O in aldehydes, (2) C=O in ketones, (3) C=C + ring in cyclic compounds.",
+                wrongAnswerExplanation: "Many students associate CₙH₂ₙO only with one functional group. Remember that molecular formulas represent the degree of unsaturation, which can be satisfied in multiple ways.",
+                difficulty: "Easy"
+            },
+            {
+                id: 10,
+                topic: "Classification of Organic Compounds",
+                subConcept: "Homologous Series",
+                year: "NEET 2024",
+                question: "Which of the following pairs are NOT members of the same homologous series?",
+                options: [
+                    {
+                        id: "A",
+                        text: "CH₃OH and C₂H₅OH",
+                        isCorrect: false,
+                        explanation: "Incorrect. Both are alcohols with the general formula CₙH₂ₙ₊₁OH. They differ by one CH₂ group and are consecutive members of the alcohol homologous series.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "B",
+                        text: "CH₃COOH and CH₃CH₂COOH",
+                        isCorrect: false,
+                        explanation: "Incorrect. Both are carboxylic acids with the general formula CₙH₂ₙO₂ (or CₙH₂ₙ₊₁COOH). They differ by one CH₂ group and belong to the same homologous series.",
+                        isCommonTrap: false
+                    },
+                    {
+                        id: "C",
+                        text: "CH₃CHO and CH₃COCH₃",
+                        isCorrect: true,
+                        explanation: "Correct! CH₃CHO (acetaldehyde) is an aldehyde with formula C₂H₄O, while CH₃COCH₃ (acetone) is a ketone with formula C₃H₆O. They belong to different functional groups (different homologous series) even though both contain the carbonyl group (C=O).",
+                        isCommonTrap: true
+                    },
+                    {
+                        id: "D",
+                        text: "C₂H₅Cl and C₃H₇Cl",
+                        isCorrect: false,
+                        explanation: "Incorrect. Both are alkyl chlorides (haloalkanes) with the general formula CₙH₂ₙ₊₁Cl. They differ by one CH₂ group and belong to the same homologous series.",
+                        isCommonTrap: false
+                    }
+                ],
+                hint: "Homologous series characteristics: (1) Same functional group, (2) Same general formula, (3) Consecutive members differ by CH₂, (4) Similar chemical properties, (5) Gradual change in physical properties.",
+                correctAnswerExplanation: "Aldehydes (R-CHO) and ketones (R-CO-R') are different homologous series despite both having C=O. They have different general formulas and different chemical properties.",
+                wrongAnswerExplanation: "Common confusion: Thinking that all carbonyl compounds belong to the same series. Aldehydes and ketones are distinct classes with different functional group positions and reactivities.",
+                difficulty: "Medium"
+            }
+        ];
+
+        // ==================== STATE ====================
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // { questionId: { selectedOption, isCorrect, shuffledOptions } }
+        let hintOpen = {};
+        let explanationOpen = {};
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function formatFormula(text) {
+            return text
+                .replace(/(\d+)/g, '<sub>$1</sub>')
+                .replace(/([+-])(\d*)/g, (match, sign, num) => num ? `<sup>${sign}${num}</sup>` : sign);
+        }
+
+        function getDisplayIds() {
+            return ['A', 'B', 'C', 'D'];
+        }
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderNavigator() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = questionsData.map((q, idx) => {
+                const answer = userAnswers[q.id];
+                let statusClass = '';
+                if (answer) {
+                    statusClass = answer.isCorrect ? 'correct' : 'wrong';
+                }
+                const currentClass = idx === currentQuestionIndex ? 'current' : '';
+                return `<button class="question-btn ${statusClass} ${currentClass}" onclick="jumpToQuestion(${idx})" title="Question ${idx + 1}${q.year ? ` (${q.year})` : ''}">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function renderQuestion() {
+            const question = questionsData[currentQuestionIndex];
+            const savedAnswer = userAnswers[question.id];
+            
+            // Get or create shuffled options
+            let shuffledOptions;
+            if (savedAnswer) {
+                shuffledOptions = savedAnswer.shuffledOptions;
+            } else {
+                const optionsWithIndex = question.options.map((opt, idx) => ({ ...opt, originalIndex: idx }));
+                const shuffled = shuffleArray(optionsWithIndex);
+                const displayIds = getDisplayIds();
+                shuffledOptions = shuffled.map((opt, idx) => ({ ...opt, displayId: displayIds[idx] }));
+            }
+
+            const isSubmitted = !!savedAnswer;
+            const selectedDisplayId = savedAnswer ? savedAnswer.selectedOption : null;
+
+            const card = document.getElementById('question-card');
+            card.innerHTML = `
+                <div class="question-header">
+                    <div class="question-badges">
+                        <span class="badge badge-outline">Q${currentQuestionIndex + 1}/10</span>
+                        ${question.year ? `<span class="badge badge-year">${question.year}</span>` : ''}
+                        <span class="badge badge-difficulty">${question.difficulty}</span>
+                        <span class="badge badge-topic">${question.subConcept}</span>
+                    </div>
+                    <h2 class="question-title">${question.question}</h2>
+                    ${question.formula ? `<div class="formula-box">${formatFormula(question.formula)}</div>` : ''}
+                </div>
+                <div class="question-body">
+                    <!-- Hint Section -->
+                    <div class="hint-section">
+                        <button class="hint-btn" onclick="toggleHint(${question.id})" ${isSubmitted ? 'disabled' : ''}>
+                            <span><span>💡</span> ${hintOpen[question.id] ? 'Hide Hint' : 'Show Hint'}</span>
+                            <span class="chevron ${hintOpen[question.id] ? 'rotated' : ''}">▼</span>
+                        </button>
+                        ${hintOpen[question.id] ? `
+                            <div class="hint-content">
+                                <strong>Strategy Tip:</strong>
+                                ${question.hint}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Options -->
+                    <div class="options-list">
+                        ${shuffledOptions.map(opt => {
+                            let optionClass = '';
+                            let icon = '';
+                            
+                            if (!isSubmitted) {
+                                if (selectedDisplayId === opt.displayId) {
+                                    optionClass = 'selected';
+                                }
+                            } else {
+                                if (opt.isCorrect) {
+                                    optionClass = 'correct';
+                                    icon = '<span class="option-icon icon-check">✓</span>';
+                                } else if (selectedDisplayId === opt.displayId && !opt.isCorrect) {
+                                    optionClass = 'wrong';
+                                    icon = '<span class="option-icon icon-x">✗</span>';
+                                } else {
+                                    optionClass = 'disabled';
+                                }
+                            }
+
+                            const optionIdClass = opt.isCorrect ? 'correct' : (selectedDisplayId === opt.displayId && !opt.isCorrect ? 'wrong' : (selectedDisplayId === opt.displayId ? 'selected' : ''));
+
+                            return `
+                                <button class="option ${optionClass}" onclick="selectOption('${opt.displayId}')" ${isSubmitted ? 'disabled' : ''}>
+                                    <span class="option-id ${optionIdClass}">${opt.displayId}</span>
+                                    <span class="option-text">${formatFormula(opt.text)}</span>
+                                    ${icon}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Submit Button -->
+                    ${!isSubmitted ? `
+                        <button class="submit-btn" onclick="submitAnswer()" ${!selectedDisplayId ? 'disabled' : ''}>
+                            Submit Answer
+                        </button>
+                    ` : ''}
+
+                    <!-- Explanation Section -->
+                    ${isSubmitted ? `
+                        <div class="explanation-section">
+                            <button class="explanation-btn" onclick="toggleExplanation(${question.id})">
+                                <span><span>📖</span> ${explanationOpen[question.id] ? 'Hide Explanation' : 'View Detailed Explanation'}</span>
+                                <span class="chevron ${explanationOpen[question.id] ? 'rotated' : ''}">▼</span>
+                            </button>
+                            ${explanationOpen[question.id] ? `
+                                <div class="explanation-content">
+                                    <!-- Correct Answer -->
+                                    <div class="explanation-box correct">
+                                        <h4><span>✓</span> Correct Answer: Option ${shuffledOptions.find(o => o.isCorrect).displayId}</h4>
+                                        <p>${shuffledOptions.find(o => o.isCorrect).explanation}</p>
+                                    </div>
+                                    
+                                    ${selectedDisplayId && !shuffledOptions.find(o => o.displayId === selectedDisplayId).isCorrect ? `
+                                        <div class="explanation-box wrong">
+                                            <h4><span>✗</span> Why Option ${selectedDisplayId} is Wrong</h4>
+                                            <p>${shuffledOptions.find(o => o.displayId === selectedDisplayId).explanation}</p>
+                                            ${shuffledOptions.find(o => o.displayId === selectedDisplayId).isCommonTrap ? `
+                                                <div class="trap-warning">
+                                                    <span>⚠️</span>
+                                                    <span>This is a common NEET trap!</span>
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    ` : ''}
+                                    
+                                    <div class="explanation-box concept">
+                                        <h4><span>ℹ️</span> Key Concept</h4>
+                                        <p>${question.correctAnswerExplanation}</p>
+                                    </div>
+                                    
+                                    <div class="explanation-box mistake">
+                                        <h4><span>💡</span> Avoid This Mistake</h4>
+                                        <p>${question.wrongAnswerExplanation}</p>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            // Save shuffled options if not already saved
+            if (!savedAnswer) {
+                userAnswers[question.id] = {
+                    selectedOption: null,
+                    isCorrect: null,
+                    shuffledOptions: shuffledOptions
+                };
+            }
+
+            // Update navigation
+            document.getElementById('question-counter').textContent = `${currentQuestionIndex + 1} / 10`;
+            document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-next').disabled = currentQuestionIndex === questionsData.length - 1;
+            
+            renderNavigator();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.values(userAnswers).filter(a => a.isCorrect !== null).length;
+            const correctCount = Object.values(userAnswers).filter(a => a.isCorrect === true).length;
+            const wrongCount = Object.values(userAnswers).filter(a => a.isCorrect === false).length;
+            const percentage = (answeredCount / questionsData.length) * 100;
+
+            document.getElementById('progress-text').textContent = `${answeredCount} of 10 questions attempted`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('stat-correct').textContent = correctCount;
+            document.getElementById('stat-wrong').textContent = wrongCount;
+            document.getElementById('stat-remaining').textContent = 10 - answeredCount;
+            document.getElementById('header-score').textContent = `${correctCount}/10 Correct`;
+        }
+
+        // ==================== EVENT HANDLERS ====================
+        function selectOption(displayId) {
+            const question = questionsData[currentQuestionIndex];
+            if (userAnswers[question.id].isCorrect !== null) return;
+            
+            userAnswers[question.id].selectedOption = displayId;
+            renderQuestion();
+        }
+
+        function submitAnswer() {
+            const question = questionsData[currentQuestionIndex];
+            const selectedDisplayId = userAnswers[question.id].selectedOption;
+            
+            if (!selectedDisplayId) return;
+            
+            const selectedOption = userAnswers[question.id].shuffledOptions.find(o => o.displayId === selectedDisplayId);
+            userAnswers[question.id].isCorrect = selectedOption.isCorrect;
+            
+            // Auto-open explanation
+            explanationOpen[question.id] = true;
+            
+            renderQuestion();
+        }
+
+        function toggleHint(questionId) {
+            hintOpen[questionId] = !hintOpen[questionId];
+            renderQuestion();
+        }
+
+        function toggleExplanation(questionId) {
+            explanationOpen[questionId] = !explanationOpen[questionId];
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questionsData.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentQuestionIndex = index;
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                currentQuestionIndex = 0;
+                userAnswers = {};
+                hintOpen = {};
+                explanationOpen = {};
+                renderQuestion();
+            }
+        }
+
+        // ==================== TAB SWITCHING ====================
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            
+            if (tab === 'practice') {
+                document.getElementById('practice-mode').classList.remove('hidden');
+                document.getElementById('answerkey-mode').classList.add('hidden');
+                renderQuestion();
+            } else {
+                document.getElementById('practice-mode').classList.add('hidden');
+                document.getElementById('answerkey-mode').classList.remove('hidden');
+                renderAnswerKey();
+            }
+        }
+
+        // ==================== ANSWER KEY ====================
+        function renderAnswerKey() {
+            const answeredCount = Object.values(userAnswers).filter(a => a.isCorrect !== null).length;
+            const correctCount = Object.values(userAnswers).filter(a => a.isCorrect === true).length;
+            const wrongCount = Object.values(userAnswers).filter(a => a.isCorrect === false).length;
+            const percentage = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+            // Performance Summary
+            document.getElementById('perf-correct').textContent = correctCount;
+            document.getElementById('perf-wrong').textContent = wrongCount;
+            document.getElementById('perf-attempted').textContent = answeredCount;
+            document.getElementById('perf-percentage').textContent = `${percentage}%`;
+            
+            let message = 'Start practicing to see your performance!';
+            let messageClass = '';
+            if (answeredCount > 0) {
+                if (percentage >= 80) {
+                    message = 'Excellent! NEET Ready!';
+                    messageClass = 'message-excellent';
+                } else if (percentage >= 60) {
+                    message = 'Good! Keep Practicing!';
+                    messageClass = 'message-good';
+                } else if (percentage >= 40) {
+                    message = 'Needs Improvement';
+                    messageClass = 'message-improve';
+                } else {
+                    message = 'More Practice Required';
+                    messageClass = 'message-practice';
+                }
+            }
+            const msgEl = document.getElementById('perf-message');
+            msgEl.textContent = message;
+            msgEl.className = `performance-message ${messageClass}`;
+
+            // Answer Key List
+            const list = document.getElementById('answer-key-list');
+            list.innerHTML = questionsData.map((q, idx) => {
+                const answer = userAnswers[q.id];
+                const correctOption = q.options.find(o => o.isCorrect);
+                
+                let statusIcon = '○';
+                let statusClass = 'unattempted';
+                let statusText = '';
+                
+                if (answer) {
+                    if (answer.isCorrect) {
+                        statusIcon = '✓';
+                        statusClass = 'correct';
+                        statusText = '<span class="result-correct">Correct</span>';
+                    } else {
+                        statusIcon = '✗';
+                        statusClass = 'wrong';
+                        statusText = '<span class="result-wrong">Wrong</span>';
+                    }
+                } else {
+                    statusText = '<span style="color: #9ca3af;">Not Attempted</span>';
+                }
+
+                return `
+                    <div class="answer-item">
+                        <div class="answer-header">
+                            <span class="status-icon ${statusClass}">${statusIcon}</span>
+                            <div class="answer-content">
+                                <div class="answer-badges">
+                                    <span class="badge badge-outline">Q${idx + 1}</span>
+                                    ${q.year ? `<span class="badge badge-year">${q.year}</span>` : ''}
+                                    <span class="badge badge-difficulty">${q.subConcept}</span>
+                                </div>
+                                <p class="answer-question">${q.question}</p>
+                                ${q.formula ? `<div class="answer-formula">${q.formula}</div>` : ''}
+                                <div class="answer-result">
+                                    <span><strong style="color: #166534;">Correct:</strong> ${correctOption.id}. ${correctOption.text}</span>
+                                    ${statusText ? `<span>${statusText}</span>` : ''}
+                                </div>
+                                <div class="answer-explanation">
+                                    <h5>Explanation</h5>
+                                    <p>${correctOption.explanation}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Topic Analysis
+            const topics = [...new Set(questionsData.map(q => q.subConcept))];
+            const topicGrid = document.getElementById('topic-grid');
+            topicGrid.innerHTML = topics.map(topic => {
+                const topicQuestions = questionsData.filter(q => q.subConcept === topic);
+                const topicCorrect = topicQuestions.filter(q => {
+                    const ans = userAnswers[q.id];
+                    return ans && ans.isCorrect;
+                }).length;
+                const topicTotal = topicQuestions.length;
+                const topicPercentage = Math.round((topicCorrect / topicTotal) * 100) || 0;
+                const isGood = topicPercentage >= 60;
+                
+                return `
+                    <div class="topic-item">
+                        <div class="topic-header">
+                            <span>${topic}</span>
+                            <span class="topic-score ${isGood ? 'good' : 'bad'}">${topicCorrect}/${topicTotal}</span>
+                        </div>
+                        <div class="topic-bar">
+                            <div class="topic-fill ${isGood ? 'good' : 'bad'}" style="width: ${topicPercentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuestion();
+        });
+    </script>
+</body>
+</html>
